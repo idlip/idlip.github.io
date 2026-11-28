@@ -205,3 +205,24 @@ Richard Hamming puts it well in [[https://www.cs.virginia.edu/~robins/YouAndYour
 Given two people with exactly the same ability, the one person who manages day in and day out to get in one more hour of thinking will be tremendously more productive over a lifetime.
 #+end_quote
   + [[https://www.cs.virginia.edu/~robins/YouAndYourResearch.html][Richard Hamming]]
+
+* [2026-11-28 Sat] Some days :psychology:philosophy:
+Some days we are really motivated and fully productive, in that sweet spot of esteem and in a flow. Other days look nothing like it:
+- some days we want to slow down, or take a step back and rethink
+- some days we just want to simplify life, or simply copy others
+- some days we are out of options and feel nothing
+- some days, even when stimulated, we still feel nothing
+
+Is this just the cycle of living? Maybe that is why "A day in the life of ..." became such a popular phrase. We cannot repeat the same day, so each one turns out different. Or are these only mood swings we cycle through at random?
+
+Sometimes life feels intertwined like a spiral. We think we are the ones deciding, but maybe it is our state of mind steering us, or social influence, or simply us judging what is right and "to do". Mixed feelings overall. Perhaps evolution made things complicated, or perhaps there is nothing more to question about the purpose of life.
+
+The closest I have come to answers is a TV show I loved: [[https://en.wikipedia.org/wiki/Brain_Games_(2011_TV_series)][Brain Games]] on Nat Geo. Episode after episode, it showed how easily the brain is fooled, and how much of what we feel and choose is shaped quietly by perception and the people around us. S2 to S6 were OG, and shot out in public with Jason Silva. It should have run longer, but it is relevant at any time and never gets old.
+
+Further reading
+- [[https://www.popsci.com/jason-silva-on-evolution-natgeos-brain-games/][What Five Seasons of Brain Games Taught Us About Our Brains]], Jason Silva on PopSci
+- [[https://singularityhub.com/2014/03/06/in-depth-with-jason-silva-brain-games-trance-states-and-the-abomination-of-death/][In Depth With Jason Silva: Brain Games, Trance States, and The Abomination of Death]] on Singularity Hub
+- [[https://moonaricathoughts.substack.com/p/when-your-mind-fluctuates-a-sign-of-inconsistent-motivation][When your mind fluctuates: a sign of inconsistent motivation]] on Moonarica Thoughts
+- [[https://nesslabs.com/?p=17942][Rebuilding Motivation]] on Ness Labs
+- [[https://en.wikipedia.org/wiki/Hedonic_treadmill][Hedonic treadmill]], why the high days never stay high
+- [[https://en.wikipedia.org/wiki/Panta_rhei_(Heraclitus)][Panta rhei]], Heraclitus on never stepping in the same river twice
