@@ -25,9 +25,9 @@ For what I primarily use please check: [[file:uses.org][Uses]] page which lists 
 
 - [[https://github.com/idlip/nnflux][nnflux]] :: Read [[https://miniflux.app/][miniflux]] feeds in emacs Gnus reader
 
-- [[https://github.com/idlip/denden][denden]] :: Emacs + Org mode static site generator based on org-publish | refs: denden
+- [[https://github.com/idlip/denden][denden]] :: Emacs + Org mode static site generator based on org-publish | log: [[file:log/denden.org]]
 
-- [[https://github.com/fossunited/fossunited][FossUnited Platform]] :: Frappe based platform that I maintain as my day job | tags: frappe,work | refs: fossunited
+- [[https://github.com/fossunited/fossunited][FossUnited Platform]] :: Frappe based platform that I maintain as my day job | tags: frappe,work | log: [[file:log/embark-fossunited.org]]
 
 * Interesting Projects
 - [[https://codeberg.org/GramEditor/gram/][Gram Editor]] :: A zed-forked editor with no AI | web: [[https://gram-editor.com]]
@@ -41,4 +41,4 @@ For what I primarily use please check: [[file:uses.org][Uses]] page which lists 
 - [[https://github.com/junegunn/fzf][fzf]] :: General-purpose command-line fuzzy finder | tags: cli,tui
 - [[https://github.com/vicinaehq/vicinae/][Vicinae]] :: Raycast OSS launcher for Linux | tags: launcher | web: https://www.vicinae.com/
 - [[https://github.com/noctalia-dev/noctalia-shell/][Noctalia Shell]] :: Quickshell to make WM an DE | web: [[https://docs.noctalia.dev/v4/][website]]
-- [[https://codeberg.org/ezemtsov/ewm][EWM]] :: Emacs wayland Manager | refs: ewm
+- [[https://codeberg.org/ezemtsov/ewm][EWM]] :: Emacs wayland Manager | log: [[file:log/may-i-recommend.org]]

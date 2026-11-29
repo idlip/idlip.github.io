@@ -2,7 +2,6 @@
 #+date: 2025-08-24
 #+tags: work foss fossunited
 #+draft: false
-#+refs: fossunited
 #+aliases: posts/embark-fossunited
 
 

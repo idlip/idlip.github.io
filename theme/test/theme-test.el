@@ -38,10 +38,11 @@
     (should (string-search "target=\"_blank\" rel=\"noopener noreferrer me\"" html))))
 
 (ert-deftest theme-test-topic-part-chip ()
-  "A chip with no value is dropped; an unused ref is plain text."
-  (should-not (theme--topic-part-chip '(:key "author" :value "") nil))
-  (should (equal (theme--topic-part-chip '(:key "refs" :value "book") nil)
-                 '(span nil "@book"))))
+  "A chip with no value is dropped; any other part shows its key and HTML."
+  (should-not (theme--topic-part-chip '(:key "author" :value "")))
+  (should (equal (theme--topic-part-chip '(:key "review" :value "[[/log/x/][Log]]"
+                                           :html "<a href=\"/log/x/\">Log</a>"))
+                 '(span nil "review: " (raw-html nil "<a href=\"/log/x/\">Log</a>")))))
 
 (ert-deftest theme-test-baseof ()
   "The page shell writes the title, the head nodes and the main part."

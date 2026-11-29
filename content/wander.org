@@ -78,7 +78,7 @@ Not All Those Who Wander Are Lost
 - [[https://davidpoblador.com/deep-dives/what-happened-to-the-frontend/][Frontend code smells/looks]] :: Review on frontend framework and code | tag: webdev
 - [[https://franktisellano.github.io/datatype/][Datatype Glyph Charts]] :: Font glyph charts | tag: webdev
 - [[https://penfight.xyz/][Pen fight]] :: Oops its a game battle | tag: game
-- [[https://blr.indiewebclub.org/][Blr Indie Web Club]] :: World is small for indie web | refs: iwcblr
+- [[https://blr.indiewebclub.org/][Blr Indie Web Club]] :: World is small for indie web | log: [[file:log/indie-web.org]]
 - [[https://chrismorgan.info/][Chris Morgan]] :: Tech blog on web stuff | tag: webdev
 - [[https://avilpage.com/][Avil page]] :: Blog by python community veteran and Bioinformatics | tag: py
 - [[https://bearblog.dev/discover/][Bear blogs ]] :: I love the [[https://robertbirming.com/bearming/][bear]] [[https://github.com/janraasch/hugo-bearblog/][theme]]

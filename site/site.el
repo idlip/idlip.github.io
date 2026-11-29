@@ -656,10 +656,6 @@ The value lives in the page's meta plist, so it lasts for one build."
   "Return the tags of PAGE."
   (denden-page-taxonomy-terms page "tags"))
 
-(defun site--refs (page)
-  "Return the refs of PAGE."
-  (denden-page-taxonomy-terms page "refs"))
-
 (defun site--intro-html (page)
   "Return the body of PAGE before its first section, as HTML."
   (let* ((body (or (denden-page-body page) ""))
@@ -1089,7 +1085,7 @@ Each is a plist with :href, :text and :internal."
     (nreverse links)))
 
 (defun site--related-pages (page pages body-links backlinks)
-  "Return pages of PAGES that share one of the first two tags or refs of PAGE.
+  "Return pages of PAGES that share one of the first two tags of PAGE.
 They fill the link budget of 7 left after BODY-LINKS and BACKLINKS,
 newest first, skipping BACKLINKS and pages the body already links."
   (let* ((budget 7)
@@ -1097,16 +1093,14 @@ newest first, skipping BACKLINKS and pages the body already links."
          (used (+ (length body-links) (length backlinks)))
          (already (mapcar (lambda (link) (string-remove-suffix "/" (plist-get link :href)))
                           (seq-filter (lambda (link) (plist-get link :internal)) body-links)))
-         (tags (seq-take (site--tags page) 2))
-         (refs (seq-take (site--refs page) 2)))
-    (unless (or (>= used budget) (and (null tags) (null refs)))
+         (tags (seq-take (site--tags page) 2)))
+    (unless (or (>= used budget) (null tags))
       (seq-take
        (seq-filter (lambda (other)
                      (and (not (eq other page)) (not (memq other backlinks))
                           (not (member (string-remove-suffix "/" (concat "/" (denden-page-url other)))
                                        already))
-                          (or (seq-intersection (site--tags other) tags)
-                              (seq-intersection (site--refs other) refs))))
+                          (seq-intersection (site--tags other) tags)))
                    (denden-sort-pages-by-date pages))
        (- budget used)))))
 
@@ -1210,16 +1204,14 @@ A home page with no body lists the Log from PAGES instead."
    :show-console (site--true-p (site--meta page :show-console))
    :items-node (theme-topic-list-items :groups (site-topic-groups site page pages)
                                        :tag-icons site-tag-icons
-                                       :chip-color (site--meta page :chip-color)
-                                       :pages pages)))
+                                       :chip-color (site--meta page :chip-color))))
 
 (defun site--page-as-topic-item (page)
-  "Return PAGE as a topic-list item, with its tags and refs as chips."
+  "Return PAGE as a topic-list item, with its tags as chips."
   (list :url (concat "/" (denden-page-url page))
         :name (denden-page-title page)
         :description ""
-        :parts (append (mapcar (lambda (tag) (list :key "tag" :value tag)) (site--tags page))
-                       (mapcar (lambda (ref) (list :key "refs" :value ref)) (site--refs page)))))
+        :parts (mapcar (lambda (tag) (list :key "tag" :value tag)) (site--tags page))))
 
 (defun site--sitemap-groups (page pages)
   "Return PAGES grouped for the sitemap PAGE, pages without a section first.
@@ -1244,7 +1236,7 @@ Each group is a plist with :label and :items."
                                         :items (mapcar #'site--page-as-topic-item
                                                        (plist-get group :pages))))
                                 (site--sitemap-groups page pages))
-                :tag-icons site-tag-icons :pages pages :external nil)))
+                :tag-icons site-tag-icons :external nil)))
 
 (defun site--link-domain-icon (url)
   "Return the glyph of URL from `site-tag-icons', by its host or a part of it."
@@ -1350,10 +1342,9 @@ ITEM makes the topic-list item of a URL."
   (theme-topic-list-page
    :title (denden-page-title page)
    :intro-html (denden-page-body page)
-   :items-node (theme-topic-list-items :groups (site--links-groups site pages) :pages pages
-                                       :collapsed t)))
+   :items-node (theme-topic-list-items :groups (site--links-groups site pages) :collapsed t)))
 
-;;;; Pages with no Org file: section lists, tags, refs, 404
+;;;; Pages with no Org file: section lists, tags, 404
 
 (defun site--listing-page (url title layout &rest meta)
   "Return a page record for a generated page at URL with TITLE and LAYOUT.
@@ -1428,7 +1419,7 @@ since a static page cannot know it.")
                    ,site--404-wanted-lastseen-script))))
 
 (defun site-listing-outputs (site pages)
-  "Return the section lists, tag and ref pages and the 404 page of SITE.
+  "Return the section lists, tag pages and the 404 page of SITE.
 They are rendered from PAGES through the site's page shell."
   (let ((render (lambda (page) (cons (denden-page-url page) (denden-render-page site page pages)))))
     (mapcar render
@@ -1448,7 +1439,7 @@ They are rendered from PAGES through the site's page shell."
                                                (format "%s/%s/" taxonomy (downcase (car entry)))
                                                (car entry) "term" :taxonomy taxonomy :term (car entry)))
                                             counts)))))
-                     '("tags" "refs"))
+                     (denden-site-taxonomies site))
              (list (site--listing-page "404.html" "Page not found" "not-found" :noindex t))))))
 
 ;;;; Feeds
@@ -1464,7 +1455,7 @@ TITLE is the feed title, the site title by default."
 (defun site-feed-outputs (site pages)
   "Return every feed of SITE as (URL . TEXT), given its PAGES.
 The main feed carries Log posts and Pose entries; /log/ and /pose/
-keep their own, and each tag and ref has an rss.xml.  The main and
+keep their own, and each tag has an rss.xml.  The main and
 Log feeds are written three times, as index.xml, rss.xml and
 feed.xml, so readers find them under any usual name."
   (let* ((log (denden-pages-in-section (site--regular-pages pages) "log"))
@@ -1487,7 +1478,7 @@ feed.xml, so readers find them under any usual name."
                        (denden-term-counts (site--with-pose-entries
                                             site (site--regular-pages pages) taxonomy)
                                            taxonomy)))
-             '("tags" "refs")))))
+             (denden-site-taxonomies site)))))
 
 ;;;; Other outputs
 
@@ -1582,7 +1573,7 @@ variables, then the code colours.  PAGES identify the build."
   :base-url "https://idlip.in/"
   :root-directory site-root-directory
   :publishing-directory "public-denden"
-  :taxonomies '("tags" "refs")
+  :taxonomies '("tags")
   :evaluate-code t
   :default-layout #'site-render-page
   :page-shell #'site-page-shell

@@ -14,10 +14,10 @@
 
 (defconst site-test--files
   '(("content/index.org" . "#+title: Abstract\n\nWelcome home.\n")
-    ("content/log/alpha.org" . "#+title: Alpha\n#+date: [2026-01-05 Mon]\n#+tags: emacs org\n#+refs: book\n#+toc: t\n\nSee [[https://github.com/idlip][my code]] and [[file:beta.org]].\n\n* First part\nText.\n** Inner part\nMore.\n")
+    ("content/log/alpha.org" . "#+title: Alpha\n#+date: [2026-01-05 Mon]\n#+tags: emacs org\n#+toc: t\n\nSee [[https://github.com/idlip][my code]] and [[file:beta.org]].\n\n* First part\nText.\n** Inner part\nMore.\n")
     ("content/log/beta.org" . "#+title: Beta\n#+date: [2026-02-10 Tue]\n#+tags: emacs\n#+no_comment: t\n\nA second post on https://example.org/page.\n")
     ("content/pose.org" . "#+title: Pose\n#+layout: pose\n\nShort notes.\n\n* [2026-03-02 Mon] First note :life:\nBody one.\n* [2026-03-02 Mon] Second note\nBody *two*.\n* [2026-03-09 Mon] Later note\n")
-    ("content/wander.org" . "#+title: Wander\n#+layout: topic-list\n#+sort: name\n\nSites I read.\n\n* Consoles\n- [[https://c.example/][Console]] :: A console\n* Blogs\n- [[https://z.example/][Zed]] :: Last /one/ | tag: emacs\n- [[https://a.example/][Ann]] :: First | refs: book | author: =Ann=\n- Plain Name :: Not a link\n")
+    ("content/wander.org" . "#+title: Wander\n#+layout: topic-list\n#+sort: name\n\nSites I read.\n\n* Consoles\n- [[https://c.example/][Console]] :: A console\n* Blogs\n- [[https://z.example/][Zed]] :: Last /one/ | tag: emacs\n- [[https://a.example/][Ann]] :: First | review: [[file:log/alpha.org]] | author: =Ann=\n- Plain Name :: Not a link\n")
     ("content/sitemap.org" . "#+title: Sitemap\n#+layout: sitemap\n\nEvery page.\n")
     ("content/links.org" . "#+title: Links\n#+layout: links\n\nEvery link.\n")
     ("assets/css/theme.css" . "body {}\n")
@@ -62,9 +62,9 @@
   "The fixture site has its pages, lists, feeds, redirects and assets."
   (site-test--with-site
     (dolist (url '("" "log/alpha/" "log/beta/" "pose/" "wander/" "sitemap/" "links/"
-                   "log/" "tags/" "tags/emacs/" "refs/" "refs/book/" "404.html"
+                   "log/" "tags/" "tags/emacs/" "404.html"
                    "index.xml" "rss.xml" "feed.xml" "log/index.xml" "pose/rss.xml"
-                   "tags/emacs/rss.xml" "refs/book/rss.xml" "sitemap.xml" "robots.txt"
+                   "tags/emacs/rss.xml" "sitemap.xml" "robots.txt"
                    "posts/" "themes/" "search-index.json" "wander/console/wander.js"
                    "wander/console/wander-theme.css" "css/bundle.css" "js/index.js"
                    "js/schemes-data.json" "log/alpha/og.svg"))
@@ -121,6 +121,10 @@
       (should (string-search "<span>Plain Name</span>" (site-test--file "wander/" files)))
       (should (equal (plist-get (nth 2 blogs) :description) "Last <i>one</i>"))
       (should (equal (plist-get (nth 1 (plist-get (car blogs) :parts)) :html) "<code>Ann</code>"))
+      ;; A review link shows the post's title, and the build checks it like any page link.
+      (should (equal (plist-get (car (plist-get (car blogs) :parts)) :html)
+                     "<a href=\"/log/alpha/\">Alpha</a>"))
+      (should (member "log/alpha/" (denden-page-links wander)))
       (let ((script (site-test--file "wander/console/wander.js" files)))
         (should (string-search "consoles:\n[  \"https://c.example/\",\n]" script))))))
 

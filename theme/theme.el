@@ -468,41 +468,22 @@ TERM-COUNTS is a list of (TERM . COUNT), shown in alphabetical order."
 
 ;;;; Topic-list pages (wander, projects, media, quotes, uses)
 
-(defun theme--topic-part-chip (part pages)
-  "Return one chip for PART, a plist with :key, :value and :html.
-Refs link to their page only when one of PAGES refers to them."
+(defun theme--topic-part-chip (part)
+  "Return one chip for PART, a plist with :key, :value and :html."
   (let ((key (plist-get part :key))
         (value (plist-get part :value)))
     (cond
      ((string-empty-p value) nil)
      ((equal key "tag")
       `(a (:href ,(format "/tags/%s/" (downcase value))) ,(concat "#" value)))
-     ((equal key "refs")
-      (if (denden-pages-with-term pages "refs" value)
-          `(a (:href ,(format "/refs/%s/" (downcase value))) ,(concat "@" value))
-        `(span nil ,(concat "@" value))))
      ((string-prefix-p "http" value)
       `(a (:href ,value :target "_blank" :rel "noopener") ,(concat key " ↗")))
      (t `(span nil ,(format "%s: " key) (raw-html nil ,(plist-get part :html)))))))
 
-(defun theme--topic-refs-backlinks (item pages)
-  "Return the [1] [2] links to the PAGES that share the refs value of ITEM."
-  (let ((ref (plist-get (seq-find (lambda (part) (equal (plist-get part :key) "refs"))
-                                  (plist-get item :parts))
-                        :value))
-        (index 0))
-    (and ref
-         (mapcar (lambda (page)
-                   (setq index (1+ index))
-                   `(a (:href ,(concat "/" (denden-page-url page)) :title ,(denden-page-title page))
-                       ,(format "[%d]" index)))
-                 (denden-pages-with-term pages "refs" ref)))))
-
-(cl-defun theme-topic-item (&key item icon pages (external t))
+(cl-defun theme-topic-item (&key item icon (external t))
   "Return one row for the topic ITEM with ICON.
-PAGES resolve refs; EXTERNAL non-nil opens the item's link in a new tab."
-  (let* ((chips (delq nil (mapcar (lambda (part) (theme--topic-part-chip part pages))
-                                  (plist-get item :parts))))
+EXTERNAL non-nil opens the item's link in a new tab."
+  (let* ((chips (delq nil (mapcar #'theme--topic-part-chip (plist-get item :parts))))
          (url (plist-get item :url))
          (name (plist-get item :name))
          (description (plist-get item :description)))
@@ -516,7 +497,6 @@ PAGES resolve refs; EXTERNAL non-nil opens the item's link in a new tab."
          ,(if (and url (not (string-empty-p url)))
               `(a (:href ,url :target ,(and external "_blank") :rel ,(and external "noopener")) ,name)
             `(span nil ,name))
-         ,@(theme--topic-refs-backlinks item pages)
          ,(and (not (string-empty-p description)) `(p nil (raw-html nil ,description)))
          ,(and chips `(small nil ,@(cdr (mapcan (lambda (chip) (list " " chip)) chips)))))))
 
@@ -525,11 +505,11 @@ PAGES resolve refs; EXTERNAL non-nil opens the item's link in a new tab."
   (mapcan (lambda (part) (and (equal (plist-get part :key) "tag") (list (plist-get part :value))))
           (plist-get item :parts)))
 
-(cl-defun theme-topic-list-items (&key groups tag-icons pages chip-color (external t) collapsed)
+(cl-defun theme-topic-list-items (&key groups tag-icons chip-color (external t) collapsed)
   "Return one section per group of GROUPS, each a heading and a list of rows.
 TAG-ICONS gives each row its icon (an item's own :icon wins),
-CHIP-COLOR names a base16 slot for the chips, PAGES resolve refs,
-EXTERNAL non-nil opens links in a new tab, and COLLAPSED non-nil
+CHIP-COLOR names a base16 slot for the chips, EXTERNAL non-nil
+opens links in a new tab, and COLLAPSED non-nil
 wraps each group in an open details element."
   `(div (:id "topic-list" :style ,(and chip-color (format "--chip-color: var(--%s)" chip-color)))
         ,@(mapcar
@@ -542,7 +522,7 @@ wraps each group in an open details element."
                                ,@(mapcar (lambda (item)
                                            ;; Tags of the item win over the group label's icon.
                                            (theme-topic-item
-                                            :item item :pages pages :external external
+                                            :item item :external external
                                             :icon (or (plist-get item :icon)
                                                       (theme--tag-icon (append (theme--topic-item-tags item)
                                                                                (list (downcase label)))
