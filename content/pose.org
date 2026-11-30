@@ -242,3 +242,12 @@ Further reading
 - [[https://www.weekendnotes.com/100-days-of-deception-tv-series-review/][100 Days of Deception TV Series Review]] on WeekendNotes
 - [[https://www.koreatimes.co.kr/entertainment/shows-dramas/20261013/100-days-of-deception-blends-intrigue-with-historical-resonance][100 Days of Deception blends intrigue with historical resonance]] on The Korea Times
 - [[https://www.thereviewgeek.com/ultimateguide-100daysofdeception/][Every Episode Recap, Review and Ending Explained]] on The Review Geek
+
+* [2026-11-30 Mon] A dev should be the die-hard user :programming:
+A developer often thinks in one dimension: does the feature work? A user asks a different question: does it feel right, every single day? Thinking like a user makes a far better product, and it catches bugs that no test ever will.
+
+So the user should never be the one left to "try it out". The developer should be the first and most stubborn user of what they build, living with it day in and day out. When the rough edges hurt you first, you fix them before anyone else has to.
+
+Further reading
+- https://en.wikipedia.org/wiki/Eating_your_own_dog_food
+- [[https://shkspr.mobi/blog/2026/03/bored-of-eating-your-own-dogfood-try-smelling-your-own-farts/][Bored of eating your own dogfood? Try smelling your own farts]] by Terence Eden ([[https://news.ycombinator.com/item?id=47477158][HN discussion]])
