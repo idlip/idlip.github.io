@@ -251,3 +251,21 @@ So the user should never be the one left to "try it out". The developer should b
 Further reading
 - https://en.wikipedia.org/wiki/Eating_your_own_dog_food
 - [[https://shkspr.mobi/blog/2026/03/bored-of-eating-your-own-dogfood-try-smelling-your-own-farts/][Bored of eating your own dogfood? Try smelling your own farts]] by Terence Eden ([[https://news.ycombinator.com/item?id=47477158][HN discussion]])
+
+* [2026-12-01 Tue] Nostr is the protocol it should have been :nostr:socialmedia:
+I have fallen for [[https://nostr.org/][Nostr]] (Notes and Other Stuff Transmitted by Relays). One small signed note, a few dumb relays, and a key that is your identity: no server owns you, and nobody can take your name. I believe this is the future, and honestly the protocol social media should have been from the start.
+
+I loved it enough to kickstart and write [[https://github.com/idlip/nnnostr][nnnostr]], a Gnus backend that turns my mail reader into a Nostr client. Notes show up like mail, and replies land in their own group. You can find me at [[https://njump.me/npub1xdw49cdrr4lfm5s538k5q3sk94aglqatl72pcevnln65ae4gszjqw59023][my npub]].
+
+Going this deep was 80% excitement and 20% frustration. The core is tiny, but the rest is scattered across many optional NIPs, and every client supports a different set. A common user will not appreciate it yet; for now only geeky, nerdy devs may see the light. Its hella confusing for sure, this ain't your typical content-media.
+
+One more honest thought: Nostr seems to be winning more for content creators than for consumers. Your words are yours, signed and portable, but a reader still has to find them across relays. Either way, maybe that is the point: everyone should become a content creator indeed.
+
+The name NOSTR; *Notes and Other Stuff Transmitted by Relays* itself says/stands for what it is in hindsight.
+
+Further reading
+- [[https://github.com/idlip/nnnostr][nnnostr]], my Gnus backend for Nostr
+- [[https://github.com/nostr-protocol/nips][NIPs]], the protocol specs
+- [[https://buytaert.net/nostr-love-at-first-sight][Nostr, love at first sight]] by Dries Buytaert
+- [[https://nate.mecca1.net/posts/2026-03-08_microblogging-protocols-v3/][Microblogging protocols, v3]] by Nate, an honest comparison of Nostr, ActivityPub and AT
+- [[https://njump.me/nevent1qqsr7a3ahxkhg8rusgn2sy9n7pvs9rlvax334v0e8kuf6nhfy2hn4vqpz3mhxue69uhhyetvv9ujuerpd46hxtnfdupzqv6a2ts6x8t7nhfpfz0dgprpvtt637p6hlu5r3je8l84fmn23q9yqhrp4n][My first nostr note]] along with this pose

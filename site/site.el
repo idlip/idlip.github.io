@@ -85,6 +85,7 @@
     (:label "GolD_Lip" :url "https://reddit.com/u/GolD_Lip" :icon " ")
     (:label "zororg" :url "https://t.me/zororg" :icon " ")
     (:label "@idlip" :url "https://fosstodon.org/@idlip" :icon "󰫑 " :rel "me")
+    (:label "idlip" :url "https://njump.me/npub1xdw49cdrr4lfm5s538k5q3sk94aglqatl72pcevnln65ae4gszjqw59023" :icon "󰌆 " :rel "me")
     (:label "zororg" :url "https://matrix.to/#/zororg:matrix.org" :icon "󰘨"))
   "The fosstodon.org entry's own `rel: me' is for IndieAuth verification.")
 
