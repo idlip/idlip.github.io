@@ -1,0 +1,4 @@
+{
+  "names": { "dilip": "335d52e1a31d7e9dd21489ed4046162d7a8f83abff941c6593fcf54ee6a880a4" },
+  "relays": { "HEX_PUBKEY": ["wss://relay.damus.io", "wss://nos.lol", "wss://relay.primal.net"] }
+}
