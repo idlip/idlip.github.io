@@ -34,6 +34,7 @@ pages:
   "https://davidpoblador.com/deep-dives/what-happened-to-the-frontend/",
   "https://www.joshwcomeau.com/css/interop-2027/",
   "https://piechowski.io/post/git-commands-before-reading-code/",
+  "https://www.noidea.dog/glue",
   "https://paulgraham.com/greatwork.html",
   "https://ianthehenry.com/",
   "https://dustycloud.org/blog/how-decentralized-is-bluesky/",

@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log: Pose</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/pose/rss.xml" /><id>https://idlip.in/pose/rss.xml</id><updated>2026-12-01T16:30:00Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Nostr is the protocol it should have been</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-01" /><id>https://idlip.in/pose/#2026-12-01</id><published>2026-12-01T16:30:00Z</published><updated>2026-12-01T16:30:00Z</updated><category term="nostr" label="nostr" scheme="https://idlip.in/tags/"></category><category term="socialmedia" label="socialmedia" scheme="https://idlip.in/tags/"></category><summary>I have fallen for Nostr (Notes and Other Stuff Transmitted by Relays). One small signed note, a few dumb relays, and a key that is your identity: no server owns you, and nobody can take your name. I believe this is the future, and honestly the protocol social media should have been from the start.
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log: Pose</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/pose/rss.xml" /><id>https://idlip.in/pose/rss.xml</id><updated>2026-12-02T16:30:00Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Every system has limits, so does a life</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-02" /><id>https://idlip.in/pose/#2026-12-02</id><published>2026-12-02T16:30:00Z</published><updated>2026-12-02T16:30:00Z</updated><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><summary>Spent the day learning devops and system design. The first lesson is always the same: every system has limits. You cannot have everything at once, so you decide what to give up. Even the CAP theorem is just a polite way of saying &quot;pick two&quot;.
+
+Life feels designed the same way. Oliver Burkeman's Four Thousand Weeks says the trap is not wasting time, it is demanding that every hour justify itself. A good engineer accepts the limits of the system and designs around them. Maybe a good life does too.</summary><content type="html">&lt;p&gt;
+Spent the day learning devops and system design. The first lesson is always the same: every system has limits. You cannot have everything at once, so you decide what to give up. Even the &lt;a href=&quot;https://en.wikipedia.org/wiki/CAP_theorem&quot;&gt;CAP theorem&lt;/a&gt; is just a polite way of saying &quot;pick two&quot;.
+&lt;/p&gt;
+
+&lt;p&gt;
+Life feels designed the same way. Oliver Burkeman's &lt;a href=&quot;https://time.com/charter/6120170/four-thousand-weeks-by-oliver-burkeman-time-management-for-mortals/&quot;&gt;Four Thousand Weeks&lt;/a&gt; says the trap is not wasting time, it is demanding that every hour justify itself. A good engineer accepts the limits of the system and designs around them. Maybe a good life does too.
+&lt;/p&gt;
+
+&lt;p&gt;
+Tab Log
+&lt;/p&gt;
+&lt;ul class=&quot;org-ul&quot;&gt;
+&lt;li&gt;&lt;a href=&quot;https://time.com/charter/6120170/four-thousand-weeks-by-oliver-burkeman-time-management-for-mortals/&quot;&gt;Four Thousand Weeks&lt;/a&gt; by Oliver Burkeman&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://sive.rs/hellyeah&quot;&gt;Hell Yeah or No&lt;/a&gt; by Derek Sivers, a quick filter for what to give up&lt;/li&gt;
+&lt;/ul&gt;</content></entry><entry><title>Nostr is the protocol it should have been</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-01" /><id>https://idlip.in/pose/#2026-12-01</id><published>2026-12-01T16:30:00Z</published><updated>2026-12-01T16:30:00Z</updated><category term="nostr" label="nostr" scheme="https://idlip.in/tags/"></category><category term="socialmedia" label="socialmedia" scheme="https://idlip.in/tags/"></category><summary>I have fallen for Nostr (Notes and Other Stuff Transmitted by Relays). One small signed note, a few dumb relays, and a key that is your identity: no server owns you, and nobody can take your name. I believe this is the future, and honestly the protocol social media should have been from the start.
 
 I loved it enough to kickstart and write nnnostr, a Gnus backend that turns my mail reader into a Nostr client. Notes show up like mail, and replies land in their own group. You can find me at my npub.</summary><content type="html">&lt;p&gt;
 I have fallen for &lt;a href=&quot;https://nostr.org/&quot;&gt;Nostr&lt;/a&gt; (Notes and Other Stuff Transmitted by Relays). One small signed note, a few dumb relays, and a key that is your identity: no server owns you, and nobody can take your name. I believe this is the future, and honestly the protocol social media should have been from the start.
@@ -22,7 +38,7 @@ The name NOSTR; &lt;b&gt;Notes and Other Stuff Transmitted by Relays&lt;/b&gt; i
 &lt;/p&gt;
 
 &lt;p&gt;
-Further reading
+Tab Log
 &lt;/p&gt;
 &lt;ul class=&quot;org-ul&quot;&gt;
 &lt;li&gt;&lt;a href=&quot;https://github.com/idlip/nnnostr&quot;&gt;nnnostr&lt;/a&gt;, my Gnus backend for Nostr&lt;/li&gt;
@@ -41,7 +57,7 @@ So the user should never be the one left to &quot;try it out&quot;. The develope
 &lt;/p&gt;
 
 &lt;p&gt;
-Further reading
+Tab Log
 &lt;/p&gt;
 &lt;ul class=&quot;org-ul&quot;&gt;
 &lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Eating_your_own_dog_food&quot;&gt;en.wikipedia.org/wiki/Eating_your_own_dog_food&lt;/a&gt;&lt;/li&gt;
@@ -69,7 +85,7 @@ The &lt;a href=&quot;https://redlib.catsarch.com/r/KDRAMA/comments/1y7fj4w/100_d
 &lt;/p&gt;
 
 &lt;p&gt;
-Further reading
+Tab Log
 &lt;/p&gt;
 &lt;ul class=&quot;org-ul&quot;&gt;
 &lt;li&gt;&lt;a href=&quot;https://www.weekendnotes.com/100-days-of-deception-tv-series-review/&quot;&gt;100 Days of Deception TV Series Review&lt;/a&gt; on WeekendNotes&lt;/li&gt;
@@ -100,7 +116,7 @@ The closest I have come to answers is a TV show I loved: &lt;a href=&quot;https:
 &lt;/p&gt;
 
 &lt;p&gt;
-Further reading
+Tab Log
 &lt;/p&gt;
 &lt;ul class=&quot;org-ul&quot;&gt;
 &lt;li&gt;&lt;a href=&quot;https://www.popsci.com/jason-silva-on-evolution-natgeos-brain-games/&quot;&gt;What Five Seasons of Brain Games Taught Us About Our Brains&lt;/a&gt;, Jason Silva on PopSci&lt;/li&gt;
@@ -205,7 +221,7 @@ I should write about my hate towards the reaction system altogether as a blog po
 &lt;/p&gt;
 
 &lt;p&gt;
-Further reading
+Tab Log
 &lt;/p&gt;
 &lt;ul class=&quot;org-ul&quot;&gt;
 &lt;li&gt;&lt;a href=&quot;https://write.as/addie/likes-ruined-everything&quot;&gt;Likes ruined everything&lt;/a&gt; on Analog Dreams&lt;/li&gt;
@@ -298,13 +314,13 @@ Stuck song syndrome is the loop of a music bit or tune that keeps rolling into y
 This totally annoys every day life and heck people should listen to more beep noise to counter this.
 &lt;/p&gt;</content></entry><entry><title>The comfort of borrowed choices.</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-11-09" /><id>https://idlip.in/pose/#2026-11-09</id><published>2026-11-09T16:30:00Z</published><updated>2026-11-09T16:30:00Z</updated><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><category term="consumerism" label="consumerism" scheme="https://idlip.in/tags/"></category><summary>We have become so accustomed to what is served to us that we rarely pause to question what we actually need. From thoughts to food, entertainment to everyday choices, convenience has slowly replaced curiosity, and consumption has taken the place of creation. We mistake having endless options for having freedom, while rarely questioning who made those choices available to us in the first place.
 
-Further reading</summary><content type="html">&lt;p&gt;
+Tab Log</summary><content type="html">&lt;p&gt;
 We have become so accustomed to what is served to us that we rarely pause to question what we actually need.
 From thoughts to food, entertainment to everyday choices, convenience has slowly replaced curiosity, and consumption has taken the place of creation. We mistake having endless options for having freedom, while rarely questioning who made those choices available to us in the first place.
 &lt;/p&gt;
 
 &lt;p&gt;
-Further reading
+Tab Log
 &lt;/p&gt;
 &lt;ul class=&quot;org-ul&quot;&gt;
 &lt;li&gt;&lt;a href=&quot;https://www.marxists.org/reference/archive/debord/society.htm&quot;&gt;The Society of the Spectacle&lt;/a&gt; by Guy Debord&lt;/li&gt;
