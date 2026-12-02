@@ -73,7 +73,7 @@ Recently came across [[https://www.kashyapsuhas.com/blog/30][30 things at 30]], 
 We have become so accustomed to what is served to us that we rarely pause to question what we actually need.
 From thoughts to food, entertainment to everyday choices, convenience has slowly replaced curiosity, and consumption has taken the place of creation. We mistake having endless options for having freedom, while rarely questioning who made those choices available to us in the first place.
 
-Further reading
+Tab Log
 - [[https://www.marxists.org/reference/archive/debord/society.htm][The Society of the Spectacle]] by Guy Debord
 - [[https://en.wikipedia.org/wiki/Amusing_Ourselves_to_Death][Amusing Ourselves to Death]] by Neil Postman
 - [[https://en.wikipedia.org/wiki/Manufacturing_Consent][Manufacturing Consent]] by Edward S. Herman and Noam Chomsky
@@ -139,7 +139,7 @@ The page you are looking at is reworked to have weekly grouping, although I stri
 
 I should write about my hate towards the reaction system altogether as a blog post, and I should find a way to hide them everywhere. I know it's very useful, but I totally hate it. At least a respectful way to hide them, as a user preference, would help. YouTube did it, but on their end; I'd prefer it on the user (client) end.
 
-Further reading
+Tab Log
 - [[https://write.as/addie/likes-ruined-everything][Likes ruined everything]] on Analog Dreams
 - [[https://journal.jatan.space/mastodon-and-the-fediverse-is-noisy/][Mastodon and the Fediverse is too noisy. Why?]] on Jatan's Journal
 - [[https://computationalculture.net/what-do-metrics-want/][What Do Metrics Want?]] by Benjamin Grosser
@@ -219,7 +219,7 @@ Sometimes life feels intertwined like a spiral. We think we are the ones decidin
 
 The closest I have come to answers is a TV show I loved: [[https://en.wikipedia.org/wiki/Brain_Games_(2011_TV_series)][Brain Games]] on Nat Geo. Episode after episode, it showed how easily the brain is fooled, and how much of what we feel and choose is shaped quietly by perception and the people around us. S2 to S6 were OG, and shot out in public with Jason Silva. It should have run longer, but it is relevant at any time and never gets old.
 
-Further reading
+Tab Log
 - [[https://www.popsci.com/jason-silva-on-evolution-natgeos-brain-games/][What Five Seasons of Brain Games Taught Us About Our Brains]], Jason Silva on PopSci
 - [[https://singularityhub.com/2014/03/06/in-depth-with-jason-silva-brain-games-trance-states-and-the-abomination-of-death/][In Depth With Jason Silva: Brain Games, Trance States, and The Abomination of Death]] on Singularity Hub
 - [[https://moonaricathoughts.substack.com/p/when-your-mind-fluctuates-a-sign-of-inconsistent-motivation][When your mind fluctuates: a sign of inconsistent motivation]] on Moonarica Thoughts
@@ -238,7 +238,7 @@ Unlike any other K-drama, it is bilingual. The Korean and Japanese speech is int
 
 The [[https://redlib.catsarch.com/r/KDRAMA/comments/1y7fj4w/100_days_of_deception_episodes_15_16][finale discussion on r/KDRAMA]] describes it all truly well.
 
-Further reading
+Tab Log
 - [[https://www.weekendnotes.com/100-days-of-deception-tv-series-review/][100 Days of Deception TV Series Review]] on WeekendNotes
 - [[https://www.koreatimes.co.kr/entertainment/shows-dramas/20261013/100-days-of-deception-blends-intrigue-with-historical-resonance][100 Days of Deception blends intrigue with historical resonance]] on The Korea Times
 - [[https://www.thereviewgeek.com/ultimateguide-100daysofdeception/][Every Episode Recap, Review and Ending Explained]] on The Review Geek
@@ -248,7 +248,7 @@ A developer often thinks in one dimension: does the feature work? A user asks a 
 
 So the user should never be the one left to "try it out". The developer should be the first and most stubborn user of what they build, living with it day in and day out. When the rough edges hurt you first, you fix them before anyone else has to.
 
-Further reading
+Tab Log
 - https://en.wikipedia.org/wiki/Eating_your_own_dog_food
 - [[https://shkspr.mobi/blog/2026/03/bored-of-eating-your-own-dogfood-try-smelling-your-own-farts/][Bored of eating your own dogfood? Try smelling your own farts]] by Terence Eden ([[https://news.ycombinator.com/item?id=47477158][HN discussion]])
 
@@ -263,9 +263,18 @@ One more honest thought: Nostr seems to be winning more for content creators tha
 
 The name NOSTR; *Notes and Other Stuff Transmitted by Relays* itself says/stands for what it is in hindsight.
 
-Further reading
+Tab Log
 - [[https://github.com/idlip/nnnostr][nnnostr]], my Gnus backend for Nostr
 - [[https://github.com/nostr-protocol/nips][NIPs]], the protocol specs
 - [[https://buytaert.net/nostr-love-at-first-sight][Nostr, love at first sight]] by Dries Buytaert
 - [[https://nate.mecca1.net/posts/2026-03-08_microblogging-protocols-v3/][Microblogging protocols, v3]] by Nate, an honest comparison of Nostr, ActivityPub and AT
 - [[https://njump.me/nevent1qqsr7a3ahxkhg8rusgn2sy9n7pvs9rlvax334v0e8kuf6nhfy2hn4vqpz3mhxue69uhhyetvv9ujuerpd46hxtnfdupzqv6a2ts6x8t7nhfpfz0dgprpvtt637p6hlu5r3je8l84fmn23q9yqhrp4n][My first nostr note]] along with this pose
+
+* [2026-12-02 Wed] Every system has limits, so does a life :philosophy:
+Spent the day learning devops and system design. The first lesson is always the same: every system has limits. You cannot have everything at once, so you decide what to give up. Even the [[https://en.wikipedia.org/wiki/CAP_theorem][CAP theorem]] is just a polite way of saying "pick two".
+
+Life feels designed the same way. Oliver Burkeman's [[https://time.com/charter/6120170/four-thousand-weeks-by-oliver-burkeman-time-management-for-mortals/][Four Thousand Weeks]] says the trap is not wasting time, it is demanding that every hour justify itself. A good engineer accepts the limits of the system and designs around them. Maybe a good life does too.
+
+Tab Log
+- [[https://time.com/charter/6120170/four-thousand-weeks-by-oliver-burkeman-time-management-for-mortals/][Four Thousand Weeks]] by Oliver Burkeman
+- [[https://sive.rs/hellyeah][Hell Yeah or No]] by Derek Sivers, a quick filter for what to give up
