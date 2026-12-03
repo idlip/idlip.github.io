@@ -66,6 +66,33 @@ og:
     done < <(find {{public}} -name og.svg)
     echo "og: $count cards in static/og"
 
+# Cut the Nerd icon font down to the icons the sources use. Run it after adding an icon.
+icons:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    codes=$(python3 -I -c '
+    import pathlib, re, sys
+    # A literal icon, or an escape such as \u{F075A}, , \U000F075A or \f075 (CSS).
+    pattern = re.compile(r"[-\U000f0000-\U000ffffd]|\\(?:u\{?|U00|x)?([0-9A-Fa-f]{4,6})\}?")
+    def is_icon(code):
+        return 0xE000 <= code <= 0xF8FF or 0xF0000 <= code <= 0xFFFFD
+    codes = set()
+    for folder in sys.argv[1:]:
+        for path in pathlib.Path(folder).rglob("*"):
+            if path.suffix not in (".el", ".org", ".js", ".css"):
+                continue
+            for match in pattern.finditer(path.read_text(encoding="utf-8")):
+                code = int(match[1], 16) if match[1] else ord(match[0])
+                if is_icon(code):
+                    codes.add(code)
+    if not codes:
+        sys.exit("icons: no icons found")
+    print(",".join(f"U+{code:04X}" for code in sorted(codes)))
+    ' theme site assets content)
+    uvx --from fonttools --with brotli pyftsubset data/fonts/symbols-nerd.woff2 \
+        --unicodes="$codes" --drop-tables+=PfEd --flavor=woff2 --output-file=static/fonts/symbols-nerd.woff2
+    echo "icons: $(tr ',' '\n' <<< "$codes" | wc -l) icons in static/fonts/symbols-nerd.woff2"
+
 # Run every test.
 test:
     emacs --batch -Q -L denden -L denden/example -L site -L theme -l ert \

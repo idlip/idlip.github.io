@@ -50,12 +50,11 @@ the end. The step you land on is remembered.
 
 ** Font mode
 
-Five modes, and *Mixed is the default* for a first visit.
+Four modes, and *Mixed is the default* for a first visit.
 
 | Mode            | Prose                | Structure, meta, UI | Code |
 |-----------------+----------------------+---------------------+------|
-| Mixed           | serif                | sans                | mono |
-| Serif           | serif                | serif               | mono |
+| Mixed           | sans                 | mono                | mono |
 | Sans            | sans                 | sans                | mono |
 | Mono            | mono                 | mono                | mono |
 | Browser default | your browser's font  | your browser's font | mono |

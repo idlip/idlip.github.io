@@ -32,10 +32,9 @@
     --day-7: var(--base09);
 
     --heading-font: "impress", "nerd-icons", sans-serif;
-    --sans-font: "code-ace", "nerd-icons", sans-serif;
+    --sans-font: "code-haki", "nerd-icons", sans-serif;
     --code-font: "code-op", "nerd-icons", monospace;
-    --serif-font: "code-haki", "nerd-icons", serif;
-    --body-font-family: var(--serif-font);
+    --body-font-family: var(--sans-font);
 
     --measure: 52rem;
     --gutter: clamp(1rem, 4vw, 2rem);
@@ -56,13 +55,6 @@
   }
   [data-font="mono"] {
     --body-font-family: var(--code-font);
-  }
-  [data-font="sans"] {
-    --body-font-family: var(--sans-font);
-  }
-  [data-font="serif"],
-  [data-font="mixed"] {
-    --body-font-family: var(--serif-font);
   }
   /* Only the icon font is named; every other glyph falls back to the reader's own browser font. */
   [data-font="default"] {
@@ -157,18 +149,51 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "code-ace";
-  src: url("../fonts/code-ace.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
   font-family: "code-op";
   src: url("../fonts/code-op.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
+  font-family: "code-op";
+  src: url("../fonts/code-op-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "code-op";
+  src: url("../fonts/code-op-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "code-op";
+  src: url("../fonts/code-op-bold-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
   font-family: "code-haki";
   src: url("../fonts/code-haki.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "code-haki";
+  src: url("../fonts/code-haki-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "code-haki";
+  src: url("../fonts/code-haki-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "code-haki";
+  src: url("../fonts/code-haki-bold-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
@@ -1101,7 +1126,7 @@
     }
   }
 
-  /* Mixed mode: prose reads in serif, scanned UI (header, footer, meta, labels) in sans. */
+  /* Mixed mode: prose reads in sans, scanned UI (header, footer, meta, labels) in mono. */
   [data-font="mixed"]
     :is(
       body > header,
@@ -1113,7 +1138,7 @@
       th,
       #palette-dialog
     ) {
-    font-family: var(--sans-font);
+    font-family: var(--code-font);
   }
 }
 
