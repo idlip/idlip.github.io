@@ -32,7 +32,7 @@ else setTimeout(loadUmami,2000);
 if(document.prerendering) document.addEventListener('prerenderingchange',idle,{once:true});
 else idle();
 })();
-</script></head><body><a class="skip-link" href="#main">Skip to content</a><header><a href="/" class="site-title" title="Still reading? You're officially a regular now" data-quotes="[&quot;My heart beats when you see me...&quot;,&quot;Gaming, tinkering and breathing inside Emacs&quot;,&quot;Thank you for your time given to my site&quot;,&quot;Coffee is bad, Buy Me Protein&quot;,&quot;Magic… is all about lie, and skill at play&quot;,&quot;Writing it down is 80% work done&quot;,&quot;Still reading? You're officially a regular now&quot;,&quot;Hovering on titles? You must be a developer&quot;,&quot;Judging my CSS? It judged you first&quot;,&quot;Shouldn't you be working right now?&quot;,&quot;You're here instead of doom-scrolling. Proud of you&quot;,&quot;You've been reading for a while. Water break?&quot;,&quot;Found a typo? Free chat if you email it to me&quot;,&quot;A simple thanks makes both of our day delightful&quot;,&quot;Enough touching me, touch the grass now&quot;]">Dilip's Log</a><div><nav aria-label="Site"><ul><li><a href="/log/">Log</a></li><li><a href="/pose/">Pose</a></li><li><a href="/wander/">Wander</a></li><li><a href="/media/">Media</a></li><li><a href="/about/">About</a></li><li><a href="#all-pages">More…</a></li></ul></nav><p class="toolbar" hidden data-requires-js><button type="button" data-action="cycle-width" aria-label="Content width" title="Content width"><span class="nf" aria-hidden="true">󰭣</span></button><button type="button" data-action="cycle-font" aria-label="Font mode" title="Font mode"><span class="nf" aria-hidden="true">󰛖</span></button><button type="button" data-action="open-schemes" aria-label="Color scheme" title="Color scheme"><span class="nf" aria-hidden="true">󰉦</span></button><button type="button" data-action="toggle-theme" aria-label="Dark or light" title="Dark or light"><span class="nf" aria-hidden="true"></span><span class="nf" aria-hidden="true"></span></button><button type="button" data-action="random-page" aria-label="Random page" title="Random page"><span class="nf" aria-hidden="true"></span></button><button type="button" data-action="open-palette" aria-keyshortcuts="x" title="Search and commands (x)">M-x <span class="nf" aria-hidden="true">󰠳</span></button><output class="toast" popover="manual" role="status"></output></p></div></header><main id="main"><article><header><h1>Remaking the site: Hakimacs to Kenbun</h1><p><time datetime="2026-11-19">2026-11-19</time> · updated <time datetime="2026-11-20">2026-11-20</time> · 2 min read (367 words)<br /><a href="/tags/denden/">#denden</a> <a href="/tags/webdev/">#webdev</a></p></header><p>
+</script></head><body><a class="skip-link" href="#main">Skip to content</a><header><a href="/" class="site-title" title="Hovering on titles? You must be a developer" data-quotes="[&quot;My heart beats when you see me...&quot;,&quot;Gaming, tinkering and breathing inside Emacs&quot;,&quot;Thank you for your time given to my site&quot;,&quot;Coffee is bad, Buy Me Protein&quot;,&quot;Magic… is all about lie, and skill at play&quot;,&quot;Writing it down is 80% work done&quot;,&quot;Still reading? You're officially a regular now&quot;,&quot;Hovering on titles? You must be a developer&quot;,&quot;Judging my CSS? It judged you first&quot;,&quot;Shouldn't you be working right now?&quot;,&quot;You're here instead of doom-scrolling. Proud of you&quot;,&quot;You've been reading for a while. Water break?&quot;,&quot;Found a typo? Free chat if you email it to me&quot;,&quot;A simple thanks makes both of our day delightful&quot;,&quot;Enough touching me, touch the grass now&quot;]">Dilip's Log</a><div><nav aria-label="Site"><ul><li><a href="/log/">Log</a></li><li><a href="/pose/">Pose</a></li><li><a href="/wander/">Wander</a></li><li><a href="/media/">Media</a></li><li><a href="/about/">About</a></li><li><a href="#all-pages">More…</a></li></ul></nav><p class="toolbar" hidden data-requires-js><button type="button" data-action="cycle-width" aria-label="Content width" title="Content width"><span class="nf" aria-hidden="true">󰭣</span></button><button type="button" data-action="cycle-font" aria-label="Font mode" title="Font mode"><span class="nf" aria-hidden="true">󰛖</span></button><button type="button" data-action="open-schemes" aria-label="Color scheme" title="Color scheme"><span class="nf" aria-hidden="true">󰉦</span></button><button type="button" data-action="toggle-theme" aria-label="Dark or light" title="Dark or light"><span class="nf" aria-hidden="true"></span><span class="nf" aria-hidden="true"></span></button><button type="button" data-action="random-page" aria-label="Random page" title="Random page"><span class="nf" aria-hidden="true"></span></button><button type="button" data-action="open-palette" aria-keyshortcuts="x" title="Search and commands (x)">M-x <span class="nf" aria-hidden="true">󰠳</span></button><output class="toast" popover="manual" role="status"></output></p></div></header><main id="main"><article><header><h1>Remaking the site: Hakimacs to Kenbun</h1><p><time datetime="2026-11-19">2026-11-19</time> · updated <time datetime="2026-11-20">2026-11-20</time> · 2 min read (367 words)<br /><a href="/tags/denden/">#denden</a> <a href="/tags/webdev/">#webdev</a></p></header><p>
 In January I wrote about <a href="/log/revamp-blog-2026/">Revamp the blogs</a> and in march about <a href="/log/emacs-theme-site/">Replenish theme - its Emacsy</a>. Now, here we go once more. <i>Same same, but really different</i>
 </p>
 
@@ -46,16 +46,16 @@ The new look is <i>Kenbun</i>, named after <a href="https://onepiece.fandom.com/
 <div id="outline-container-before-and-after" class="outline-2">
 <h2 id="before-and-after">Before and after<a class="heading-anchor" href="#before-and-after" aria-label="Link to this section">#</a></h2>
 <div class="outline-text-2" id="text-before-and-after">
-<div class="grid" id="orgbe042ad">
+<div class="grid" id="org7d40876">
 
-<figure id="org6e4a4f8">
+<figure id="org381e60c">
 <img src="/images/kenbun/hakimacs-home.webp" alt="hakimacs-home.webp" loading="lazy" decoding="async">
 
 <figcaption>Before: the home page as an Emacs window, with menu bar and modeline</figcaption>
 </figure>
 
 
-<figure id="org6ad1352">
+<figure id="orgc042653">
 <img src="/images/kenbun/home.webp" alt="home.webp" loading="lazy" decoding="async">
 
 <figcaption>After: the home page in Kenbun, title, links and a plain column</figcaption>
@@ -63,16 +63,16 @@ The new look is <i>Kenbun</i>, named after <a href="https://onepiece.fandom.com/
 
 </div>
 
-<div class="grid" id="orga50563d">
+<div class="grid" id="orgaeef3af">
 
-<figure id="org37abb42">
+<figure id="org0a15016">
 <img src="/images/kenbun/hakimacs-list.webp" alt="hakimacs-list.webp" loading="lazy" decoding="async">
 
 <figcaption>Before: the posts listing page</figcaption>
 </figure>
 
 
-<figure id="orge56491f">
+<figure id="orge742ad7">
 <img src="/images/kenbun/list.webp" alt="list.webp" loading="lazy" decoding="async">
 
 <figcaption>After: the new simple listing page</figcaption>
@@ -81,16 +81,16 @@ The new look is <i>Kenbun</i>, named after <a href="https://onepiece.fandom.com/
 </div>
 
 
-<div class="grid" id="org272af9c">
+<div class="grid" id="org32b5272">
 
-<figure id="org36698bc">
+<figure id="org17fa06b">
 <img src="/images/kenbun/hakimacs-post.webp" alt="hakimacs-post.webp" loading="lazy" decoding="async">
 
 <figcaption>Before: a post inside the Emacs frame</figcaption>
 </figure>
 
 
-<figure id="orge8f2730">
+<figure id="orgb2e562a">
 <img src="/images/kenbun/post.webp" alt="post.webp" loading="lazy" decoding="async">
 
 <figcaption>After: the same post, just the words</figcaption>

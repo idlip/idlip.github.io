@@ -30,7 +30,6 @@
 
   var FONT_MODES = [
     { value: "mixed", label: "Mixed" },
-    { value: "serif", label: "Serif" },
     { value: "sans", label: "Sans" },
     { value: "mono", label: "Mono" },
     { value: "default", label: "Browser default" },
