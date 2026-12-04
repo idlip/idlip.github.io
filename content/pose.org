@@ -278,3 +278,15 @@ Life feels designed the same way. Oliver Burkeman's [[https://time.com/charter/6
 Tab Log
 - [[https://time.com/charter/6120170/four-thousand-weeks-by-oliver-burkeman-time-management-for-mortals/][Four Thousand Weeks]] by Oliver Burkeman
 - [[https://sive.rs/hellyeah][Hell Yeah or No]] by Derek Sivers, a quick filter for what to give up
+
+* [2026-12-03 Thu] Burnout is a systemic problem, not an individual failure :psychology:
+Read Anne Helen Petersen's [[https://www.buzzfeednews.com/article/annehelenpetersen/millennials-burnout-generation-debt-work][How Millennials Became The Burnout Generation]] and it so written aptly me to today's world, almost point by point.
+
+* [2026-12-04 Fri] Defend or prove :philosophy:
+Justice only prefers proof, but to defend is to avoid. There is a difference between the two that most people miss. In an argument everyone likes to defend, but few care to prove.
+
+Defending is what makes people, the jokers, and the defense slowly turns into denial. Proof settles a question; defense only keeps it alive.
+
+Tab Log
+- [[https://en.wikipedia.org/wiki/Burden_of_proof_(philosophy)][Burden of proof]] in philosophy
+- [[https://en.wikipedia.org/wiki/Denial_(Freud)][Denial]], which psychology lists as a classic defense mechanism
