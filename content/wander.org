@@ -12,9 +12,8 @@ Inspired and made with: [[https://codeberg.org/susam/wander][Wander by Susam]]
 
 #+begin_quote
 Not All Those Who Wander Are Lost
-
--- J.R.R Tolkein
 #+end_quote
+  - J.R.R Tolkein
 
 * Neighbour Consoles
 

@@ -290,3 +290,22 @@ Defending is what makes people, the jokers, and the defense slowly turns into de
 Tab Log
 - [[https://en.wikipedia.org/wiki/Burden_of_proof_(philosophy)][Burden of proof]] in philosophy
 - [[https://en.wikipedia.org/wiki/Denial_(Freud)][Denial]], which psychology lists as a classic defense mechanism
+
+* [2026-12-06 Sun] You can't do it all, so just stop trying :psychology:
+Found a [[https://redlib.catsarch.com/r/productivity/comments/adjmju/how_millennials_became_the_burnout_generation/edhn08l/?context=3#edhn08l][reply on r/productivity]] to the burnout article, and I agree with most of it. A lot of what we call burnout is not overwork but distraction: more free time than ever, and still no time, because the feeds take it first.
+
+#+begin_quote
+Netflix doesn't watch itself. Facebook updates are not mandatory. Twitter doesn't need your witticisms.
+#+end_quote
+
+Its ending says it best: "You can't do it all. So just stop trying." The system is still unfair, but half the load is one we pick up ourselves, and that half we can put down.
+
+* [2026-12-07 Mon] Everything is easy, everything is hard :ai:philosophy:
+Everything is easy now. AI writes the code, answers the question, behaves like human; tools and knowledge have become cheap and available to all. Yet everything is hard: time, health, system, economy, a calm mind. The things that got cheap are not the things that make a life.
+
+This is not a people's failure, but a system. The toll is human: job insecurity, endless competition, survival of the fittest, more complex lives and the headache of governance on top. Nobody can live a simple life these days. In fact, simple now reads as stationary, and stationary reads as dead.
+
+Tab Log
+- [[https://en.wikipedia.org/wiki/Red_Queen%27s_race][Red Queen's race]], running as fast as you can just to stay in the same place
+- [[https://en.wikipedia.org/wiki/The_Burnout_Society][The Burnout Society]] by Byung-Chul Han, and an [[https://apposition.substack.com/p/the-burnout-society][essay on it]] ([[https://news.ycombinator.com/item?id=29249793][HN discussion]])
+
