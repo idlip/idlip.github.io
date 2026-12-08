@@ -5,57 +5,77 @@ The journey begins.
 
 A personal static website can be rich and valuable, both to write and to read.
 
-I started with Hugo. I wrote directly in Org-mode (=content/*.org=, rendered by Hugo's own go-org support), because Emacs is the one true way to write.
-
-Hugo's theme went through a full rewrite a few times: [[https://github.com/idlip/hakimacs][hakimacs]], living in =themes/emacs/= as a
-submodule. Hugo is now the legacy build. The current build is denden, an Emacs Lisp static site
-generator, described below.
+This repository is [[https://idlip.in][idlip.in]]. I write everything in Org mode in Emacs. An Emacs Lisp library of my own, Denden, turns the Org files into the site. Hugo built the site before; it is retired.
 
 I hope this is a soothing read for you.
 
-* Denden: build and preview the site
+* How the site is made
+Three Emacs Lisp files build the site. Each has its own =README.org=.
+- =denden/denden.el= :: Denden, the engine. It builds a website from Org files on Org's own export. It holds nothing about this site, and it has its own example site at https://denden.idlip.in/.
+- =site/site.el= :: this site: its settings, menus, colour schemes, page layouts and extra files (feeds, search index, Wander files, OG cards, Nostr notes).
+- =theme/theme.el= :: this site's HTML templates, written as Lisp lists.
 
-Denden is the current build. It replaces Hugo. Three files make it up: =denden/denden.el= (the core
-build library, reusable by any Org-based site), =site/site.el= (this site's own configuration and
-rendering), and =theme/theme.el= (this site's templates). Each file has its own =README.org= with more
-detail.
+Every build is full and clean. It writes into =public-denden.new/=, checks every internal link, then swaps it into =public-denden/=. A failed build keeps the old site.
 
-** For everyday use
-*** Load it once per Emacs session
+Other folders:
+- =content/= :: the pages. =content/log/= has one Org file per post. =content/pose.org= holds the Pose entries. The other files are single pages (about, now, uses, links, wander and more).
+- =assets/= :: the style sheets and the one script.
+- =static/= :: files copied as they are: images, fonts, OG card PNGs, =.well-known/nostr.json=.
+- =data/schemes/= :: base16 colour schemes (a git submodule), turned once into =site/site-schemes-base16.el=.
 
-#+begin_src elisp
-(dolist (dir '("denden" "site" "theme"))
-  (add-to-list 'load-path (expand-file-name dir default-directory)))
-(require 'site)   ;; also loads denden.el and theme.el
+* Writing
+** A Log post
+One Org file in =content/log/=:
+
+#+begin_src org
+,#+title: Art of Getting things Done
+,#+date: [2024-02-03 Sat]
+,#+tags: snippets gtd
+,#+aliases: posts/art-gtd
 #+end_src
 
-Or, from the shell, for any one-off command below:
+Other keywords: =#+draft: t= leaves the post out of a normal build, =#+toc: t= adds a table of contents, =#+no_comment: t= drops the reply box, =#+description:= sets the summary. The full list is in =denden/README.org= ("Writing pages").
 
-#+begin_src sh
-emacs -Q --batch -L denden -L site -L theme \
-  -l denden/denden.el -l theme/theme.el -l site/site-schemes-base16.el -l site/site.el \
-  --eval "(denden-build)"
+** A Pose entry
+Pose holds short thoughts. Each entry is one top-level heading in =content/pose.org=, added at the bottom of the file:
+
+#+begin_src org
+,* [2026-12-08 Tue] A title :tag:
+A short thought.
 #+end_src
 
-*** Commands (M-x, once loaded)
+The date is the entry's address, such as =/pose/#2026-12-08=. The page shows the newest entries first, grouped by week. Tags share =/tags/= with Log posts.
 
-- ~denden-preview-current-file~ :: rebuild the file you are editing and open or refresh it in a browser.
-  This is the everyday command while writing. The first call starts the
-  preview server and opens the tab. Every later call rebuilds and lets
-  live reload refresh the page. It also works on a subtree post, with
-  point inside it, in a container file.
-- ~denden-build~ :: build the whole site. It uses the cache and skips unchanged pages.
-- ~denden-clean-build~ :: clear the cache, then rebuild everything.
-- ~denden-build-serve~ :: build, then serve with ~denden-preview-command~ (a plain HTTP server, by default).
-- ~denden-clean~ :: delete the publishing directory. It does not rebuild.
-- ~denden-lint~ :: run the accessibility and structure linter over the current build.
-- ~denden-list-drafts~ :: list every post with =#+draft: t=.
-- ~denden-diff~ :: compare two rendered HTML files, structurally. A debugging aid.
-- ~denden-new~ :: create a post. It asks for a title, tags (completed against existing ones), and whether the post is a draft.
-- ~denden-find~ :: find a file, scoped to the repo root.
-- ~denden-site~ :: switch to the repo root as the active project.
+* Commands
+All tasks are =just= recipes. Run =just= to list them.
 
-Output goes to =public-denden/= (~denden-publishing-directory~).
+| Command                 | What it does                                                                              |
+|-------------------------+-------------------------------------------------------------------------------------------|
+| =just build=              | Build the site into =public-denden/=.                                                       |
+| =just dev=                | Rebuild on every change, with drafts and =localhost= addresses.                             |
+| =just web=                | Serve =public-denden/= at http://localhost:7777. Run it in its own terminal.                |
+| =just deploy=             | Build, push the site to the =gh-pages= branch, then run =just nostr=.                         |
+| =just nostr [DAYS]=       | Send the Pose entries of the last DAYS days (7 by default) to Nostr, asking for each.     |
+| =just check=              | Byte-compile with warnings as errors, lint the engine, then run the tests.                |
+| =just test=               | Run every test.                                                                           |
+| =just og=                 | Turn each =og.svg= of the last build into =static/og/NAME.png=. Run it by hand after a build. |
+| =just icons=              | Cut the Nerd icon font down to the icons the sources use. Run it after adding an icon.    |
+| =just favicon IMAGE NAME= | Make the favicons from an image.                                                          |
+| =just format=             | Format CSS, JS, JSON and YAML with treefmt.                                               |
+| =just setup=              | Install the git hooks.                                                                    |
+
+From Emacs, =M-x denden-build= builds the site once =site/site.el= is loaded.
+
+* Nostr
+The site is the source. Nostr gets a copy of each Pose entry (Log posts are not sent yet).
+- My identity: =dilip@idlip.in= (NIP-05, served from =static/.well-known/nostr.json=).
+- Each build writes =public-denden/nostr/pose.jsonl=: one unsigned Nostr note (kind 1) per Pose entry. A note is the title, the body as plain text with full link addresses, and the entry's address. Its tags are the heading tags (=t=) and the address (=r=). The file holds public text only.
+- A note's time is the entry's own time. The same entry always makes the same note, so relays keep only one copy when it is sent again. An entry edited after it was sent goes out as a new note.
+- =just nostr= shows each note from the last days and asks before it sends. My Gnus back end, [[https://github.com/idlip/nnnostr][nnnostr]], signs with nak and sends to the relays in =site-nostr-relays=.
+- The key comes from auth-source: =machine nostr login NPUB password NSEC= (or a =bunker://= address). It goes to nak only for that one command, never on a command line.
+- Settings, as environment variables:
+  - =NOSTR_AUTH_SOURCE= :: the auth-source file or collection, =~/.authinfo.gpg= by default.
+  - =NNNOSTR_DIRECTORY= :: the nnnostr folder, =~/projects/nnnostr= by default.
 
 * Ideas
 - [ ] [[https://en.andros.dev/blog/ddd78757/quick-tutorial-to-get-started-on-org-social/][setup org-social for my site]] - Should be fairly simple
