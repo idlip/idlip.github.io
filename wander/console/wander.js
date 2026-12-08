@@ -97,6 +97,7 @@ pages:
   "https://deadsimpletech.com/blog/why-dont-people-use-git-properly",
   "https://www.zolkos.com/2025/12/03/vanilla-css-is-all-you-need",
   "https://vickiboykis.com/",
+  "https://ishadeed.com/article/web-personality/",
   "https://dbushell.com/uses/",
   "https://planetscale.com/blog/what-is-n-1-query-problem-and-how-to-solve-it",
   "https://yannesposito.com/",
