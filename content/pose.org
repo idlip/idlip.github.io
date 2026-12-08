@@ -309,3 +309,20 @@ Tab Log
 - [[https://en.wikipedia.org/wiki/Red_Queen%27s_race][Red Queen's race]], running as fast as you can just to stay in the same place
 - [[https://en.wikipedia.org/wiki/The_Burnout_Society][The Burnout Society]] by Byung-Chul Han, and an [[https://apposition.substack.com/p/the-burnout-society][essay on it]] ([[https://news.ycombinator.com/item?id=29249793][HN discussion]])
 
+
+* [2026-12-08 Tue] The stone on the road :philosophy:
+What do we emphasize in life? Small details are nice; less is more. Yet once those small details become common, we stop noticing them, just like a stone on the road we walk past every day.
+
+Why don't we really appreciate the small details, or give even the tiny bits their due? Obviously they add little value, but still.
+
+In life we set so many things as goals, and keep forgetting the tiny, simple ones. Because they are common and available to all, we take them for granted without knowing their value, and chase the scarce and precious instead. Get it, and we call it success, a life dream, an aim.
+
+It feels odd sometimes. Being odd is seen as bad, being too unique feels like a poisoned state, and yet being too normal is bad as well.
+
+Tab Log
+- [[https://en.wikipedia.org/wiki/Hedonic_treadmill][Hedonic treadmill]], why the familiar fades from view
+- [[https://en.wikipedia.org/wiki/Paradox_of_value][Paradox of value]], water is vital yet cheap, diamonds are useless yet dear
+- [[https://en.wikipedia.org/wiki/Scarcity_heuristic][Scarcity heuristic]], why rare things look more valuable
+- [[https://en.wikipedia.org/wiki/Negative_visualization][Negative visualization]], the Stoic habit of picturing loss to value what you have
+- [[https://en.wikipedia.org/wiki/Golden_mean_(philosophy)][Golden mean]], the balance between too odd and too normal
+- [[https://en.wikipedia.org/wiki/Tall_poppy_syndrome][Tall poppy syndrome]], when standing out gets you cut down

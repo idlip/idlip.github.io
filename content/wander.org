@@ -124,6 +124,7 @@ Not All Those Who Wander Are Lost
 - [[https://lyra.horse/blog/2025/08/you-dont-need-js/][You don't need JS]] :: Another wonderful post on nojs
 - [[https://gracefulliberty.com/articles/towards-understandable-software/][Towards Understanding Software]] :: Enjoying the craft of software
 - [[https://www.noidea.dog/glue][Glue work]] :: Excellent article on glue work
+- [[https://ishadeed.com/article/web-personality/][Web is losing Personality]] :: How all website are same thesedays
 
 
 ------
