@@ -55,7 +55,7 @@ All tasks are =just= recipes. Run =just= to list them.
 | =just dev=                | Rebuild on every change, with drafts and =localhost= addresses.                             |
 | =just web=                | Serve =public-denden/= at http://localhost:7777. Run it in its own terminal.                |
 | =just deploy=             | Build, push the site to the =gh-pages= branch, then run =just nostr=.                         |
-| =just nostr [DAYS]=       | Send the Pose entries of the last DAYS days (7 by default) to Nostr, asking for each.     |
+| =just nostr [DAYS]=       | Send the Pose and Log notes of the last DAYS days (7 by default) to Nostr, asking for each. |
 | =just check=              | Byte-compile with warnings as errors, lint the engine, then run the tests.                |
 | =just test=               | Run every test.                                                                           |
 | =just og=                 | Turn each =og.svg= of the last build into =static/og/NAME.png=. Run it by hand after a build. |
@@ -67,10 +67,13 @@ All tasks are =just= recipes. Run =just= to list them.
 From Emacs, =M-x denden-build= builds the site once =site/site.el= is loaded.
 
 * Nostr
-The site is the source. Nostr gets a copy of each Pose entry (Log posts are not sent yet).
+The site is the source. Nostr gets a short note for each Pose entry and each Log post.
 - My identity: =dilip@idlip.in= (NIP-05, served from =static/.well-known/nostr.json=).
-- Each build writes =public-denden/nostr/pose.jsonl=: one unsigned Nostr note (kind 1) per Pose entry. A note is the title, the body as plain text with full link addresses, and the entry's address. Its tags are the heading tags (=t=) and the address (=r=). The file holds public text only.
-- A note's time is the entry's own time. The same entry always makes the same note, so relays keep only one copy when it is sent again. An entry edited after it was sent goes out as a new note.
+- Each build writes =public-denden/nostr/notes.jsonl=: one unsigned Nostr note (kind 1) per line, oldest first. The file holds public text only.
+  - A Pose note is the title, the whole body as plain text with full link addresses, and the entry's address.
+  - A Log note is the title, the summary (=#+description:=, or else the first paragraphs), and the post's address. Readers find the whole post on the site.
+  - Tags: one =t= tag per tag of the entry or post, and an =r= tag with its address.
+- A note's time is the entry's or post's own time. The same page always makes the same note, so relays keep only one copy when it is sent again. A page edited after it was sent goes out as a new note.
 - =just nostr= shows each note from the last days and asks before it sends. My Gnus back end, [[https://github.com/idlip/nnnostr][nnnostr]], signs with nak and sends to the relays in =site-nostr-relays=.
 - The key comes from auth-source: =machine nostr login NPUB password NSEC= (or a =bunker://= address). It goes to nak only for that one command, never on a command line.
 - Settings, as environment variables:

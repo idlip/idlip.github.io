@@ -54,10 +54,10 @@ deploy: build && nostr
         git push origin gh-pages --force
     fi
 
-# Sign and send the Pose notes of the last DAYS days to Nostr, asking for each.
+# Sign and send the Pose and Log notes of the last DAYS days to Nostr, asking for each.
 nostr days="7":
     emacs --batch -Q -L denden -L site -L theme -L {{nnnostr}} -l site/site.el \
-        --eval '(let ((auth-sources (list "{{nostr_auth_source}}"))) (site-nostr-publish "{{public}}/nostr/pose.jsonl" {{days}}))'
+        --eval '(let ((auth-sources (list "{{nostr_auth_source}}"))) (site-nostr-publish "{{public}}/nostr/notes.jsonl" {{days}}))'
 
 # Turn each og.svg of the last build into static/og/NAME.png.
 og:

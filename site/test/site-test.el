@@ -190,14 +190,19 @@
                  (concat "See the habit (https://idlip.in/log/x/) and https://a.b/.\n\n"
                          "• one\n• two (https://c.d/)"))))
 
-(ert-deftest site-test-nostr-pose-notes ()
-  "Each dated Pose entry becomes one unsigned kind 1 note, oldest first."
+(ert-deftest site-test-nostr-notes ()
+  "Each Log post and dated Pose entry becomes one unsigned kind 1 note, oldest first."
   (site-test--with-site
     (let ((notes (mapcar (lambda (line) (json-parse-string line :object-type 'alist :array-type 'list))
-                         (split-string (site-test--file "nostr/pose.jsonl" files) "\n" t))))
-      (should (= (length notes) 3))
-      (let ((first (car notes)))
-        (should (equal (alist-get 'kind first) 1))
+                         (split-string (site-test--file "nostr/notes.jsonl" files) "\n" t))))
+      (should (equal (mapcar (lambda (note) (car (split-string (alist-get 'content note) "\n"))) notes)
+                     '("Alpha" "Beta" "First note" "Second note" "Later note")))
+      (let ((alpha (nth 0 notes)))
+        (should (equal (alist-get 'kind alpha) 1))
+        (should (string-suffix-p "\n\nhttps://idlip.in/log/alpha/" (alist-get 'content alpha)))
+        (should (equal (alist-get 'tags alpha)
+                       '(("t" "emacs") ("t" "org") ("r" "https://idlip.in/log/alpha/")))))
+      (let ((first (nth 2 notes)))
         (should (equal (alist-get 'created_at first)
                        (truncate (float-time (site--pose-entry-time '(:date "2026-03-02"))))))
         (should (equal (alist-get 'content first)

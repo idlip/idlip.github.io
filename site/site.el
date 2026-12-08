@@ -1540,50 +1540,65 @@ for BASE-URL.  Nostr notes are plain text (NIP-10), so no Markdown."
                                      base-url)))
     (string-trim (replace-regexp-in-string (rx "\n" (* (in " \t")) "\n" (+ (in " \t\n"))) "\n\n" text))))
 
-(defun site--pose-nostr-event (entry url base-url)
-  "Return the unsigned kind 1 Nostr note of the Pose ENTRY at URL.
-The note's time is the entry's own time, so the same entry always
-makes the same event, and relays drop it when it comes again.
-BASE-URL turns site paths in the body into full addresses."
+(defun site--nostr-note (time title text url tags)
+  "Return an unsigned kind 1 Nostr note about URL, a page of the site.
+The note shows TITLE, then TEXT, then URL, and has a t tag for each
+of TAGS.  Its time is TIME, the page's own time, so the same page
+always makes the same event, and relays drop it when it comes again."
   (list (cons 'kind 1)
-        (cons 'created_at (truncate (float-time (plist-get entry :time))))
-        (cons 'tags (vconcat (mapcar (lambda (tag) (vector "t" (downcase tag)))
-                                     (plist-get entry :tags))
+        (cons 'created_at (truncate (float-time time)))
+        (cons 'tags (vconcat (mapcar (lambda (tag) (vector "t" (downcase tag))) tags)
                              (list (vector "r" url))))
-        (cons 'content (string-join (seq-remove #'string-empty-p
-                                                (list (plist-get entry :title)
-                                                      (site--html-plain-text (plist-get entry :html) base-url)
-                                                      url))
+        (cons 'content (string-join (seq-remove (lambda (part) (or (null part) (string-empty-p part)))
+                                                (list title text url))
                                     "\n\n"))))
 
-(defun site-nostr-outputs (site pages)
-  "Return nostr/pose.jsonl, one unsigned Nostr note per dated Pose entry.
-The entries come from PAGES of SITE, oldest first.  The file holds
-public text only; `site-nostr-publish' signs and sends the notes."
-  (let ((pose-page (site-pose-page pages)))
+(defun site--pose-nostr-notes (site pages)
+  "Return a Nostr note for each dated Pose entry of SITE in PAGES, oldest first.
+A note holds the whole entry as plain text."
+  (let ((pose-page (site-pose-page pages))
+        (base-url (denden-base-url site)))
     (and pose-page
-         (let ((base-url (denden-base-url site)))
-           (list (cons "nostr/pose.jsonl"
-                       (mapconcat (lambda (entry)
-                                    (concat (json-serialize
-                                             (site--pose-nostr-event
-                                              entry
-                                              (format "%s%s#%s" base-url (denden-page-url pose-page)
-                                                      (plist-get entry :id))
-                                              base-url))
-                                            "\n"))
-                                  ;; A stable sort keeps the file order of entries on one day.
-                                  (sort (seq-filter (lambda (entry) (plist-get entry :date))
-                                                    (site-pose-entries site pose-page pages))
-                                        :key (lambda (entry) (plist-get entry :date)))
-                                  "")))))))
+         (mapcar (lambda (entry)
+                   (site--nostr-note (plist-get entry :time) (plist-get entry :title)
+                                     (site--html-plain-text (plist-get entry :html) base-url)
+                                     (format "%s%s#%s" base-url (denden-page-url pose-page)
+                                             (plist-get entry :id))
+                                     (plist-get entry :tags)))
+                 ;; A stable sort keeps the file order of entries on one day.
+                 (sort (seq-filter (lambda (entry) (plist-get entry :date))
+                                   (site-pose-entries site pose-page pages))
+                       :key (lambda (entry) (plist-get entry :date)))))))
+
+(defun site--log-nostr-notes (site pages)
+  "Return a Nostr note for each Log post of SITE in PAGES.
+A note holds the post's title, its summary and its address, so
+readers find the whole post on the site."
+  (mapcar (lambda (page)
+            (site--nostr-note (denden-page-date page) (denden-page-title page)
+                              (denden-page-excerpt page)
+                              (denden-page-permalink site page)
+                              (site--tags page)))
+          (denden-pages-in-section (site--regular-pages pages) "log")))
+
+(defun site-nostr-outputs (site pages)
+  "Return nostr/notes.jsonl, one unsigned Nostr note per line.
+Each dated Pose entry and each Log post of SITE in PAGES has one
+note, oldest first.  The file holds public text only;
+`site-nostr-publish' signs and sends the notes."
+  (list (cons "nostr/notes.jsonl"
+              (mapconcat (lambda (note) (concat (json-serialize note) "\n"))
+                         (sort (append (site--pose-nostr-notes site pages)
+                                       (site--log-nostr-notes site pages))
+                               :key (lambda (note) (alist-get 'created_at note)))
+                         ""))))
 
 (declare-function nnnostr-data-parse-lines "nnnostr-data" ())
 (declare-function nnnostr-data-publish "nnnostr-data" (event npub relays &optional outbox))
 
 (defun site-nostr-publish (file days)
   "Sign and send the notes in FILE from the last DAYS days, asking for each.
-FILE is a nostr/pose.jsonl of a build.  nnnostr signs with the key of
+FILE is the nostr/notes.jsonl of a build.  nnnostr signs with the key of
 `site-nostr-npub' from auth-source and sends to `site-nostr-relays'.
 A note sent before has the same id, so relays keep only one copy."
   (require 'nnnostr-data)
