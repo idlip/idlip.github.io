@@ -3,6 +3,8 @@
 public := "public-denden"
 port := "7777"
 site := "emacs --batch -Q -L denden -L site -L theme -l site/site.el"
+nnnostr := env("NNNOSTR_DIRECTORY", env("HOME") / "projects/nnnostr")
+nostr_auth_source := env("NOSTR_AUTH_SOURCE", "~/.authinfo.gpg")
 
 # Build the site into public-denden/.
 build:
@@ -35,7 +37,7 @@ web:
     fi
 
 # Build, then publish public-denden/ on the gh-pages branch.
-deploy: build
+deploy: build && nostr
     #!/usr/bin/env bash
     set -euo pipefail
     worktree=.gh-pages-worktree
@@ -51,6 +53,11 @@ deploy: build
         git commit -m "deploy $(date -u +%Y-%m-%dT%H:%M:%SZ)"
         git push origin gh-pages --force
     fi
+
+# Sign and send the Pose notes of the last DAYS days to Nostr, asking for each.
+nostr days="7":
+    emacs --batch -Q -L denden -L site -L theme -L {{nnnostr}} -l site/site.el \
+        --eval '(let ((auth-sources (list "{{nostr_auth_source}}"))) (site-nostr-publish "{{public}}/nostr/pose.jsonl" {{days}}))'
 
 # Turn each og.svg of the last build into static/og/NAME.png.
 og:

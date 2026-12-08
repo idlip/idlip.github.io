@@ -181,5 +181,29 @@
     (should (string-search "pose/#2026-03-02" (site-test--file "tags/life/rss.xml" files)))
     (should (string-search "\"name\":\"life\"" (site-test--file "" files)))))
 
+(ert-deftest site-test-html-plain-text ()
+  "A Nostr note keeps each link's full address and the list items."
+  (should (equal (site--html-plain-text
+                  (concat "<p>See <a href=\"/log/x/\">the habit</a> and <a href=\"https://a.b/\">https://a.b/</a>.</p>\n"
+                          "<ul>\n<li>one</li>\n<li><a href=\"https://c.d/\">two</a></li>\n</ul>\n")
+                  "https://idlip.in/")
+                 (concat "See the habit (https://idlip.in/log/x/) and https://a.b/.\n\n"
+                         "• one\n• two (https://c.d/)"))))
+
+(ert-deftest site-test-nostr-pose-notes ()
+  "Each dated Pose entry becomes one unsigned kind 1 note, oldest first."
+  (site-test--with-site
+    (let ((notes (mapcar (lambda (line) (json-parse-string line :object-type 'alist :array-type 'list))
+                         (split-string (site-test--file "nostr/pose.jsonl" files) "\n" t))))
+      (should (= (length notes) 3))
+      (let ((first (car notes)))
+        (should (equal (alist-get 'kind first) 1))
+        (should (equal (alist-get 'created_at first)
+                       (truncate (float-time (site--pose-entry-time '(:date "2026-03-02"))))))
+        (should (equal (alist-get 'content first)
+                       "First note\n\nBody one.\n\nhttps://idlip.in/pose/#2026-03-02"))
+        (should (equal (alist-get 'tags first)
+                       '(("t" "life") ("r" "https://idlip.in/pose/#2026-03-02"))))))))
+
 (provide 'site-test)
 ;;; site-test.el ends here

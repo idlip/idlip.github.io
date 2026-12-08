@@ -519,7 +519,7 @@ committed elisp data file. Run by hand."
 
 (defconst site--og-colors
   '(:background "#000000" :surface "#0a0f0a" :border "#404040" :text "#ffffff" :faint "#b3b3b3"
-    :accent "#5fd7af" :title "#ab82ff" :link "#2fafff")
+                :accent "#5fd7af" :title "#ab82ff" :link "#2fafff")
   "The Haki palette the OG card is drawn in, matching the site's default scheme.")
 
 (defun site--og-chips (tags y)
@@ -1502,6 +1502,101 @@ The target page comes from PAGES, or is the generated list of its section."
   "Return the search index of SITE over every page of PAGES but the home page."
   (denden-search-index-output site (site--regular-pages pages)))
 
+;;;; Nostr
+
+(defconst site-nostr-npub "npub1xdw49cdrr4lfm5s538k5q3sk94aglqatl72pcevnln65ae4gszjqw59023"
+  "The Nostr public key that signs the site's notes.")
+
+(defconst site-nostr-relays '("wss://relay.damus.io" "wss://nos.lol" "wss://relay.primal.net")
+  "The relays that get the site's notes.")
+
+(defun site--node-plain-text (node base-url)
+  "Return the DOM NODE as plain text, with each link's address after its text.
+A site path such as /log/x/ becomes a full address under BASE-URL."
+  (if (stringp node)
+      node
+    (let ((text (mapconcat (lambda (child) (site--node-plain-text child base-url))
+                           (dom-children node) "")))
+      (pcase (dom-tag node)
+        ('a (let* ((href (dom-attr node 'href))
+                   (url (if (string-prefix-p "/" href) (concat base-url (substring href 1)) href)))
+              (if (equal (string-trim text) url) url (format "%s (%s)" text url))))
+        ('li (concat "• " (string-trim text) "\n"))
+        ('br "\n")
+        ((or 'ul 'ol) (concat "\n\n"
+                              (mapconcat (lambda (child) (site--node-plain-text child base-url))
+                                         (seq-remove #'stringp (dom-children node)) "")
+                              "\n\n"))
+        ((or 'p 'blockquote 'pre 'div) (concat "\n\n" text "\n\n"))
+        (_ text)))))
+
+(defun site--html-plain-text (html base-url)
+  "Return the exported HTML as plain text for a Nostr note.
+Links keep their address after the text; see `site--node-plain-text'
+for BASE-URL.  Nostr notes are plain text (NIP-10), so no Markdown."
+  (let ((text (site--node-plain-text (with-temp-buffer
+                                       (insert html)
+                                       (libxml-parse-html-region (point-min) (point-max)))
+                                     base-url)))
+    (string-trim (replace-regexp-in-string (rx "\n" (* (in " \t")) "\n" (+ (in " \t\n"))) "\n\n" text))))
+
+(defun site--pose-nostr-event (entry url base-url)
+  "Return the unsigned kind 1 Nostr note of the Pose ENTRY at URL.
+The note's time is the entry's own time, so the same entry always
+makes the same event, and relays drop it when it comes again.
+BASE-URL turns site paths in the body into full addresses."
+  (list (cons 'kind 1)
+        (cons 'created_at (truncate (float-time (plist-get entry :time))))
+        (cons 'tags (vconcat (mapcar (lambda (tag) (vector "t" (downcase tag)))
+                                     (plist-get entry :tags))
+                             (list (vector "r" url))))
+        (cons 'content (string-join (seq-remove #'string-empty-p
+                                                (list (plist-get entry :title)
+                                                      (site--html-plain-text (plist-get entry :html) base-url)
+                                                      url))
+                                    "\n\n"))))
+
+(defun site-nostr-outputs (site pages)
+  "Return nostr/pose.jsonl, one unsigned Nostr note per dated Pose entry.
+The entries come from PAGES of SITE, oldest first.  The file holds
+public text only; `site-nostr-publish' signs and sends the notes."
+  (let ((pose-page (site-pose-page pages)))
+    (and pose-page
+         (let ((base-url (denden-base-url site)))
+           (list (cons "nostr/pose.jsonl"
+                       (mapconcat (lambda (entry)
+                                    (concat (json-serialize
+                                             (site--pose-nostr-event
+                                              entry
+                                              (format "%s%s#%s" base-url (denden-page-url pose-page)
+                                                      (plist-get entry :id))
+                                              base-url))
+                                            "\n"))
+                                  ;; A stable sort keeps the file order of entries on one day.
+                                  (sort (seq-filter (lambda (entry) (plist-get entry :date))
+                                                    (site-pose-entries site pose-page pages))
+                                        :key (lambda (entry) (plist-get entry :date)))
+                                  "")))))))
+
+(declare-function nnnostr-data-parse-lines "nnnostr-data" ())
+(declare-function nnnostr-data-publish "nnnostr-data" (event npub relays &optional outbox))
+
+(defun site-nostr-publish (file days)
+  "Sign and send the notes in FILE from the last DAYS days, asking for each.
+FILE is a nostr/pose.jsonl of a build.  nnnostr signs with the key of
+`site-nostr-npub' from auth-source and sends to `site-nostr-relays'.
+A note sent before has the same id, so relays keep only one copy."
+  (require 'nnnostr-data)
+  (let* ((since (- (float-time) (* days 24 60 60)))
+         (events (with-temp-buffer
+                   (insert-file-contents file)
+                   (nnnostr-data-parse-lines))))
+    (dolist (event (seq-filter (lambda (event) (>= (alist-get 'created_at event) since)) events))
+      (princ (format "\n%s\n\n" (alist-get 'content event)))
+      (when (y-or-n-p "Publish this note? ")
+        (princ (format "Published %s\n"
+                       (alist-get 'id (nnnostr-data-publish event site-nostr-npub site-nostr-relays))))))))
+
 (defconst site--wander-colors-script
   ";(function(){try{var c=JSON.parse(localStorage.getItem('emacs-wander-colors'));if(c)Object.keys(c).forEach(function(k){document.documentElement.style.setProperty(k,c[k]);});}catch(e){}})();\n"
   "Added to wander.js: paints the console in the colours the site saved.")
@@ -1567,35 +1662,35 @@ variables, then the code colours.  PAGES identify the build."
       denden-default-time "22:00")
 
 (denden-define-site idlip-site
-  "idlip.in, Dilip's Log."
-  :title site-title
-  :description site-description
-  :author site-author-name
-  :base-url "https://idlip.in/"
-  :root-directory site-root-directory
-  :publishing-directory "public-denden"
-  :taxonomies '("tags")
-  :evaluate-code t
-  :default-layout #'site-render-page
-  :page-shell #'site-page-shell
-  :layouts '(("pose" . site-render-pose-page)
-             ("topic-list" . site-render-topic-list-page)
-             ("sitemap" . site-render-sitemap-page)
-             ("links" . site-render-links-page)
-             ("section-listing" . site-render-section-listing)
-             ("terms" . site-render-terms)
-             ("term" . site-render-term)
-             ("not-found" . site-render-not-found))
-  :outputs (list #'site-listing-outputs #'site-feed-outputs
-                 #'denden-sitemap-output #'denden-robots-output
-                 #'denden-redirect-outputs #'site-legacy-redirect-outputs
-                 #'site-search-index-output #'site-wander-outputs
-                 #'site-asset-outputs #'site-og-card-outputs)
-  :link-label-rules
-  (list (cons (rx bos "github.com/" (group (+ anything))) "github:\\1")
-        (cons (rx bos "codeberg.org/" (group (+ anything))) "codeberg:\\1")
-        ;; Only a bare subreddit or user; a post link keeps its full path.
-        (cons (rx bos (opt "old.") "reddit.com/" (group (in "ru") "/" (+ (not (in "/")))) eos) "\\1")))
+                    "idlip.in, Dilip's Log."
+                    :title site-title
+                    :description site-description
+                    :author site-author-name
+                    :base-url "https://idlip.in/"
+                    :root-directory site-root-directory
+                    :publishing-directory "public-denden"
+                    :taxonomies '("tags")
+                    :evaluate-code t
+                    :default-layout #'site-render-page
+                    :page-shell #'site-page-shell
+                    :layouts '(("pose" . site-render-pose-page)
+                               ("topic-list" . site-render-topic-list-page)
+                               ("sitemap" . site-render-sitemap-page)
+                               ("links" . site-render-links-page)
+                               ("section-listing" . site-render-section-listing)
+                               ("terms" . site-render-terms)
+                               ("term" . site-render-term)
+                               ("not-found" . site-render-not-found))
+                    :outputs (list #'site-listing-outputs #'site-feed-outputs
+                                   #'denden-sitemap-output #'denden-robots-output
+                                   #'denden-redirect-outputs #'site-legacy-redirect-outputs
+                                   #'site-search-index-output #'site-wander-outputs
+                                   #'site-asset-outputs #'site-og-card-outputs #'site-nostr-outputs)
+                    :link-label-rules
+                    (list (cons (rx bos "github.com/" (group (+ anything))) "github:\\1")
+                          (cons (rx bos "codeberg.org/" (group (+ anything))) "codeberg:\\1")
+                          ;; Only a bare subreddit or user; a post link keeps its full path.
+                          (cons (rx bos (opt "old.") "reddit.com/" (group (in "ru") "/" (+ (not (in "/")))) eos) "\\1")))
 
 (provide 'site)
 ;;; site.el ends here
