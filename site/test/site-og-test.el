@@ -37,5 +37,11 @@ piece, well-formed enough to parse back as XML."
               :card-site-title "S")))
     (should (string-match-p "font-size=\"46\"" svg))))
 
+(ert-deftest site-test-og-excerpt-fills-the-card ()
+  "Excerpt lines run up to 71 characters, the card's width in monospace."
+  (let ((lines (site--og-excerpt-lines (string-trim (apply #'concat (make-list 40 "word "))) 6)))
+    (should (= (apply #'max (mapcar #'length lines)) 69))
+    (should (seq-every-p (lambda (line) (<= (length line) 71)) lines))))
+
 (provide 'site-og-test)
 ;;; site-og-test.el ends here

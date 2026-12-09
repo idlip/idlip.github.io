@@ -507,13 +507,14 @@ committed elisp data file. Run by hand."
           :lines (site--truncate-lines (site--wrap-words title wrap-width) 3))))
 
 (defun site--og-excerpt-lines (excerpt max-lines)
-  "EXCERPT wrapped at 64 characters, at most MAX-LINES lines, gaps kept."
+  "EXCERPT wrapped at 71 characters, at most MAX-LINES lines, gaps kept.
+71 monospaced characters at size 25 fill the card between its margins."
   (when (and excerpt (> max-lines 0))
     (site--truncate-lines
      (seq-mapcat (lambda (source-line)
                    (if (string-empty-p source-line)
                        (list "")
-                     (site--wrap-words (replace-regexp-in-string (rx (+ (any " \t"))) " " (string-trim source-line)) 64)))
+                     (site--wrap-words (replace-regexp-in-string (rx (+ (any " \t"))) " " (string-trim source-line)) 71)))
                  (split-string (string-trim excerpt) "\n"))
      max-lines)))
 
@@ -540,11 +541,12 @@ committed elisp data file. Run by hand."
     (append (list 'g nil) (nreverse chips))))
 
 (cl-defun site-og-card-svg (&key title excerpt tags slug date meta-right card-site-title favicon-path
-                                 base-url (font "Code D OnePiece"))
+                                 base-url (font "Code D OnePiece") (heading-font "Impress BT"))
   "Return the 1200x630 OG card of TITLE as SVG text, in Haki colours.
 EXCERPT, TAGS, SLUG, DATE and META-RIGHT fill the card; CARD-SITE-TITLE
 and the image at FAVICON-PATH head it; BASE-URL gives the address
-shown; FONT is the font family."
+shown.  FONT is the monospaced font of the card and HEADING-FONT of
+the title; the excerpt and chips are sized for a monospaced FONT."
   (let* ((colors site--og-colors)
          (title-info (site--og-title-lines title))
          (title-lines (plist-get title-info :lines))
@@ -587,6 +589,7 @@ shown; FONT is the font family."
                   (lambda (line index)
                     (list 'text (list :x "64" :y (number-to-string (+ title-top (* index title-step)))
                                       :fill (plist-get colors :title) :font-weight "bold"
+                                      :font-family (format "%s, %s" heading-font font)
                                       :font-size (number-to-string title-size))
                           line))
                   title-lines))
