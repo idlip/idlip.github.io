@@ -1,5 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/log/index.xml" /><id>https://idlip.in/log/index.xml</id><updated>2026-11-29T18:43:13Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Power of Habit</title><link rel="alternate" type="text/html" href="https://idlip.in/log/power-of-habit/" /><id>https://idlip.in/log/power-of-habit/</id><published>2026-11-25T16:30:00Z</published><updated>2026-11-25T18:34:44Z</updated><category term="orgmode" label="orgmode" scheme="https://idlip.in/tags/"></category><category term="gtd" label="gtd" scheme="https://idlip.in/tags/"></category><category term="habit" label="habit" scheme="https://idlip.in/tags/"></category><category term="emacs" label="emacs" scheme="https://idlip.in/tags/"></category><summary>Every good thing should be a habit, and every bad thing turns out to be a habit as well.
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/log/index.xml" /><id>https://idlip.in/log/index.xml</id><updated>2026-12-09T17:58:40Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Made by humans, for humans</title><link rel="alternate" type="text/html" href="https://idlip.in/log/made-by-humans/" /><id>https://idlip.in/log/made-by-humans/</id><published>2026-12-09T17:58:40Z</published><updated>2026-12-09T17:58:40Z</updated><category term="ai" label="ai" scheme="https://idlip.in/tags/"></category><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><category term="indieweb" label="indieweb" scheme="https://idlip.in/tags/"></category><summary>I dislike the product vision. Humans should not be treated as a product, nor be served one. Things should be made for humane welfare: helper tools and essentials for daily life, nothing more.
+
+Old thinkers drew the world as a Great Chain of Being: everything had its place, one link above the next. Somewhere along the way we quietly reordered the links. Tools used to sit below the humans they serve. Now the human sits inside the funnel, as a user, a metric, a conversion, and the product sits on top.</summary><content type="html">&lt;p&gt;
+I dislike the product vision. Humans should not be treated as a product, nor be served one. Things should be made for humane welfare: helper tools and essentials for daily life, nothing more.
+&lt;/p&gt;
+&lt;div id=&quot;outline-container-the-chain-we-broke&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;the-chain-we-broke&quot;&gt;The chain we broke&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-the-chain-we-broke&quot;&gt;
+&lt;p&gt;
+Old thinkers drew the world as a &lt;a href=&quot;https://en.wikipedia.org/wiki/Great_chain_of_being&quot;&gt;Great Chain of Being&lt;/a&gt;: everything had its place, one link above the next. Somewhere along the way we quietly reordered the links. Tools used to sit below the humans they serve. Now the human sits inside the funnel, as a user, a metric, a conversion, and the product sits on top.
+&lt;/p&gt;
+
+&lt;p&gt;
+Turning everything into a product breaks that chain and complicates the system. John Lanchester said it plainly about Facebook years ago in &lt;a href=&quot;https://www.lrb.co.uk/the-paper/v39/n16/john-lanchester/you-are-the-product&quot;&gt;You Are the Product&lt;/a&gt;, and Cory Doctorow gave the decay its name, &lt;a href=&quot;https://www.wired.com/story/tiktok-platforms-cory-doctorow/&quot;&gt;enshittification&lt;/a&gt;: first a platform is good to its users, then it squeezes them for its business customers, then it squeezes everyone.
+&lt;/p&gt;
+
+&lt;p&gt;
+Kant had a rule for this long before apps: treat humanity always as an end, &lt;a href=&quot;https://en.wikipedia.org/wiki/Categorical_imperative&quot;&gt;never merely as a means&lt;/a&gt;. A product vision that only counts users fails that test by design.
+&lt;/p&gt;
+
+&lt;p&gt;
+If you want a chain myth that fits better, try &lt;a href=&quot;https://en.wikipedia.org/wiki/Gleipnir&quot;&gt;Gleipnir&lt;/a&gt;, the Norse fetter forged from things that do not exist, a cat's footstep and a mountain's roots. Thin as ribbon, and nothing could break it. Hype is made of the same stuff.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-for-by-and-to-the-humans&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;for-by-and-to-the-humans&quot;&gt;For, by and to the humans&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-for-by-and-to-the-humans&quot;&gt;
+&lt;p&gt;
+Only now do I understand what &quot;made by humans&quot; from No-AI circle really stands for. People seem to be competing blindly, building things that solve nothing for anyone. Do the deed for a human instead, by humans and for humans, and many problems solve themselves.
+&lt;/p&gt;
+
+&lt;p&gt;
+It is an old idea wearing new clothes. Lincoln asked for government &lt;a href=&quot;https://en.wikipedia.org/wiki/Gettysburg_Address&quot;&gt;of the people, by the people, for the people&lt;/a&gt;. Ivan Illich asked the same of tools in &lt;a href=&quot;https://en.wikipedia.org/wiki/Tools_for_Conviviality&quot;&gt;Tools for Conviviality&lt;/a&gt;: a good tool widens what a person can do, a bad one makes the person serve the tool. E. F. Schumacher put it in three words, &lt;a href=&quot;https://en.wikipedia.org/wiki/Small_Is_Beautiful&quot;&gt;Small Is Beautiful&lt;/a&gt;.
+&lt;/p&gt;
+
+&lt;p&gt;
+The small web wears its answer as a badge. &lt;a href=&quot;https://notbyai.fyi/&quot;&gt;Not By AI&lt;/a&gt; and the &lt;a href=&quot;https://brainmade.org&quot;&gt;Brainmade mark&lt;/a&gt; are not anti-tool statements; they are a quiet &quot;a person was here&quot;.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-home-cooked-not-shipped&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;home-cooked-not-shipped&quot;&gt;Home-cooked, not shipped&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-home-cooked-not-shipped&quot;&gt;
+&lt;p&gt;
+With the rise of AI, we are forgetting the &lt;a href=&quot;https://en.wikipedia.org/wiki/Unix_philosophy&quot;&gt;Unix philosophy&lt;/a&gt;, and everyone is racing to build a product, ahem, a complicated unworldly product. I dislike the question &quot;why build this when a simple prompt can?&quot; Nobody stops to ask it the other way round: why complicate our lives at all? Simple is enough as long as it stays out of the way. We don't need a gazillion connected things to be good; it just has to work.
+&lt;/p&gt;
+
+&lt;p&gt;
+Robin Sloan wrote the best answer back in 2020: &lt;a href=&quot;https://www.robinsloan.com/notes/home-cooked-app/&quot;&gt;An app can be a home-cooked meal&lt;/a&gt;, made for four people, with no plan to scale, the term &quot;Scaling&quot; has been so much used by all company that itslef is a bad way to portray a tool. Maggie Appleton carried it into the AI era with &lt;a href=&quot;https://maggieappleton.com/home-cooked-software&quot;&gt;Home-Cooked Software and Barefoot Developers&lt;/a&gt;, and Karan Sharma's &lt;a href=&quot;https://mrkaran.dev/posts/ai-home-cooked-software/&quot;&gt;AI and Home-Cooked Software&lt;/a&gt; shows the same tools can cook at home just as well as they can feed a factory.
+&lt;/p&gt;
+
+&lt;ul class=&quot;org-ul&quot;&gt;
+&lt;li&gt;A tool doesn't need a subscription to be useful.&lt;/li&gt;
+&lt;li&gt;A note doesn't need a cloud to be remembered.&lt;/li&gt;
+&lt;li&gt;A chatbot doesn't need to be your friend.&lt;/li&gt;
+&lt;li&gt;An app doesn't need a growth chart to be finished.&lt;/li&gt;
+&lt;li&gt;A user is not a funnel. A user is a person who wanted one thing done.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-impact-is-one-human-helped&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;impact-is-one-human-helped&quot;&gt;Impact is one human helped&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-impact-is-one-human-helped&quot;&gt;
+&lt;p&gt;
+I also dislike being asked for the &quot;impact&quot; or the &quot;big picture&quot;. Impact need not be measured in numbers; measure it by whether it helps one human being. That is the same test I set for developers in an older pose: be the die-hard user of what you make. If it helps you and one other person, it already worked.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-neither-extreme&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;neither-extreme&quot;&gt;Neither extreme&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-neither-extreme&quot;&gt;
+&lt;p&gt;
+David Bushell puts the darker side bluntly in &lt;a href=&quot;https://dbushell.com/ai/&quot;&gt;his note on AI&lt;/a&gt;:
+&lt;/p&gt;
+
+&lt;blockquote&gt;
+&lt;p&gt;
+AI has grown from a novel tech curiosity into an industrial complex characterised by absolute moral bankrupcy. The AI industry is designed to dehumanise and commoditise labour. It extracts value from humanity to fund billionaires' fantasies.
+&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;
+He is right about the industry. And yet, for context, I stand on both sides, pro-AI and anti-AI. I dislike the extremists of each, because neither does justice to the other. One side sells AI as salvation, the other burns everything near it. Aristotle would call both a vice and point to the &lt;a href=&quot;https://en.wikipedia.org/wiki/Golden_mean_(philosophy)&quot;&gt;golden mean&lt;/a&gt; in between.
+&lt;/p&gt;
+
+&lt;p&gt;
+That is the discourse of 2026: loud, split in two, and nobody holds the right answer. The system is not going to fix it for us. So maybe the only honest move is to go back to the root and ask, for every tool we build or use: is it for humans, by humans, and good to humans? If yes, build it, prompt or no prompt. If no, no amount of scale will make it right.
+&lt;/p&gt;
+
+&lt;p&gt;
+Related internal post: &lt;a href=&quot;/log/show-me-source/&quot;&gt;Talk is Cheap. Code is Cheap. Show me the Source&lt;/a&gt;
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-tab-log&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;tab-log&quot;&gt;Tab Log&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-tab-log&quot;&gt;
+&lt;ul class=&quot;org-ul&quot;&gt;
+&lt;li&gt;&lt;a href=&quot;https://dbushell.com/ai/&quot;&gt;AI&lt;/a&gt; by David Bushell, and his &lt;a href=&quot;https://dbushell.com/2026/04/01/i-quit-the-clankers-won/&quot;&gt;I quit. The clankers won&lt;/a&gt; (&lt;a href=&quot;https://news.ycombinator.com/item?id=47598511&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.robinsloan.com/notes/home-cooked-app/&quot;&gt;An app can be a home-cooked meal&lt;/a&gt; by Robin Sloan (&lt;a href=&quot;https://news.ycombinator.com/item?id=38877423&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://maggieappleton.com/home-cooked-software&quot;&gt;Home-Cooked Software and Barefoot Developers&lt;/a&gt; by Maggie Appleton (&lt;a href=&quot;https://news.ycombinator.com/item?id=40633029&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://mrkaran.dev/posts/ai-home-cooked-software/&quot;&gt;AI and Home-Cooked Software&lt;/a&gt; by Karan Sharma (&lt;a href=&quot;https://news.ycombinator.com/item?id=45490737&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.lrb.co.uk/the-paper/v39/n16/john-lanchester/you-are-the-product&quot;&gt;You Are the Product&lt;/a&gt; by John Lanchester (&lt;a href=&quot;https://news.ycombinator.com/item?id=15029960&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.wired.com/story/tiktok-platforms-cory-doctorow/&quot;&gt;The 'Enshittification' of TikTok&lt;/a&gt; by Cory Doctorow (&lt;a href=&quot;https://news.ycombinator.com/item?id=35863876&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://notbyai.fyi/&quot;&gt;Not By AI&lt;/a&gt; (&lt;a href=&quot;https://news.ycombinator.com/item?id=35181139&quot;&gt;HN discussion&lt;/a&gt;) and the &lt;a href=&quot;https://brainmade.org&quot;&gt;Brainmade mark&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Tools_for_Conviviality&quot;&gt;Tools for Conviviality&lt;/a&gt; by Ivan Illich&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Small_Is_Beautiful&quot;&gt;Small Is Beautiful&lt;/a&gt; by E. F. Schumacher&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Unix_philosophy&quot;&gt;Unix philosophy&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+</content></entry><entry><title>Power of Habit</title><link rel="alternate" type="text/html" href="https://idlip.in/log/power-of-habit/" /><id>https://idlip.in/log/power-of-habit/</id><published>2026-11-25T16:30:00Z</published><updated>2026-11-25T18:34:44Z</updated><category term="orgmode" label="orgmode" scheme="https://idlip.in/tags/"></category><category term="gtd" label="gtd" scheme="https://idlip.in/tags/"></category><category term="habit" label="habit" scheme="https://idlip.in/tags/"></category><category term="emacs" label="emacs" scheme="https://idlip.in/tags/"></category><summary>Every good thing should be a habit, and every bad thing turns out to be a habit as well.
 
 Habit is such a great quirk. I lately realised that whatever productivity hunt or anti-procrastination drive we go on, habit is the only de-facto solution there.</summary><content type="html">&lt;p&gt;
 Every good thing should be a habit, and every bad thing turns out to be a habit as well.
@@ -190,16 +302,16 @@ The new look is &lt;i&gt;Kenbun&lt;/i&gt;, named after &lt;a href=&quot;https://
 &lt;div id=&quot;outline-container-before-and-after&quot; class=&quot;outline-2&quot;&gt;
 &lt;h2 id=&quot;before-and-after&quot;&gt;Before and after&lt;/h2&gt;
 &lt;div class=&quot;outline-text-2&quot; id=&quot;text-before-and-after&quot;&gt;
-&lt;div class=&quot;grid&quot; id=&quot;orgc49e991&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;org55a32ba&quot;&gt;
 
-&lt;figure id=&quot;org34e37ff&quot;&gt;
+&lt;figure id=&quot;org2dd98e6&quot;&gt;
 &lt;img src=&quot;/images/kenbun/hakimacs-home.webp&quot; alt=&quot;hakimacs-home.webp&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Before: the home page as an Emacs window, with menu bar and modeline&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;orgb9a6de8&quot;&gt;
+&lt;figure id=&quot;org9cf3674&quot;&gt;
 &lt;img src=&quot;/images/kenbun/home.webp&quot; alt=&quot;home.webp&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;After: the home page in Kenbun, title, links and a plain column&lt;/figcaption&gt;
@@ -207,16 +319,16 @@ The new look is &lt;i&gt;Kenbun&lt;/i&gt;, named after &lt;a href=&quot;https://
 
 &lt;/div&gt;
 
-&lt;div class=&quot;grid&quot; id=&quot;orgcebdd87&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;org04c73d9&quot;&gt;
 
-&lt;figure id=&quot;org96a533f&quot;&gt;
+&lt;figure id=&quot;org114fcf8&quot;&gt;
 &lt;img src=&quot;/images/kenbun/hakimacs-list.webp&quot; alt=&quot;hakimacs-list.webp&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Before: the posts listing page&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;org4398553&quot;&gt;
+&lt;figure id=&quot;org923a9b5&quot;&gt;
 &lt;img src=&quot;/images/kenbun/list.webp&quot; alt=&quot;list.webp&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;After: the new simple listing page&lt;/figcaption&gt;
@@ -225,16 +337,16 @@ The new look is &lt;i&gt;Kenbun&lt;/i&gt;, named after &lt;a href=&quot;https://
 &lt;/div&gt;
 
 
-&lt;div class=&quot;grid&quot; id=&quot;orgb5e1c5c&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;org3a53ebf&quot;&gt;
 
-&lt;figure id=&quot;orgd4a4a74&quot;&gt;
+&lt;figure id=&quot;org1eb87cf&quot;&gt;
 &lt;img src=&quot;/images/kenbun/hakimacs-post.webp&quot; alt=&quot;hakimacs-post.webp&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Before: a post inside the Emacs frame&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;orgb955123&quot;&gt;
+&lt;figure id=&quot;orgb521efb&quot;&gt;
 &lt;img src=&quot;/images/kenbun/post.webp&quot; alt=&quot;post.webp&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;After: the same post, just the words&lt;/figcaption&gt;
@@ -895,7 +1007,7 @@ If any of this sounds interesting and you're also an Emacs plus Org mode person,
 &lt;/p&gt;
 
 
-&lt;figure id=&quot;org71f51e5&quot;&gt;
+&lt;figure id=&quot;orgd5ced34&quot;&gt;
 &lt;img src=&quot;https://raw.githubusercontent.com/idlip/denden/refs/heads/master/example/screenshot.png&quot; alt=&quot;screenshot.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Snap of a example bearblog like site built with denden&lt;/figcaption&gt;
@@ -1120,16 +1232,16 @@ love WWE for its entertainment factor and character they had in Attitude era (th
 blog)
 &lt;/p&gt;
 
-&lt;div class=&quot;grid&quot; id=&quot;org249514f&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;org36b6896&quot;&gt;
 
-&lt;figure id=&quot;orgeeab694&quot;&gt;
+&lt;figure id=&quot;orgcfeb354&quot;&gt;
 &lt;img src=&quot;https://media.gtanet.com/images/2764.jpg&quot; alt=&quot;&amp;quot;GTA Vice City game showing final Mission Passed&amp;quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;GTA Vice City game showing final Mission Passed.&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;orgae35c95&quot;&gt;
+&lt;figure id=&quot;orgf032ef6&quot;&gt;
 &lt;img src=&quot;https://images.launchbox-app.com/02c94837-29ae-4d2d-b0d9-a1e55b08ccd5.png&quot; alt=&quot;02c94837-29ae-4d2d-b0d9-a1e55b08ccd5.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;WWE Smackdown here comes pain, undertaker choke slamming Brock in Elimination chamber&lt;/figcaption&gt;
@@ -1147,16 +1259,16 @@ Also &lt;a href=&quot;https://en.wikipedia.org/wiki/Captain_Claw&quot;&gt;Captai
 towards Pirates world (One piece). Captain claw was definitely ahead of its time for sure, even today I find the visuals stunning compared to any mobile games.
 &lt;/p&gt;
 
-&lt;div class=&quot;grid&quot; id=&quot;orgeb6277c&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;orgcf0ef2d&quot;&gt;
 
-&lt;figure id=&quot;org0049193&quot;&gt;
+&lt;figure id=&quot;org3fc2dc0&quot;&gt;
 &lt;img src=&quot;https://images.sftcdn.net/images/t_app-cover-l,f_auto/p/0c450dd1-e4cb-447c-9d2f-ac3e7aabf75e/1425069087/road-rash-road-rash_5.jpg&quot; alt=&quot;road-rash-road-rash_5.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Road rash game with cop chasing and one biker about to be kicked&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;org70736cb&quot;&gt;
+&lt;figure id=&quot;org6686eeb&quot;&gt;
 &lt;img src=&quot;https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2025/07/captain-claw-level-two-enemies.png&quot; alt=&quot;captain-claw-level-two-enemies.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Captain claw about to kill two puppy&lt;/figcaption&gt;
@@ -1185,16 +1297,16 @@ usage and time. Obviously I cannot forget the giant game that was on everyone's 
 Saga&lt;/a&gt;, it was just delicious.
 &lt;/p&gt;
 
-&lt;div class=&quot;grid&quot; id=&quot;org8009590&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;org549bbce&quot;&gt;
 
-&lt;figure id=&quot;org0390b52&quot;&gt;
+&lt;figure id=&quot;org66f5743&quot;&gt;
 &lt;img src=&quot;https://i.pinimg.com/originals/f1/76/8f/f1768fc4d935f5b018eeace40dfcb995.jpg&quot; alt=&quot;f1768fc4d935f5b018eeace40dfcb995.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Subway surfer where boy got caught by cop&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;org6fb4cc5&quot;&gt;
+&lt;figure id=&quot;orga4a3101&quot;&gt;
 &lt;img src=&quot;https://cdn.mobygames.com/screenshots/1175350-candy-crush-saga-android-the-chocolate-candy-covered-with-sprink.jpg&quot; alt=&quot;1175350-candy-crush-saga-android-the-chocolate-candy-covered-with-sprink.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Candy crush saga. The OG arcase puzzle game.&lt;/figcaption&gt;
@@ -1218,16 +1330,16 @@ to popular clan and ask for &quot;Give me Co or else will leave&quot;, yes promo
 there.
 &lt;/p&gt;
 
-&lt;div class=&quot;grid&quot; id=&quot;org3b2b2a5&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;orgaf269c1&quot;&gt;
 
-&lt;figure id=&quot;orgbb7b5df&quot;&gt;
+&lt;figure id=&quot;org8724066&quot;&gt;
 &lt;img src=&quot;https://cocland.com/wp-content/uploads/2015/05/hogowiwi-th9-guide-1.jpg&quot; alt=&quot;hogowiwi-th9-guide-1.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Clash of Clans TH9 GoHo attack with hogs lvl 5 max&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;orgbcd8a70&quot;&gt;
+&lt;figure id=&quot;org8f3d01e&quot;&gt;
 &lt;img src=&quot;https://upload.wikimedia.org/wikipedia/en/9/9e/Clash_Royale_2v2.jpg&quot; alt=&quot;Clash_Royale_2v2.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Clash royale training camp attack&lt;/figcaption&gt;
@@ -1273,16 +1385,16 @@ competitive to play with others. We used to play as team and it was fun to curse
 play many games laughing together.
 &lt;/p&gt;
 
-&lt;div class=&quot;grid&quot; id=&quot;org11a7cfe&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;org3732024&quot;&gt;
 
-&lt;figure id=&quot;org405ec13&quot;&gt;
+&lt;figure id=&quot;orgf88bfd2&quot;&gt;
 &lt;img src=&quot;https://i0.wp.com/gamingonphone.com/wp-content/uploads/2022/02/mobile-legends-lancelot.jpg&quot; alt=&quot;mobile-legends-lancelot.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Mobile Legends attacking in Enemy base&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;org40a5063&quot;&gt;
+&lt;figure id=&quot;org6a7d92c&quot;&gt;
 &lt;img src=&quot;https://cdn-www.bluestacks.com/bs-images/Onmyoji-Arena_Bot-Guide_EN_6.png&quot; alt=&quot;Onmyoji-Arena_Bot-Guide_EN_6.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Onmyoji Arena, the beauty of MOBA game&lt;/figcaption&gt;
@@ -1336,16 +1448,16 @@ As of writing this, I'm really enjoying &lt;a href=&quot;https://play.google.com
 and cozy way to move insects to target.
 &lt;/p&gt;
 
-&lt;div class=&quot;grid&quot; id=&quot;org17112c7&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;org817b0c1&quot;&gt;
 
-&lt;figure id=&quot;orgd939d90&quot;&gt;
+&lt;figure id=&quot;orgae671b4&quot;&gt;
 &lt;img src=&quot;https://img.skich.io/games/screenshots/637021ce-eee4-4bc7-8d27-b936e25f641a.jpg&quot; alt=&quot;637021ce-eee4-4bc7-8d27-b936e25f641a.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Humbug 2 gameplay&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;orgb8bae12&quot;&gt;
+&lt;figure id=&quot;org2459e14&quot;&gt;
 &lt;img src=&quot;https://www.levelinfinite.com/wp-content/uploads/2024/02/honor-of-kings-game-image-7.jpg&quot; alt=&quot;honor-of-kings-game-image-7.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Honor of Kings game&lt;/figcaption&gt;
@@ -1367,30 +1479,30 @@ Linux, I only have some casual native games here as well.
 &lt;li&gt;&lt;a href=&quot;https://www.openttd.org/&quot;&gt;OpenTTD&lt;/a&gt; - FOSS Transport tycoon game&lt;/li&gt;
 &lt;/ol&gt;
 
-&lt;div class=&quot;grid&quot; id=&quot;org20c301c&quot;&gt;
+&lt;div class=&quot;grid&quot; id=&quot;org109dbb5&quot;&gt;
 
-&lt;figure id=&quot;org0d74d48&quot;&gt;
+&lt;figure id=&quot;orgb00e9d1&quot;&gt;
 &lt;img src=&quot;https://cdn8.gametop.com/download-free-games/fishdom-h2o/b2.jpg&quot; alt=&quot;b2.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Fishdom H20 find hidden objects&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;org2c8207a&quot;&gt;
+&lt;figure id=&quot;org7ec9a8d&quot;&gt;
 &lt;img src=&quot;https://media.dotesports.com/wp-content/uploads/2024/08/Find-all-unit-hotkeys-in-Age-of-Mythology.jpg&quot; alt=&quot;Find-all-unit-hotkeys-in-Age-of-Mythology.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Age of mythology village cooking&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;orgd87d931&quot;&gt;
+&lt;figure id=&quot;orgdffca65&quot;&gt;
 &lt;img src=&quot;https://pcgames9505.weebly.com/uploads/1/0/2/1/102119388/nfs2semonolithic.jpg&quot; alt=&quot;nfs2semonolithic.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;NFS SE Racing game&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 
-&lt;figure id=&quot;orgeb950e4&quot;&gt;
+&lt;figure id=&quot;org1f95576&quot;&gt;
 &lt;img src=&quot;https://assetsio.gnwcdn.com/openttd-best-management-games.jpg&quot; alt=&quot;openttd-best-management-games.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;OpenTTD land mass&lt;/figcaption&gt;
@@ -1425,7 +1537,7 @@ And look what I found randomly&amp;hellip; Lucky for me it was a tree (garden or
 &lt;/p&gt;
 
 
-&lt;figure id=&quot;orgc6a1dbb&quot;&gt;
+&lt;figure id=&quot;org2ca5d31&quot;&gt;
 &lt;img src=&quot;https://upload.wikimedia.org/wikipedia/commons/c/cd/Palazzo_Boncompagni_-_Giornata_nazionale_delle_dimore_storiche_e_WP25BO_01.jpg&quot; alt=&quot;&amp;quot;A tree at Palazzo Boncompagni, a historic Italian residence&amp;quot;&quot; width=&quot;600px&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;A random image found via Wikimedia Commons. Source: &lt;a href=&quot;https://commons.wikimedia.org/wiki/File:Palazzo_Boncompagni_-_Giornata_nazionale_delle_dimore_storiche_e_WP25BO_01.jpg&quot;&gt;WikiMedia&lt;/a&gt;&lt;/figcaption&gt;
@@ -1732,7 +1844,7 @@ Emacs already has &lt;code&gt;next-buffer&lt;/code&gt; - &lt;code&gt;previous-bu
 
 &lt;div class=&quot;org-center&quot;&gt;
 
-&lt;figure id=&quot;org83403a4&quot;&gt;
+&lt;figure id=&quot;orgea59ce7&quot;&gt;
 &lt;img src=&quot;/images/ewm-desktop.png&quot; alt=&quot;ewm-desktop.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Fig: EWM setup with Noctalia shell while writing this blog post. Left is org mode capture buffer, top right is glide browser showing EWM repo and bottom right is foot terminal running hugo server.&lt;/figcaption&gt;
@@ -2339,7 +2451,7 @@ These hidden tests are the good ones, because you need to solve the problems eff
 &lt;/p&gt;
 
 
-&lt;figure id=&quot;org33ca52a&quot;&gt;
+&lt;figure id=&quot;org87dc8ed&quot;&gt;
 &lt;img src=&quot;/images/biocode-lb.png&quot; alt=&quot;biocode-lb.png&quot; width=&quot;70%&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;Leaderboard as of third day challenge (I'm at #8)&lt;/figcaption&gt;
@@ -3180,7 +3292,7 @@ Peasy Nix Versions&lt;/a&gt; - Nicolas Mattia&lt;/li&gt;
 Nix derivation attributes of runtime dependencies&lt;/a&gt; - Nicolas Mattia&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;div class=&quot;html&quot; id=&quot;org0285b9d&quot;&gt;
+&lt;div class=&quot;html&quot; id=&quot;orga1936bc&quot;&gt;
 &lt;p&gt;
 &amp;lt;!&amp;ndash; TODO: add more from their website &amp;ndash;&amp;gt;
 &lt;/p&gt;
@@ -3198,7 +3310,7 @@ Example&lt;/a&gt; - Susan Potter&lt;/li&gt;
 Nix lambda function named arguments&lt;/a&gt; - Susan Potter&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;div class=&quot;html&quot; id=&quot;org2008125&quot;&gt;
+&lt;div class=&quot;html&quot; id=&quot;orgee10727&quot;&gt;
 &lt;p&gt;
 &amp;lt;!&amp;ndash; TODO: add Tweag Nix flakes &amp;ndash;&amp;gt;
 &lt;/p&gt;

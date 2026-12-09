@@ -1,5 +1,150 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log: ai</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/tags/ai/rss.xml" /><id>https://idlip.in/tags/ai/rss.xml</id><updated>2026-12-07T16:30:00Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Everything is easy, everything is hard</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-07" /><id>https://idlip.in/pose/#2026-12-07</id><published>2026-12-07T16:30:00Z</published><updated>2026-12-07T16:30:00Z</updated><category term="ai" label="ai" scheme="https://idlip.in/tags/"></category><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><summary>Everything is easy now. AI writes the code, answers the question, behaves like human; tools and knowledge have become cheap and available to all. Yet everything is hard: time, health, system, economy, a calm mind. The things that got cheap are not the things that make a life.
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log: ai</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/tags/ai/rss.xml" /><id>https://idlip.in/tags/ai/rss.xml</id><updated>2026-12-09T17:58:40Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Made by humans, for humans</title><link rel="alternate" type="text/html" href="https://idlip.in/log/made-by-humans/" /><id>https://idlip.in/log/made-by-humans/</id><published>2026-12-09T17:58:40Z</published><updated>2026-12-09T17:58:40Z</updated><category term="ai" label="ai" scheme="https://idlip.in/tags/"></category><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><category term="indieweb" label="indieweb" scheme="https://idlip.in/tags/"></category><summary>I dislike the product vision. Humans should not be treated as a product, nor be served one. Things should be made for humane welfare: helper tools and essentials for daily life, nothing more.
+
+Old thinkers drew the world as a Great Chain of Being: everything had its place, one link above the next. Somewhere along the way we quietly reordered the links. Tools used to sit below the humans they serve. Now the human sits inside the funnel, as a user, a metric, a conversion, and the product sits on top.</summary><content type="html">&lt;p&gt;
+I dislike the product vision. Humans should not be treated as a product, nor be served one. Things should be made for humane welfare: helper tools and essentials for daily life, nothing more.
+&lt;/p&gt;
+&lt;div id=&quot;outline-container-the-chain-we-broke&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;the-chain-we-broke&quot;&gt;The chain we broke&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-the-chain-we-broke&quot;&gt;
+&lt;p&gt;
+Old thinkers drew the world as a &lt;a href=&quot;https://en.wikipedia.org/wiki/Great_chain_of_being&quot;&gt;Great Chain of Being&lt;/a&gt;: everything had its place, one link above the next. Somewhere along the way we quietly reordered the links. Tools used to sit below the humans they serve. Now the human sits inside the funnel, as a user, a metric, a conversion, and the product sits on top.
+&lt;/p&gt;
+
+&lt;p&gt;
+Turning everything into a product breaks that chain and complicates the system. John Lanchester said it plainly about Facebook years ago in &lt;a href=&quot;https://www.lrb.co.uk/the-paper/v39/n16/john-lanchester/you-are-the-product&quot;&gt;You Are the Product&lt;/a&gt;, and Cory Doctorow gave the decay its name, &lt;a href=&quot;https://www.wired.com/story/tiktok-platforms-cory-doctorow/&quot;&gt;enshittification&lt;/a&gt;: first a platform is good to its users, then it squeezes them for its business customers, then it squeezes everyone.
+&lt;/p&gt;
+
+&lt;p&gt;
+Kant had a rule for this long before apps: treat humanity always as an end, &lt;a href=&quot;https://en.wikipedia.org/wiki/Categorical_imperative&quot;&gt;never merely as a means&lt;/a&gt;. A product vision that only counts users fails that test by design.
+&lt;/p&gt;
+
+&lt;p&gt;
+If you want a chain myth that fits better, try &lt;a href=&quot;https://en.wikipedia.org/wiki/Gleipnir&quot;&gt;Gleipnir&lt;/a&gt;, the Norse fetter forged from things that do not exist, a cat's footstep and a mountain's roots. Thin as ribbon, and nothing could break it. Hype is made of the same stuff.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-for-by-and-to-the-humans&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;for-by-and-to-the-humans&quot;&gt;For, by and to the humans&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-for-by-and-to-the-humans&quot;&gt;
+&lt;p&gt;
+Only now do I understand what &quot;made by humans&quot; from No-AI circle really stands for. People seem to be competing blindly, building things that solve nothing for anyone. Do the deed for a human instead, by humans and for humans, and many problems solve themselves.
+&lt;/p&gt;
+
+&lt;p&gt;
+It is an old idea wearing new clothes. Lincoln asked for government &lt;a href=&quot;https://en.wikipedia.org/wiki/Gettysburg_Address&quot;&gt;of the people, by the people, for the people&lt;/a&gt;. Ivan Illich asked the same of tools in &lt;a href=&quot;https://en.wikipedia.org/wiki/Tools_for_Conviviality&quot;&gt;Tools for Conviviality&lt;/a&gt;: a good tool widens what a person can do, a bad one makes the person serve the tool. E. F. Schumacher put it in three words, &lt;a href=&quot;https://en.wikipedia.org/wiki/Small_Is_Beautiful&quot;&gt;Small Is Beautiful&lt;/a&gt;.
+&lt;/p&gt;
+
+&lt;p&gt;
+The small web wears its answer as a badge. &lt;a href=&quot;https://notbyai.fyi/&quot;&gt;Not By AI&lt;/a&gt; and the &lt;a href=&quot;https://brainmade.org&quot;&gt;Brainmade mark&lt;/a&gt; are not anti-tool statements; they are a quiet &quot;a person was here&quot;.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-home-cooked-not-shipped&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;home-cooked-not-shipped&quot;&gt;Home-cooked, not shipped&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-home-cooked-not-shipped&quot;&gt;
+&lt;p&gt;
+With the rise of AI, we are forgetting the &lt;a href=&quot;https://en.wikipedia.org/wiki/Unix_philosophy&quot;&gt;Unix philosophy&lt;/a&gt;, and everyone is racing to build a product, ahem, a complicated unworldly product. I dislike the question &quot;why build this when a simple prompt can?&quot; Nobody stops to ask it the other way round: why complicate our lives at all? Simple is enough as long as it stays out of the way. We don't need a gazillion connected things to be good; it just has to work.
+&lt;/p&gt;
+
+&lt;p&gt;
+Robin Sloan wrote the best answer back in 2020: &lt;a href=&quot;https://www.robinsloan.com/notes/home-cooked-app/&quot;&gt;An app can be a home-cooked meal&lt;/a&gt;, made for four people, with no plan to scale, the term &quot;Scaling&quot; has been so much used by all company that itslef is a bad way to portray a tool. Maggie Appleton carried it into the AI era with &lt;a href=&quot;https://maggieappleton.com/home-cooked-software&quot;&gt;Home-Cooked Software and Barefoot Developers&lt;/a&gt;, and Karan Sharma's &lt;a href=&quot;https://mrkaran.dev/posts/ai-home-cooked-software/&quot;&gt;AI and Home-Cooked Software&lt;/a&gt; shows the same tools can cook at home just as well as they can feed a factory.
+&lt;/p&gt;
+
+&lt;ul class=&quot;org-ul&quot;&gt;
+&lt;li&gt;A tool doesn't need a subscription to be useful.&lt;/li&gt;
+&lt;li&gt;A note doesn't need a cloud to be remembered.&lt;/li&gt;
+&lt;li&gt;A chatbot doesn't need to be your friend.&lt;/li&gt;
+&lt;li&gt;An app doesn't need a growth chart to be finished.&lt;/li&gt;
+&lt;li&gt;A user is not a funnel. A user is a person who wanted one thing done.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-impact-is-one-human-helped&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;impact-is-one-human-helped&quot;&gt;Impact is one human helped&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-impact-is-one-human-helped&quot;&gt;
+&lt;p&gt;
+I also dislike being asked for the &quot;impact&quot; or the &quot;big picture&quot;. Impact need not be measured in numbers; measure it by whether it helps one human being. That is the same test I set for developers in an older pose: be the die-hard user of what you make. If it helps you and one other person, it already worked.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-neither-extreme&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;neither-extreme&quot;&gt;Neither extreme&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-neither-extreme&quot;&gt;
+&lt;p&gt;
+David Bushell puts the darker side bluntly in &lt;a href=&quot;https://dbushell.com/ai/&quot;&gt;his note on AI&lt;/a&gt;:
+&lt;/p&gt;
+
+&lt;blockquote&gt;
+&lt;p&gt;
+AI has grown from a novel tech curiosity into an industrial complex characterised by absolute moral bankrupcy. The AI industry is designed to dehumanise and commoditise labour. It extracts value from humanity to fund billionaires' fantasies.
+&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;
+He is right about the industry. And yet, for context, I stand on both sides, pro-AI and anti-AI. I dislike the extremists of each, because neither does justice to the other. One side sells AI as salvation, the other burns everything near it. Aristotle would call both a vice and point to the &lt;a href=&quot;https://en.wikipedia.org/wiki/Golden_mean_(philosophy)&quot;&gt;golden mean&lt;/a&gt; in between.
+&lt;/p&gt;
+
+&lt;p&gt;
+That is the discourse of 2026: loud, split in two, and nobody holds the right answer. The system is not going to fix it for us. So maybe the only honest move is to go back to the root and ask, for every tool we build or use: is it for humans, by humans, and good to humans? If yes, build it, prompt or no prompt. If no, no amount of scale will make it right.
+&lt;/p&gt;
+
+&lt;p&gt;
+Related internal post: &lt;a href=&quot;/log/show-me-source/&quot;&gt;Talk is Cheap. Code is Cheap. Show me the Source&lt;/a&gt;
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;outline-container-tab-log&quot; class=&quot;outline-2&quot;&gt;
+&lt;h2 id=&quot;tab-log&quot;&gt;Tab Log&lt;/h2&gt;
+&lt;div class=&quot;outline-text-2&quot; id=&quot;text-tab-log&quot;&gt;
+&lt;ul class=&quot;org-ul&quot;&gt;
+&lt;li&gt;&lt;a href=&quot;https://dbushell.com/ai/&quot;&gt;AI&lt;/a&gt; by David Bushell, and his &lt;a href=&quot;https://dbushell.com/2026/04/01/i-quit-the-clankers-won/&quot;&gt;I quit. The clankers won&lt;/a&gt; (&lt;a href=&quot;https://news.ycombinator.com/item?id=47598511&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.robinsloan.com/notes/home-cooked-app/&quot;&gt;An app can be a home-cooked meal&lt;/a&gt; by Robin Sloan (&lt;a href=&quot;https://news.ycombinator.com/item?id=38877423&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://maggieappleton.com/home-cooked-software&quot;&gt;Home-Cooked Software and Barefoot Developers&lt;/a&gt; by Maggie Appleton (&lt;a href=&quot;https://news.ycombinator.com/item?id=40633029&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://mrkaran.dev/posts/ai-home-cooked-software/&quot;&gt;AI and Home-Cooked Software&lt;/a&gt; by Karan Sharma (&lt;a href=&quot;https://news.ycombinator.com/item?id=45490737&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.lrb.co.uk/the-paper/v39/n16/john-lanchester/you-are-the-product&quot;&gt;You Are the Product&lt;/a&gt; by John Lanchester (&lt;a href=&quot;https://news.ycombinator.com/item?id=15029960&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.wired.com/story/tiktok-platforms-cory-doctorow/&quot;&gt;The 'Enshittification' of TikTok&lt;/a&gt; by Cory Doctorow (&lt;a href=&quot;https://news.ycombinator.com/item?id=35863876&quot;&gt;HN discussion&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://notbyai.fyi/&quot;&gt;Not By AI&lt;/a&gt; (&lt;a href=&quot;https://news.ycombinator.com/item?id=35181139&quot;&gt;HN discussion&lt;/a&gt;) and the &lt;a href=&quot;https://brainmade.org&quot;&gt;Brainmade mark&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Tools_for_Conviviality&quot;&gt;Tools for Conviviality&lt;/a&gt; by Ivan Illich&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Small_Is_Beautiful&quot;&gt;Small Is Beautiful&lt;/a&gt; by E. F. Schumacher&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Unix_philosophy&quot;&gt;Unix philosophy&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+</content></entry><entry><title>How to live in the age of AI</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-09" /><id>https://idlip.in/pose/#2026-12-09</id><published>2026-12-09T16:30:00Z</published><updated>2026-12-09T16:30:00Z</updated><category term="ai" label="ai" scheme="https://idlip.in/tags/"></category><summary>Saw a lovely comic on Mastodon by Gautami Reddy: How to live in the age of A.I. The original was published in The Hindu.
+
+The best defence against the age of AI is just being more human.</summary><content type="html">&lt;p&gt;
+Saw a lovely comic on &lt;a href=&quot;https://fosstodon.org/@als@alico.nexus/117146913313225219&quot;&gt;Mastodon&lt;/a&gt; by Gautami Reddy: &lt;a href=&quot;https://cdn.fosstodon.org/cache/media_attachments/files/117/146/914/721/673/355/original/fcac4090485a0a3a.png&quot;&gt;How to live in the age of A.I.&lt;/a&gt; The original was published in &lt;a href=&quot;https://www.thehindu.com/life-and-style/how-to-live-in-the-age-of-ai-gautami-reddy-individuality-critical-thinking/article71368466.ece/amp/&quot;&gt;The Hindu&lt;/a&gt;.
+&lt;/p&gt;
+
+
+&lt;figure id=&quot;org3300cd8&quot;&gt;
+&lt;img src=&quot;https://cdn.fosstodon.org/cache/media_attachments/files/117/146/914/721/673/355/original/fcac4090485a0a3a.png&quot; alt=&quot;&amp;quot;A comic titled How to live in the age of A.I., twelve hand-drawn panels from read slowly to take your time&amp;quot;&quot; width=&quot;350px&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+
+&lt;figcaption&gt;How to live in the age of A.I. by Gautami Reddy&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;ul class=&quot;org-ul&quot;&gt;
+&lt;li&gt;Read slowly, make ugly things, don't believe everything.&lt;/li&gt;
+&lt;li&gt;Eat together, get bored, avoid instant replies.&lt;/li&gt;
+&lt;li&gt;Call your grandma or grandpa, fall in love, cry every now and then.&lt;/li&gt;
+&lt;li&gt;Memorise a poem, trust your gut, take your time.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;
+The best defence against the age of AI is just being more human.
+&lt;/p&gt;
+
+&lt;p&gt;
+Also another new comic by same author on: &lt;a href=&quot;https://www.thehindu.com/books/how-to-fall-in-love-with-reading-again-gautami-reddy-illustration/article71776021.ece&quot;&gt;How to fall in love with reading&lt;/a&gt;
+&lt;/p&gt;
+
+
+&lt;figure id=&quot;org85290c2&quot;&gt;
+&lt;img src=&quot;https://th-i.thgim.com/public/life-and-style/b3ok8l/article71780601.ece/alternates/FREE_1200/How%20to%20fall%20in%20love%20with%20reading%20again%20x%20The%20Hindu.jpg.jpeg&quot; alt=&quot;&amp;quot;A comic titled How to fall in love with reading&amp;quot;&quot; width=&quot;350px&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+
+&lt;figcaption&gt;How to fall in love with reading by Gautami Reddy&lt;/figcaption&gt;
+&lt;/figure&gt;</content></entry><entry><title>Everything is easy, everything is hard</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-07" /><id>https://idlip.in/pose/#2026-12-07</id><published>2026-12-07T16:30:00Z</published><updated>2026-12-07T16:30:00Z</updated><category term="ai" label="ai" scheme="https://idlip.in/tags/"></category><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><summary>Everything is easy now. AI writes the code, answers the question, behaves like human; tools and knowledge have become cheap and available to all. Yet everything is hard: time, health, system, economy, a calm mind. The things that got cheap are not the things that make a life.
 
 This is not a people's failure, but a system. The toll is human: job insecurity, endless competition, survival of the fittest, more complex lives and the headache of governance on top. Nobody can live a simple life these days. In fact, simple now reads as stationary, and stationary reads as dead.</summary><content type="html">&lt;p&gt;
 Everything is easy now. AI writes the code, answers the question, behaves like human; tools and knowledge have become cheap and available to all. Yet everything is hard: time, health, system, economy, a calm mind. The things that got cheap are not the things that make a life.
