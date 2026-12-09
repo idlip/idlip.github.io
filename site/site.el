@@ -742,7 +742,7 @@ Each group is a plist with :label and :items.  Each item is a plist
 with :url, :name, :description (HTML) and :parts, each part a plist
 with :key, :value and :html.  Every description and part is exported
 in one batch, and the result is kept in PAGE for the rest of the
-build.  With #+sort: name, items are sorted by name."
+build.  Items keep their order in the file."
   (site--remember
    page :site-topic-groups
    (lambda ()
@@ -755,8 +755,7 @@ build.  With #+sort: name, items are sorted by name."
                            items))
             ;; One HTML piece per text, in the order of TEXTS.
             (html (mapcar #'site--strip-paragraph
-                          (and texts (denden-export-org-strings site texts pages page))))
-            (by-name (equal (site--meta page :sort) "name")))
+                          (and texts (denden-export-org-strings site texts pages page)))))
        (mapcar (lambda (group)
                  (let ((items (mapcar (lambda (item)
                                         (list :url (plist-get item :url)
@@ -768,10 +767,7 @@ build.  With #+sort: name, items are sorted by name."
                                                                      :html (pop html)))
                                                              (plist-get item :parts))))
                                       (plist-get group :items))))
-                   (list :label (plist-get group :label)
-                         :items (if by-name
-                                    (sort items :key (lambda (item) (plist-get item :name)))
-                                  items))))
+                   (list :label (plist-get group :label) :items items)))
                groups)))))
 
 ;;;; Pose
@@ -1200,15 +1196,23 @@ A home page with no body lists the Log from PAGES instead."
                    :weeks (site--pose-weeks (site-pose-entries site page pages))))
 
 (defun site-render-topic-list-page (site page pages)
-  "Return the main part of the topic-list PAGE of SITE, given all PAGES."
-  (theme-topic-list-page
-   :title (denden-page-title page)
-   :date (denden-page-date page)
-   :intro-html (site--intro-html page)
-   :show-console (site--true-p (site--meta page :show-console))
-   :items-node (theme-topic-list-items :groups (site-topic-groups site page pages)
-                                       :tag-icons site-tag-icons
-                                       :chip-color (site--meta page :chip-color))))
+  "Return the main part of the topic-list PAGE of SITE, given all PAGES.
+With #+sort: newest, each group shows its last item in the file first."
+  (let ((groups (site-topic-groups site page pages)))
+    (theme-topic-list-page
+     :title (denden-page-title page)
+     :date (denden-page-date page)
+     :intro-html (site--intro-html page)
+     :show-console (site--true-p (site--meta page :show-console))
+     :items-node (theme-topic-list-items
+                  :groups (if (equal (site--meta page :sort) "newest")
+                              (mapcar (lambda (group)
+                                        (list :label (plist-get group :label)
+                                              :items (reverse (plist-get group :items))))
+                                      groups)
+                            groups)
+                  :tag-icons site-tag-icons
+                  :chip-color (site--meta page :chip-color)))))
 
 (defun site--page-as-topic-item (page)
   "Return PAGE as a topic-list item, with its tags as chips."

@@ -1,6 +1,6 @@
 #+title: Wander My Small Web
 #+layout: topic-list
-#+sort: name
+#+sort: newest
 #+show_console: true
 #+chip_color: base09
 
