@@ -1,0 +1,60 @@
+#+title: Made by humans, for humans
+#+date: 2026-12-09
+#+tags: ai philosophy indieweb
+
+I dislike the product vision. Humans should not be treated as a product, nor be served one. Things should be made for humane welfare: helper tools and essentials for daily life, nothing more.
+
+* The chain we broke
+Old thinkers drew the world as a [[https://en.wikipedia.org/wiki/Great_chain_of_being][Great Chain of Being]]: everything had its place, one link above the next. Somewhere along the way we quietly reordered the links. Tools used to sit below the humans they serve. Now the human sits inside the funnel, as a user, a metric, a conversion, and the product sits on top.
+
+Turning everything into a product breaks that chain and complicates the system. John Lanchester said it plainly about Facebook years ago in [[https://www.lrb.co.uk/the-paper/v39/n16/john-lanchester/you-are-the-product][You Are the Product]], and Cory Doctorow gave the decay its name, [[https://www.wired.com/story/tiktok-platforms-cory-doctorow/][enshittification]]: first a platform is good to its users, then it squeezes them for its business customers, then it squeezes everyone.
+
+Kant had a rule for this long before apps: treat humanity always as an end, [[https://en.wikipedia.org/wiki/Categorical_imperative][never merely as a means]]. A product vision that only counts users fails that test by design.
+
+If you want a chain myth that fits better, try [[https://en.wikipedia.org/wiki/Gleipnir][Gleipnir]], the Norse fetter forged from things that do not exist, a cat's footstep and a mountain's roots. Thin as ribbon, and nothing could break it. Hype is made of the same stuff.
+
+* For, by and to the humans
+Only now do I understand what "made by humans" from No-AI circle really stands for. People seem to be competing blindly, building things that solve nothing for anyone. Do the deed for a human instead, by humans and for humans, and many problems solve themselves.
+
+It is an old idea wearing new clothes. Lincoln asked for government [[https://en.wikipedia.org/wiki/Gettysburg_Address][of the people, by the people, for the people]]. Ivan Illich asked the same of tools in [[https://en.wikipedia.org/wiki/Tools_for_Conviviality][Tools for Conviviality]]: a good tool widens what a person can do, a bad one makes the person serve the tool. E. F. Schumacher put it in three words, [[https://en.wikipedia.org/wiki/Small_Is_Beautiful][Small Is Beautiful]].
+
+The small web wears its answer as a badge. [[https://notbyai.fyi/][Not By AI]] and the [[https://brainmade.org][Brainmade mark]] are not anti-tool statements; they are a quiet "a person was here".
+
+* Home-cooked, not shipped
+With the rise of AI, we are forgetting the [[https://en.wikipedia.org/wiki/Unix_philosophy][Unix philosophy]], and everyone is racing to build a product, ahem, a complicated unworldly product. I dislike the question "why build this when a simple prompt can?" Nobody stops to ask it the other way round: why complicate our lives at all? Simple is enough as long as it stays out of the way. We don't need a gazillion connected things to be good; it just has to work.
+
+Robin Sloan wrote the best answer back in 2020: [[https://www.robinsloan.com/notes/home-cooked-app/][An app can be a home-cooked meal]], made for four people, with no plan to scale, the term "Scaling" has been so much used by all company that itslef is a bad way to portray a tool. Maggie Appleton carried it into the AI era with [[https://maggieappleton.com/home-cooked-software][Home-Cooked Software and Barefoot Developers]], and Karan Sharma's [[https://mrkaran.dev/posts/ai-home-cooked-software/][AI and Home-Cooked Software]] shows the same tools can cook at home just as well as they can feed a factory.
+
+- A tool doesn't need a subscription to be useful.
+- A note doesn't need a cloud to be remembered.
+- A chatbot doesn't need to be your friend.
+- An app doesn't need a growth chart to be finished.
+- A user is not a funnel. A user is a person who wanted one thing done.
+
+* Impact is one human helped
+I also dislike being asked for the "impact" or the "big picture". Impact need not be measured in numbers; measure it by whether it helps one human being. That is the same test I set for developers in an older pose: be the die-hard user of what you make. If it helps you and one other person, it already worked.
+
+* Neither extreme
+David Bushell puts the darker side bluntly in [[https://dbushell.com/ai/][his note on AI]]:
+
+#+begin_quote
+AI has grown from a novel tech curiosity into an industrial complex characterised by absolute moral bankrupcy. The AI industry is designed to dehumanise and commoditise labour. It extracts value from humanity to fund billionaires' fantasies.
+#+end_quote
+
+He is right about the industry. And yet, for context, I stand on both sides, pro-AI and anti-AI. I dislike the extremists of each, because neither does justice to the other. One side sells AI as salvation, the other burns everything near it. Aristotle would call both a vice and point to the [[https://en.wikipedia.org/wiki/Golden_mean_(philosophy)][golden mean]] in between.
+
+That is the discourse of 2026: loud, split in two, and nobody holds the right answer. The system is not going to fix it for us. So maybe the only honest move is to go back to the root and ask, for every tool we build or use: is it for humans, by humans, and good to humans? If yes, build it, prompt or no prompt. If no, no amount of scale will make it right.
+
+Related internal post: [[file:show-me-source.org]]
+
+* Tab Log
+- [[https://dbushell.com/ai/][AI]] by David Bushell, and his [[https://dbushell.com/2026/04/01/i-quit-the-clankers-won/][I quit. The clankers won]] ([[https://news.ycombinator.com/item?id=47598511][HN discussion]])
+- [[https://www.robinsloan.com/notes/home-cooked-app/][An app can be a home-cooked meal]] by Robin Sloan ([[https://news.ycombinator.com/item?id=38877423][HN discussion]])
+- [[https://maggieappleton.com/home-cooked-software][Home-Cooked Software and Barefoot Developers]] by Maggie Appleton ([[https://news.ycombinator.com/item?id=40633029][HN discussion]])
+- [[https://mrkaran.dev/posts/ai-home-cooked-software/][AI and Home-Cooked Software]] by Karan Sharma ([[https://news.ycombinator.com/item?id=45490737][HN discussion]])
+- [[https://www.lrb.co.uk/the-paper/v39/n16/john-lanchester/you-are-the-product][You Are the Product]] by John Lanchester ([[https://news.ycombinator.com/item?id=15029960][HN discussion]])
+- [[https://www.wired.com/story/tiktok-platforms-cory-doctorow/][The 'Enshittification' of TikTok]] by Cory Doctorow ([[https://news.ycombinator.com/item?id=35863876][HN discussion]])
+- [[https://notbyai.fyi/][Not By AI]] ([[https://news.ycombinator.com/item?id=35181139][HN discussion]]) and the [[https://brainmade.org][Brainmade mark]]
+- [[https://en.wikipedia.org/wiki/Tools_for_Conviviality][Tools for Conviviality]] by Ivan Illich
+- [[https://en.wikipedia.org/wiki/Small_Is_Beautiful][Small Is Beautiful]] by E. F. Schumacher
+- [[https://en.wikipedia.org/wiki/Unix_philosophy][Unix philosophy]]

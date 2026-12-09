@@ -326,3 +326,23 @@ Tab Log
 - [[https://en.wikipedia.org/wiki/Negative_visualization][Negative visualization]], the Stoic habit of picturing loss to value what you have
 - [[https://en.wikipedia.org/wiki/Golden_mean_(philosophy)][Golden mean]], the balance between too odd and too normal
 - [[https://en.wikipedia.org/wiki/Tall_poppy_syndrome][Tall poppy syndrome]], when standing out gets you cut down
+
+* [2026-12-09 Wed] How to live in the age of AI :ai:
+Saw a lovely comic on [[https://fosstodon.org/@als@alico.nexus/117146913313225219][Mastodon]] by Gautami Reddy: [[https://cdn.fosstodon.org/cache/media_attachments/files/117/146/914/721/673/355/original/fcac4090485a0a3a.png][How to live in the age of A.I.]] The original was published in [[https://www.thehindu.com/life-and-style/how-to-live-in-the-age-of-ai-gautami-reddy-individuality-critical-thinking/article71368466.ece/amp/][The Hindu]].
+
+#+attr_html: :width 350px :alt "A comic titled How to live in the age of A.I., twelve hand-drawn panels from read slowly to take your time"
+#+caption: How to live in the age of A.I. by Gautami Reddy
+[[https://cdn.fosstodon.org/cache/media_attachments/files/117/146/914/721/673/355/original/fcac4090485a0a3a.png]]
+
+- Read slowly, make ugly things, don't believe everything.
+- Eat together, get bored, avoid instant replies.
+- Call your grandma or grandpa, fall in love, cry every now and then.
+- Memorise a poem, trust your gut, take your time.
+
+The best defence against the age of AI is just being more human.
+
+Also another new comic by same author on: [[https://www.thehindu.com/books/how-to-fall-in-love-with-reading-again-gautami-reddy-illustration/article71776021.ece][How to fall in love with reading]]
+
+#+attr_html: :width 350px :alt "A comic titled How to fall in love with reading"
+#+caption: How to fall in love with reading by Gautami Reddy
+https://th-i.thgim.com/public/life-and-style/b3ok8l/article71780601.ece/alternates/FREE_1200/How%20to%20fall%20in%20love%20with%20reading%20again%20x%20The%20Hindu.jpg.jpeg
