@@ -1600,23 +1600,49 @@ note, oldest first.  The file holds public text only;
                                :key (lambda (note) (alist-get 'created_at note)))
                          ""))))
 
+(defun site--nostr-note-id (note pubkey)
+  "Return the id the unsigned NOTE gets once PUBKEY, in hex, signs it.
+The id is the SHA-256 of [0, pubkey, created_at, kind, tags, content]
+(NIP-01), so it is known before signing.  NOTE is an alist whose tags
+may be lists or vectors."
+  (secure-hash 'sha256
+               (encode-coding-string
+                (json-serialize (vector 0 pubkey (alist-get 'created_at note) (alist-get 'kind note)
+                                        (vconcat (mapcar #'vconcat (alist-get 'tags note)))
+                                        (alist-get 'content note)))
+                'utf-8)))
+
 (declare-function nnnostr-data-parse-lines "nnnostr-data" ())
 (declare-function nnnostr-data-publish "nnnostr-data" (event npub relays &optional outbox))
+(declare-function nnnostr-data-decode "nnnostr-data" (code))
+(declare-function nnnostr-data-req-filters "nnnostr-data" (filters relays &optional outbox))
 
 (defun site-nostr-publish (file days)
-  "Sign and send every note in FILE from the last DAYS days.
-FILE is the nostr/notes.jsonl of a build.  nnnostr signs with the key of
-`site-nostr-npub' from auth-source and sends to `site-nostr-relays'.
-A note sent before has the same id, so relays keep only one copy."
+  "Sign and send the notes in FILE from the last DAYS days that relays lack.
+FILE is the nostr/notes.jsonl of a build.  One query asks
+`site-nostr-relays' which of these notes they already hold; only the
+others are signed with the key of `site-nostr-npub' from auth-source
+and sent."
   (require 'nnnostr-data)
   (let* ((since (- (float-time) (* days 24 60 60)))
-         (events (with-temp-buffer
-                   (insert-file-contents file)
-                   (nnnostr-data-parse-lines))))
-    (dolist (event (seq-filter (lambda (event) (>= (alist-get 'created_at event) since)) events))
-      (let ((signed (nnnostr-data-publish event site-nostr-npub site-nostr-relays)))
-        (princ (format "Sent %s  %s\n" (alist-get 'id signed)
-                       (car (split-string (alist-get 'content event) "\n"))))))))
+         (pubkey (nnnostr-data-decode site-nostr-npub))
+         (notes (seq-filter (lambda (note) (>= (alist-get 'created_at note) since))
+                            (with-temp-buffer
+                              (insert-file-contents file)
+                              (nnnostr-data-parse-lines))))
+         (ids (mapcar (lambda (note) (site--nostr-note-id note pubkey)) notes))
+         (sent (and ids
+                    (mapcar (lambda (event) (alist-get 'id event))
+                            (nnnostr-data-req-filters (list (list (cons 'ids (vconcat ids))))
+                                                      site-nostr-relays))))
+         (count 0))
+    (cl-mapc (lambda (note id)
+               (unless (member id sent)
+                 (nnnostr-data-publish note site-nostr-npub site-nostr-relays)
+                 (cl-incf count)
+                 (princ (format "Sent %s  %s\n" id (car (split-string (alist-get 'content note) "\n"))))))
+             notes ids)
+    (princ (format "%d new of %d notes from the last %d days\n" count (length notes) days))))
 
 (defconst site--wander-colors-script
   ";(function(){try{var c=JSON.parse(localStorage.getItem('emacs-wander-colors'));if(c)Object.keys(c).forEach(function(k){document.documentElement.style.setProperty(k,c[k]);});}catch(e){}})();\n"

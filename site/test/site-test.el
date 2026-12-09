@@ -212,5 +212,14 @@
         (should (equal (alist-get 'tags first)
                        '(("t" "life") ("r" "https://idlip.in/pose/#2026-03-02"))))))))
 
+(ert-deftest site-test-nostr-note-id ()
+  "A note's id is known before signing; nak signed this one with test key 01."
+  (should (equal (site--nostr-note-id
+                  '((kind . 1) (created_at . 1796747705)
+                    (tags . (("t" "life") ("r" "https://idlip.in/pose/#x")))
+                    (content . "Smoke\n\nBody.\n\nhttps://idlip.in/pose/#x"))
+                  "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798")
+                 "d69776dc42783f575ce1127e8d2439038dcf4ea3d25366e485c99797ec4ef6ac")))
+
 (provide 'site-test)
 ;;; site-test.el ends here
