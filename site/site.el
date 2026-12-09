@@ -1600,7 +1600,7 @@ note, oldest first.  The file holds public text only;
 (declare-function nnnostr-data-publish "nnnostr-data" (event npub relays &optional outbox))
 
 (defun site-nostr-publish (file days)
-  "Sign and send the notes in FILE from the last DAYS days, asking for each.
+  "Sign and send every note in FILE from the last DAYS days.
 FILE is the nostr/notes.jsonl of a build.  nnnostr signs with the key of
 `site-nostr-npub' from auth-source and sends to `site-nostr-relays'.
 A note sent before has the same id, so relays keep only one copy."
@@ -1610,10 +1610,9 @@ A note sent before has the same id, so relays keep only one copy."
                    (insert-file-contents file)
                    (nnnostr-data-parse-lines))))
     (dolist (event (seq-filter (lambda (event) (>= (alist-get 'created_at event) since)) events))
-      (princ (format "\n%s\n\n" (alist-get 'content event)))
-      (when (y-or-n-p "Publish this note? ")
-        (princ (format "Published %s\n"
-                       (alist-get 'id (nnnostr-data-publish event site-nostr-npub site-nostr-relays))))))))
+      (let ((signed (nnnostr-data-publish event site-nostr-npub site-nostr-relays)))
+        (princ (format "Sent %s  %s\n" (alist-get 'id signed)
+                       (car (split-string (alist-get 'content event) "\n"))))))))
 
 (defconst site--wander-colors-script
   ";(function(){try{var c=JSON.parse(localStorage.getItem('emacs-wander-colors'));if(c)Object.keys(c).forEach(function(k){document.documentElement.style.setProperty(k,c[k]);});}catch(e){}})();\n"
