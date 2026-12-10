@@ -346,3 +346,20 @@ Also another new comic by same author on: [[https://www.thehindu.com/books/how-t
 #+attr_html: :width 350px :alt "A comic titled How to fall in love with reading"
 #+caption: How to fall in love with reading by Gautami Reddy
 https://th-i.thgim.com/public/life-and-style/b3ok8l/article71780601.ece/alternates/FREE_1200/How%20to%20fall%20in%20love%20with%20reading%20again%20x%20The%20Hindu.jpg.jpeg
+
+* [2026-12-10 Thu] Nothing is better than something :philosophy:psychology:
+Nothing is better than something, when something is basically nothing.
+
+You can always make, write and give for nothing but self satisfaction. But when the same, given to a friend, a crowd, a cause or a kin, comes back with nothing, the silence weighs more than any spoken no. That is the worst feedback a human can receive. Thus nothing seems the better gift to bestow upon self.
+
+Psychology has a name for the bad trade, the effort-reward imbalance: high effort met with low reward, one of the classic roots of work stress. Dan Ariely found it with Lego, people built fewer figures when each finished one was taken apart in front of them, even at the same scale. Marx called the deeper version alienation, labour cut off from what it makes.
+
+So the self becomes the one patron who never ghosts. Self-determination theory says intrinsic motivation is the steadier fuel anyway.
+
+The line plays an old trick with the word itself: "Nothing is better than eternal happiness, a ham sandwich is better than nothing, so a ham sandwich is better than eternal happiness." Two nothings, two meanings. Here too, the nothing we give ourself is worth more than the nothing we give back.
+
+Tab Log
+- [[https://psychclassics.yorku.ca/James/Principles/prin10.htm][The Consciousness of Self]] by William James, The Principles of Psychology, chapter 10
+- [[https://www.ted.com/talks/dan_ariely_what_makes_us_feel_good_about_our_work][What makes us feel good about our work?]] by Dan Ariely, the Lego experiment
+- [[https://en.wikipedia.org/wiki/Self-determination_theory][Self-determination theory]], intrinsic versus extrinsic motivation
+- [[https://en.wikipedia.org/wiki/Fallacy_of_four_terms][Fallacy of four terms]], the ham sandwich and the two nothings
