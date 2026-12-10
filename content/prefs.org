@@ -1,7 +1,7 @@
 #+title: Preferences
 #+draft: false
 #+no_comment: t
-#+toc: t
+#+toc: headlines
 
 Everything on this site that you can change and have personalized experience.
 

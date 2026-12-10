@@ -41,3 +41,8 @@ Thought to keep only Emacs and orgmode as it is, but decided to expand it in som
 * foss.webp
 
 - Source : Flaticon - https://www.flaticon.com/free-icon/coding_2010957
+
+* Badge sizes
+
+The footer shows each logo at about 30px, so it uses a =badge-NAME.webp= copy at 96px (3x).
+Remake one with: =magick NAME.png -resize 96x96 small.png && cwebp -q 90 -alpha_q 100 small.png -o badge-NAME.webp=

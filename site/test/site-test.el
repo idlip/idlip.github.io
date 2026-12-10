@@ -14,7 +14,7 @@
 
 (defconst site-test--files
   '(("content/index.org" . "#+title: Abstract\n\nWelcome home.\n")
-    ("content/log/alpha.org" . "#+title: Alpha\n#+date: [2026-01-05 Mon]\n#+tags: emacs org\n#+toc: t\n\nSee [[https://github.com/idlip][my code]] and [[file:beta.org]].\n\n* First part\nText.\n** Inner part\nMore.\n")
+    ("content/log/alpha.org" . "#+title: Alpha\n#+date: [2026-01-05 Mon]\n#+tags: emacs org\n#+toc: headlines\n\nSee [[https://github.com/idlip][my code]] and [[file:beta.org]].\n\n* First part\nText.\n** Inner part\nMore.\n")
     ("content/log/beta.org" . "#+title: Beta\n#+date: [2026-02-10 Tue]\n#+tags: emacs\n#+no_comment: t\n\nA second post on https://example.org/page.\n")
     ("content/pose.org" . "#+title: Pose\n#+layout: pose\n\nShort notes.\n\n* [2026-03-02 Mon] First note :life:\nBody one.\n* [2026-03-02 Mon] Second note\nBody *two*.\n* [2026-03-09 Mon] Later note\n")
     ("content/wander.org" . "#+title: Wander\n#+layout: topic-list\n#+sort: newest\n\nSites I read.\n\n* Consoles\n- [[https://c.example/][Console]] :: A console\n* Blogs\n- [[https://z.example/][Zed]] :: Last /one/ | tag: emacs\n- [[https://a.example/][Ann]] :: First | review: [[file:log/alpha.org]] | author: =Ann=\n- Plain Name :: Not a link\n")
@@ -37,7 +37,6 @@
          (make-directory (file-name-directory file) t)
          (with-temp-file file (insert text))))
      (let* ((site-root-directory root)
-            (site--build-data nil)
             (denden-lastmod-from-git nil)
             (inhibit-message t)
             (site (copy-sequence idlip-site))
@@ -87,7 +86,8 @@
           (beta (site-test--file "log/beta/" files)))
       (should (string-search "<title>Alpha | Dilip&#39;s Log</title>" (replace-regexp-in-string "'" "&#39;" alpha)))
       (should (string-search "<time datetime=\"2026-01-05\">2026-01-05</time>" alpha))
-      (should (string-search "<details class=\"toc\"><summary>Contents</summary><ul><li><a href=\"#first-part\">First part</a><ul><li><a href=\"#inner-part\">Inner part</a>" alpha))
+      (should (string-search "<nav id=\"table-of-contents\" role=\"doc-toc\">" alpha))
+      (should (string-search "<li><a href=\"#inner-part\">Inner part</a></li>" alpha))
       (should (string-search "references-heading" alpha))
       (should (string-search "<a rel=\"next\" href=\"/log/beta/\">Beta →</a>" alpha))
       (should (string-search "class=\"comment\"" alpha))
@@ -110,18 +110,18 @@
       (should (string-search "pose/#2026-03-02-2" (site-test--file "index.xml" files))))))
 
 (ert-deftest site-test-topic-groups ()
-  "Topic lists keep file order, show newest first, and export descriptions and chips."
+  "Topic lists with #+sort: newest show the last item first, and export descriptions and chips."
   (site-test--with-site
     (let* ((wander (denden-page-for-source (expand-file-name "content/wander.org" root) pages))
            (groups (site-topic-groups site wander pages))
            (blogs (plist-get (nth 1 groups) :items)))
       (should (equal (mapcar (lambda (group) (plist-get group :label)) groups) '("Consoles" "Blogs")))
-      (should (equal (mapcar (lambda (item) (plist-get item :name)) blogs) '("Zed" "Ann" "Plain Name")))
+      (should (equal (mapcar (lambda (item) (plist-get item :name)) blogs) '("Plain Name" "Ann" "Zed")))
       (let ((page (site-test--file "wander/" files)))
         (should (< (string-search "Plain Name" page) (string-search "Zed" page))))
-      (should (equal (plist-get (nth 2 blogs) :url) ""))
+      (should (equal (plist-get (car blogs) :url) ""))
       (should (string-search "<span>Plain Name</span>" (site-test--file "wander/" files)))
-      (should (equal (plist-get (car blogs) :description) "Last <i>one</i>"))
+      (should (equal (plist-get (nth 2 blogs) :description) "Last <i>one</i>"))
       (should (equal (plist-get (nth 1 (plist-get (nth 1 blogs) :parts)) :html) "<code>Ann</code>"))
       ;; A review link shows the post's title, and the build checks it like any page link.
       (should (equal (plist-get (car (plist-get (nth 1 blogs) :parts)) :html)
@@ -129,6 +129,13 @@
       (should (member "log/alpha/" (denden-page-links wander)))
       (let ((script (site-test--file "wander/console/wander.js" files)))
         (should (string-search "consoles:\n[  \"https://c.example/\",\n]" script))))))
+
+(ert-deftest site-test-topic-groups-reject-unknown-sort ()
+  "An unknown #+sort value stops the build instead of passing silently."
+  (site-test--with-site
+    (let ((wander (denden-page-for-source (expand-file-name "content/wander.org" root) pages)))
+      (setf (denden-page-meta wander) (list :sort "a-z"))
+      (should-error (site-topic-groups site wander pages)))))
 
 (ert-deftest site-test-lists-and-links ()
   "Tag pages count their posts, and the links page groups sites by domain."
@@ -139,19 +146,6 @@
       (should (string-search "github.com" links))
       (should (string-search "example.org" links)))
     (should (string-search "url=/log/" (site-test--file "posts/" files)))))
-
-(ert-deftest site-test-link-dates-from-log ()
-  "A link's date is its oldest addition; punctuation after a bare URL is dropped."
-  (let ((dates (site--link-dates-from-log
-                '("commit:2026-11-20"
-                  "+See [[https://a.example/x][A]] and https://b.example/y."
-                  "commit:2026-01-02"
-                  "+++ b/content/old.org"
-                  "+First: https://a.example/x"
-                  "-Removed: https://c.example/"))))
-    (should (equal (gethash "https://a.example/x" dates) "2026-01-02"))
-    (should (equal (gethash "https://b.example/y" dates) "2026-11-20"))
-    (should-not (gethash "https://c.example/" dates))))
 
 (ert-deftest site-test-og-image-only-on-posts ()
   "A Log post with a card gets og:image; the home and Pose pages never do."
@@ -181,7 +175,8 @@
                            (site-test--file "tags/life/" files)))
     (should (string-search "#life" (site-test--file "tags/" files)))
     (should (string-search "pose/#2026-03-02" (site-test--file "tags/life/rss.xml" files)))
-    (should (string-search "\"name\":\"life\"" (site-test--file "" files)))))
+    (should (string-search "\"name\":\"life\"" (site-test--file "js/palette-data.json" files)))
+    (should-not (string-search "\"name\":\"life\"" (site-test--file "" files)))))
 
 (ert-deftest site-test-html-plain-text ()
   "A Nostr note keeps each link's full address and the list items."

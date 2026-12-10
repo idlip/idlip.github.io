@@ -65,7 +65,7 @@ instead of adding a page-specific rule.
 | pager               | =nav.pager= with =rel= prev/next                       | =theme-post-navigation=                      |
 | quote card          | =blockquote=, =div.note= / =.tip= / =.warn=          | Org =#+begin_quote=, =#+begin_note= and so on |
 | grid block          | =div.grid=                                           | Org =#+begin_grid=                           |
-| TOC                 | =details.toc=                                        | =site--toc-node=                             |
+| TOC                 | =#table-of-contents=                                 | Org's own =#+toc: headlines= keyword         |
 | comment             | =form.comment=                                       | =theme-comment=                              |
 | badge               | =a.badge=                                            | =theme-badge=                                |
 | dialog              | =dialog= (palette, Wander console)                   | =theme-palette-dialog=, =theme--wander-dialog= |
@@ -87,7 +87,7 @@ see exactly what shipped.
 Controls that need JS (the toolbar, list filters, view radios) render
 with =hidden= and =data-requires-js=; =index.js= reveals them. One
 shared filter in =index.js= serves every list: it hides rows by their
-=data-filter-text= and hides a =section= once all its rows are hidden.
+own text and hides a =section= once all its rows are hidden.
 The view radios (List, Grid) work through CSS =:has()= alone; JS only remembers the
 choice.
 

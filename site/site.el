@@ -19,6 +19,7 @@
 (require 'calendar)
 (require 'cal-iso)
 (require 'url-parse)
+(require 'mailcap)
 (require 'denden)
 (require 'theme)
 (require 'site-schemes-base16)
@@ -61,9 +62,20 @@
     (:name " Tags" :url "/tags/"))
   "Every page link with its icon, in order, for the footer and the palette.")
 
+(defconst site--modus-operandi-colors
+  '("#ffffff" "#f2f2f2" "#d7d7d7" "#595959" "#193668" "#000000" "#000000" "#ffffff"
+    "#a60000" "#884900" "#6f5500" "#006800" "#005e8b" "#0031a9" "#531ab6" "#a0132f")
+  "Modus Operandi as base00 to base0F: the light variant of Modus and Haki.")
+
 (defconst site-color-schemes
-  '((:name "haki" :label "Haki" :bg "#000000" :fg "#ffffff" :accent "#5fd7af")
-    (:name "" :label "Modus" :bg "#000000" :fg "#ffffff" :accent "#2fafff")
+  `((:name "" :label "Modus"
+           :dark ("#000000" "#1e1e1e" "#323232" "#989898" "#c6c6c6" "#ffffff" "#ffffff" "#ffffff"
+                  "#ff5f59" "#feacd0" "#d0bc00" "#44bc44" "#00d3d0" "#2fafff" "#b6a0ff" "#ff9580")
+           :light ,site--modus-operandi-colors)
+    (:name "haki" :label "Haki"
+           :dark ("#000000" "#0a0f0a" "#111c17" "#b4aeae" "#888888" "#ffffff" "#ffffff" "#ffffff"
+                  "#ffa9bf" "#fab387" "#d0bc00" "#6ae4b9" "#5fd7af" "#2fafff" "#ab82ff" "#248f6c")
+           :light ,site--modus-operandi-colors)
     (:name "dracula" :label "Dracula" :dark "dracula")
     (:name "gruvbox" :label "Gruvbox" :dark "gruvbox-dark-medium" :light "gruvbox-light-medium")
     (:name "tokyo-night" :label "Tokyo Night" :dark "tokyo-night-dark" :light "tokyo-night-light")
@@ -75,7 +87,10 @@
     (:name "everforest" :label "Everforest" :dark "everforest-dark-hard")
     (:name "oxocarbon" :label "Oxocarbon" :dark "oxocarbon-dark" :light "oxocarbon-light")
     (:name "monokai" :label "Monokai" :dark "monokai")
-    (:name "github-dark" :label "GitHub Dark" :dark "github-dark" :light "github")))
+    (:name "github-dark" :label "GitHub Dark" :dark "github-dark" :light "github"))
+  "The palette's scheme families, each with a :dark and maybe a :light variant.
+A variant is a key of `site-schemes-base16' or a list of 16 colours.
+The empty NAME is the palette when the page sets no scheme.")
 
 (defconst site-social-links
   '((:label "hi@idlip.in" :url "mailto:hi@idlip.in" :icon "")
@@ -88,9 +103,6 @@
     (:label "idlip" :url "https://njump.me/npub1xdw49cdrr4lfm5s538k5q3sk94aglqatl72pcevnln65ae4gszjqw59023" :icon "󰌆 " :rel "me")
     (:label "zororg" :url "https://matrix.to/#/zororg:matrix.org" :icon "󰘨"))
   "The fosstodon.org entry's own `rel: me' is for IndieAuth verification.")
-
-(defconst site-palette-icons
-  '(:nav "󰘍 " :command " " :post " " :tag " " :scheme " "))
 
 (defconst site-backlink-icon " "
   "The icon before a See Also row that links to the current page (a backlink).")
@@ -132,8 +144,9 @@ extended_head.html.")
 
 (defconst site-umami-website-id "64825a51-be1b-416e-b1ec-895aa541dcab")
 
-(defconst site-preload-fonts '("/fonts/impress.woff2" "/fonts/code-haki.woff2")
-  "Fonts the default view paints first, preloaded in <head>.")
+(defconst site-preload-fonts '("/fonts/impress.woff2" "/fonts/code-haki.woff2" "/fonts/code-op.woff2")
+  "Fonts the default view paints first, preloaded in <head>.
+Mixed mode sets the header, lists and post headers in code-op.")
 
 (defconst site-favicon-relative-path "images/op-zoro.webp"
   "Relative to static/.")
@@ -160,15 +173,15 @@ KEY is a regexp (plain word, or `rx' for a family) that must match a whole
 tag, a whole host, or one dot-separated part of a host.")
 
 (defconst site-badges
-  (list (list :name "Emacs" :logo "/images/logos/emacs.png" :color "#5b2a85"
+  (list (list :name "Emacs" :logo "/images/logos/badge-emacs.webp" :color "#5b2a85"
               :link "https://www.gnu.org/software/emacs/" :subtitle "Living in")
-        (list :name "Org mode" :logo "/images/logos/orgmode.png" :color "#3f6b5e"
+        (list :name "Org mode" :logo "/images/logos/badge-orgmode.webp" :color "#3f6b5e"
               :link "https://orgmode.org/" :subtitle "Swimming in")
-        (list :name "Santōryū" :logo "/images/logos/zoro-chibi.webp" :color "#32ae55"
+        (list :name "Santōryū" :logo "/images/logos/badge-zoro-chibi.webp" :color "#32ae55"
               :link "/wander/" :subtitle "Wander web" :tooltip "Find your way over the network")
-        (list :name "OnePiece" :logo "/images/logos/onepiece.webp" :color "#D49A00"
+        (list :name "OnePiece" :logo "/images/logos/badge-onepiece.webp" :color "#D49A00"
               :subtitle "Finding" :link "https://one-piece.com/")
-        (list :name "FOSS" :logo "/images/logos/foss.webp" :color "#8AA9BC"
+        (list :name "FOSS" :logo "/images/logos/badge-foss.webp" :color "#8AA9BC"
               :link "https://en.wikipedia.org/wiki/Free_and_open-source_software" :subtitle "Liberated by")))
 
 (defconst site-footer-content
@@ -200,24 +213,12 @@ tag, a whole host, or one dot-separated part of a host.")
            (mapcar (lambda (b) (apply #'theme-badge b)) site-badges)))
   "Webring links, credits, license, then every `site-badges' entry.")
 
-;;;; Base16 scheme handling: CSS, swatches, gallery data
-;;
-;; Everything here takes already-loaded data (`site-schemes-base16', a
-;; custom.css string) as arguments rather than reading any file itself, so
-;; it stays testable.
+;;;; Colour schemes: the palette's families, base16 schemes, contrast floor
 
 (defconst site--base16-keys
   '("base00" "base01" "base02" "base03" "base04" "base05" "base06" "base07"
     "base08" "base09" "base0A" "base0B" "base0C" "base0D" "base0E" "base0F")
-  "The 16 base16 slot names, in emission order.")
-
-(defun site-scheme-palette-value (palette key)
-  "Return PALETTE's value for KEY, e.g. \"base0A\", tried as written and lowercased."
-  (or (cdr (assoc key palette)) (cdr (assoc (downcase key) palette))))
-
-(defun site--base16-entry (key)
-  "The (:name :author :variant :palette) plist for base16 scheme KEY, or nil."
-  (cdr (assoc key site-schemes-base16)))
+  "The 16 base16 slot names, in order.")
 
 (defconst site-contrast-floor
   '(("base05" . 7) ("base0D" . 4.5)
@@ -248,205 +249,68 @@ tag, a whole host, or one dot-separated part of a host.")
                        (cdr rule)))
                  site-contrast-floor)))
 
-(defun site--base16-colors (yaml-key)
-  "The 16 colours of base16 scheme YAML-KEY, or nil if unknown."
-  (let ((entry (and yaml-key (site--base16-entry yaml-key))))
-    (and entry (mapcar (lambda (key) (site-scheme-palette-value (plist-get entry :palette) key))
-                       site--base16-keys))))
+(defun site--scheme-colors (scheme variant)
+  "Return the 16 colours of the VARIANT of SCHEME, or nil if it has none.
+VARIANT is :dark or :light; see `site-color-schemes'."
+  (let ((value (plist-get scheme variant)))
+    (if (stringp value)
+        (plist-get (cdr (assoc value site-schemes-base16)) :colors)
+      value)))
 
-(defun site-light-scheme-names (color-schemes custom-schemes)
-  "COLOR-SCHEMES names with a readable light variant, using CUSTOM-SCHEMES."
-  (delq nil (mapcar (lambda (scheme)
-                      (let* ((name (plist-get scheme :name))
-                             (custom (cl-find (concat name "-light") custom-schemes
-                                              :key (lambda (s) (plist-get s :key)) :test #'equal))
-                             (colors (if custom (plist-get custom :colors)
-                                       (site--base16-colors (plist-get scheme :light)))))
-                        (and (or (string-empty-p name) (site-scheme-readable-p colors)) name)))
-                    color-schemes)))
+(defun site-light-scheme-names (color-schemes)
+  "Return the names of COLOR-SCHEMES whose light variant is readable."
+  (mapcan (lambda (scheme)
+            (and (site-scheme-readable-p (site--scheme-colors scheme :light))
+                 (list (plist-get scheme :name))))
+          color-schemes))
 
 (defun site-scheme-css (color-schemes)
-  "CSS blocks for each readable :dark and :light variant in COLOR-SCHEMES."
-  (mapconcat
-   (lambda (scheme)
-     (let ((name (plist-get scheme :name)))
-       (mapconcat
-        (lambda (variant-key-and-selector)
-          (let ((yaml-key (car variant-key-and-selector))
-                (selector (cdr variant-key-and-selector)))
-            (if (null yaml-key) ""
-              (let ((entry (site--base16-entry yaml-key)))
-                (if (or (null entry) (not (site-scheme-readable-p (site--base16-colors yaml-key)))) ""
-                  (let* ((palette (plist-get entry :palette))
-                         (vars (mapconcat
-                                (lambda (k)
-                                  (let ((v (site-scheme-palette-value palette k)))
-                                    (if v (format "--%s:%s;" k v) "")))
-                                site--base16-keys "")))
-                    (format "%s{%s}\n" selector vars)))))))
-        (list (cons (plist-get scheme :dark) (format "[data-scheme=\"%s\"]" name))
-              (cons (plist-get scheme :light) (format "[data-scheme=\"%s\"][data-theme=\"light\"]" name)))
-        "")))
-   color-schemes ""))
+  "Return CSS for each readable variant of COLOR-SCHEMES, in the tokens layer.
+The scheme with the empty name is the palette when the page sets no
+scheme, so its selectors have no weight and any named scheme wins."
+  (concat
+   "@layer tokens {\n"
+   (mapconcat
+    (lambda (scheme)
+      (let* ((name (plist-get scheme :name))
+             (dark (if (string-empty-p name) ":where(:root)" (format "[data-scheme=\"%s\"]" name)))
+             (light (if (string-empty-p name) ":where([data-theme=\"light\"])"
+                      (concat dark "[data-theme=\"light\"]"))))
+        (mapconcat
+         (lambda (variant-and-selector)
+           (let ((colors (site--scheme-colors scheme (car variant-and-selector))))
+             (if (site-scheme-readable-p colors)
+                 (format "%s{%s}\n" (cdr variant-and-selector)
+                         (string-join (cl-mapcar (lambda (key color) (format "--%s:%s;" key color))
+                                                 site--base16-keys colors)))
+               "")))
+         (list (cons :dark dark) (cons :light light)))))
+    color-schemes "")
+   "}\n"))
 
-(defun site-parse-author (author)
-  "Parse \"Name (URL)\" or plain \"Name\" AUTHOR into (:name :url); :url is
-\"\" if there is none."
-  (if (string-match (rx bos (group (+ (not (any "(")))) "(" (group (* (not (any ")")))) ")") author)
-      (list :name (string-trim (match-string 1 author)) :url (match-string 2 author))
-    (list :name (string-trim author) :url "")))
-
-(defun site-parse-custom-css-schemes (css-text)
-  "Parse CSS-TEXT's \"/* @scheme: Name | Author | Variant */\" comments into
-base16-shaped entries."
-  (when (and css-text (not (string-empty-p css-text)))
-    (let ((unit-re (rx "/* @scheme:" (group (* (not (any "*")))) "*/" (* (any " \t\n"))
-                       "[data-scheme=\"" (group (+ (any "a-zA-Z0-9_-"))) "\"]"
-                       (opt (group "[data-theme=\"light\"]")) (* (any " \t\n"))
-                       "{" (group (* (not (any "}")))) "}"))
-          (start 0) (out nil))
-      (while (string-match unit-re css-text start)
-        ;; next-start/meta/key/light/body must be read off the match data
-        ;; before anything else runs -- split-string and string-trim below
-        ;; call string-match internally and would otherwise silently clobber
-        ;; this same global match data, leaving `start' stuck and the loop
-        ;; never advancing.
-        (let* ((next-start (match-end 0))
-               (meta (match-string 1 css-text))
-               (key (match-string 2 css-text))
-               (light (match-string 3 css-text))
-               (body (match-string 4 css-text))
-               (fields (split-string meta "|"))
-               (name (string-trim (or (nth 0 fields) "")))
-               (author (string-trim (or (nth 1 fields) "")))
-               (variant (string-trim (or (nth 2 fields) "")))
-               (colors nil)
-               (hex-start 0))
-          (setq start next-start)
-          (while (string-match
-                  (rx "--base0" (any "0-9A-F") ":" (* (any " \t")) (group "#" (= 6 (any "0-9a-fA-F"))))
-                  body hex-start)
-            (push (match-string 1 body) colors)
-            (setq hex-start (match-end 0)))
-          (setq colors (nreverse colors))
-          (when (= (length colors) 16)
-            (let ((a (site-parse-author author)))
-              (push (list :key (if light (format "%s-light" key) key)
-                          :name name :author-name (plist-get a :name) :author-url (plist-get a :url)
-                          :variant variant :colors colors :source "custom")
-                    out)))))
-      (nreverse out))))
-
-(defun site--base16-all-schemes ()
-  "Return every `site-schemes-base16' entry projected to the gallery's (:key
-:name ...) shape."
-  (mapcar
-   (lambda (pair)
-     (let* ((key (car pair)) (entry (cdr pair))
-            (author (site-parse-author (or (plist-get entry :author) ""))))
-       (list :key key :name (or (plist-get entry :name) key)
-             :author-name (plist-get author :name) :author-url (plist-get author :url)
-             :variant (or (plist-get entry :variant) "")
-             :colors (mapcar (lambda (k) (or (site-scheme-palette-value (plist-get entry :palette) k) ""))
-                             site--base16-keys)
-             :source "base16")))
-   site-schemes-base16))
-
-(defun site-all-schemes (&optional custom-css-text)
-  "Return every base16 scheme plus this site's custom schemes, parsed from
-CUSTOM-CSS-TEXT."
-  (append (site--base16-all-schemes) (site-parse-custom-css-schemes custom-css-text)))
-
-(defun site--scheme-families (custom-schemes)
-  "Readable `site-color-schemes' as palette families, colours from CUSTOM-SCHEMES."
-  (seq-filter
-   (lambda (family) (or (null (plist-get family :colors)) (site-scheme-readable-p (plist-get family :colors))))
-   (mapcar (lambda (scheme)
-             (let* ((name (plist-get scheme :name))
-                    (custom (cl-find name custom-schemes :key (lambda (s) (plist-get s :key)) :test #'equal)))
-               (list :key name :name (plist-get scheme :label) :family name :variant "dark"
-                     :colors (or (and custom (plist-get custom :colors))
-                                 (site--base16-colors (plist-get scheme :dark))))))
-           site-color-schemes)))
-
-(defun site-schemes-json (&optional custom-css-text)
-  "The palette scheme list as JSON: families first, then readable schemes."
-  (let* ((custom (site-parse-custom-css-schemes custom-css-text))
-         (families (site--scheme-families custom))
-         (family-keys (mapcan (lambda (f) (list (plist-get f :key) (concat (plist-get f :key) "-light"))) families))
-         (others (seq-filter (lambda (s) (and (not (member (plist-get s :key) family-keys))
-                                              (site-scheme-readable-p (plist-get s :colors))))
-                             (site-all-schemes custom-css-text))))
-    (json-serialize
-     (vconcat (mapcar (lambda (s) (append (list :key (plist-get s :key) :name (plist-get s :name)
-                                                :variant (or (plist-get s :variant) "")
-                                                :colors (vconcat (plist-get s :colors)))
-                                          (when (plist-get s :family) (list :family (plist-get s :family)))))
-                      (append families others))))))
-
-;;;; Generate site-schemes-base16.el from the base16 yaml submodule
-;;
-;; Converts data/schemes/base16/*.yaml (submodule, 304 files) to a committed
-;; elisp data file once, so the real build never loads yaml.el or touches
-;; the submodule directly ("YAML stays off the build path"). Regenerate
-;; with `site-generate-schemes-base16-file' by hand when the submodule
-;; updates -- nothing on the build path calls it.
-
-(defun site--yaml-raw-string-field (text key)
-  "Return TEXT's top-level KEY value by regex, so a numeric-looking quoted
-scalar stays a string."
-  (or (and (string-match
-            (rx bol (literal key) ":" (* (any " \t")) "\"" (group (* (not (any "\"")))) "\"")
-            text)
-           (match-string 1 text))
-      (and (string-match
-            (rx bol (literal key) ":" (* (any " \t")) (group (+? nonl)) (* (any " \t")) eol)
-            text)
-           (match-string 1 text))))
-
-(declare-function yaml-parse-string "yaml" (string &rest args))
-
-(defun site--yaml-scheme-file-to-entry (file)
-  "Parse one base16 yaml FILE into (KEY . (:name :author :variant :palette))."
-  (require 'yaml)
-  (let* ((text (with-temp-buffer (insert-file-contents file) (buffer-string)))
-         (data (yaml-parse-string text))
-         (palette-hash (gethash 'palette data))
-         (palette nil))
-    (when (hash-table-p palette-hash)
-      (maphash (lambda (k v) (push (cons (symbol-name k) v) palette)) palette-hash))
-    (cons (file-name-base file)
-          (list :name (site--yaml-raw-string-field text "name")
-                :author (site--yaml-raw-string-field text "author")
-                :variant (site--yaml-raw-string-field text "variant")
-                :palette (nreverse palette)))))
-
-(defun site-generate-schemes-base16-file (&optional schemes-directory output-file)
-  "Parse every base16 yaml under SCHEMES-DIRECTORY and write OUTPUT-FILE, a
-committed elisp data file. Run by hand."
-  (interactive)
-  (let* ((schemes-directory (or schemes-directory
-                                (expand-file-name "data/schemes/base16/" site-root-directory)))
-         (output-file (or output-file
-                          (expand-file-name "site-schemes-base16.el"
-                                            (file-name-directory (or load-file-name buffer-file-name)))))
-         (entries (mapcar #'site--yaml-scheme-file-to-entry
-                          (sort (directory-files schemes-directory t (rx ".yaml" eos)) #'string<))))
-    (with-temp-file output-file
-      (insert ";;; site-schemes-base16.el --- generated base16 scheme data -*- lexical-binding: t; -*-\n\n")
-      (insert ";; Do not hand-edit. Generated by `site-generate-schemes-base16-file'\n")
-      (insert (format ";; (site.el) from %d files under data/schemes/base16/.\n\n" (length entries)))
-      (insert ";;; Code:\n\n")
-      (insert "(defconst site-schemes-base16\n  '(\n")
-      (dolist (entry entries)
-        (insert "    ")
-        (prin1 entry (current-buffer))
-        (insert "\n"))
-      (insert "    )\n")
-      (insert "  \"Base16 scheme data: KEY (a yaml file's base name) -> (:name :author\n:variant :palette) plist.\")\n\n")
-      (insert "(provide 'site-schemes-base16)\n;;; site-schemes-base16.el ends here\n"))
-    (message "site-generate-schemes-base16-file: wrote %d schemes to %s" (length entries) output-file)
-    (length entries)))
+(defun site-schemes-json ()
+  "Return the palette's scheme list as JSON: families first, then base16.
+Only readable schemes are listed.  A base16 scheme named like a
+family, or like a family's light variant, is left out."
+  (json-serialize
+   (vconcat
+    (seq-keep (lambda (scheme)
+                (let ((colors (site--scheme-colors scheme :dark)))
+                  (and (site-scheme-readable-p colors)
+                       (list :key (plist-get scheme :name) :name (plist-get scheme :label)
+                             :variant "dark" :colors (vconcat colors)
+                             :family (plist-get scheme :name)))))
+              site-color-schemes)
+    (seq-keep (lambda (entry)
+                (let ((colors (plist-get (cdr entry) :colors))
+                      (name (string-remove-suffix "-light" (car entry))))
+                  (and (not (cl-find name site-color-schemes
+                                     :key (lambda (scheme) (plist-get scheme :name)) :test #'equal))
+                       (site-scheme-readable-p colors)
+                       (list :key (car entry) :name (plist-get (cdr entry) :name)
+                             :variant (or (plist-get (cdr entry) :variant) "")
+                             :colors (vconcat colors)))))
+              site-schemes-base16))))
 
 ;;;; Base16 mapping for highlighted code
 ;;
@@ -483,16 +347,10 @@ committed elisp data file. Run by hand."
 ;; A 1200x630 card in the site's Haki look, written as SVG.  `just og'
 ;; turns each card into a PNG by hand.
 
-(defconst site--og-media-types
-  '(("webp" . "image/webp") ("png" . "image/png") ("jpg" . "image/jpeg")
-    ("jpeg" . "image/jpeg") ("svg" . "image/svg+xml"))
-  "File extension -> MIME type, for embedding the favicon as a data URI.")
-
 (defun site--og-favicon-data-uri (favicon-path)
   "FAVICON-PATH's content as a data: URI, or nil if it does not exist."
   (when (and favicon-path (file-exists-p favicon-path))
-    (let* ((extension (downcase (or (file-name-extension favicon-path) "")))
-           (media-type (or (cdr (assoc extension site--og-media-types)) "application/octet-stream"))
+    (let* ((media-type (site--mime-type favicon-path))
            (content (with-temp-buffer
                       (set-buffer-multibyte nil)
                       (insert-file-contents-literally favicon-path)
@@ -742,11 +600,16 @@ Each group is a plist with :label and :items.  Each item is a plist
 with :url, :name, :description (HTML) and :parts, each part a plist
 with :key, :value and :html.  Every description and part is exported
 in one batch, and the result is kept in PAGE for the rest of the
-build.  Items keep their order in the file."
+build.  Items keep their order in the file, or come last first when
+the page sets #+sort: newest."
   (site--remember
    page :site-topic-groups
    (lambda ()
-     (let* ((groups (site--parse-topic-groups page))
+     (let* ((sort (site--meta page :sort))
+            (newest (or (equal sort "newest")
+                        (and sort (error "Unknown #+sort value %S in %s, only newest is known"
+                                         sort (denden-page-url page)))))
+            (groups (site--parse-topic-groups page))
             (items (mapcan (lambda (group) (copy-sequence (plist-get group :items))) groups))
             (texts (mapcan (lambda (item)
                              (cons (plist-get item :description-text)
@@ -767,7 +630,7 @@ build.  Items keep their order in the file."
                                                                      :html (pop html)))
                                                              (plist-get item :parts))))
                                       (plist-get group :items))))
-                   (list :label (plist-get group :label) :items items)))
+                   (list :label (plist-get group :label) :items (if newest (reverse items) items))))
                groups)))))
 
 ;;;; Pose
@@ -843,7 +706,7 @@ last commit."
 PAGES are all pages.  Each entry is a top-level heading
 \"* [DATE] Title\", as a plist with :id (the date, or date-2 for a
 second entry that day), :title, :date, :time (see
-`site--pose-entry-time'), :tags, :html, :search-text and the day
+`site--pose-entry-time'), :tags, :html and the day
 fields.  All bodies are exported in one batch, and the
 result is kept in PAGE for the rest of the build."
   (site--remember
@@ -869,13 +732,7 @@ result is kept in PAGE for the rest of the build."
                                             (format "%s-%d" (or date "entry") count)
                                           date))
                                 :time (and date (site--pose-entry-time entry))
-                                :html body
-                                :search-text (downcase (string-join
-                                                        (append (list (plist-get entry :title))
-                                                                (mapcar (lambda (tag) (concat "#" tag))
-                                                                        (plist-get entry :tags))
-                                                                (list (denden-html-plain-text body)))
-                                                        " "))))))
+                                :html body))))
               entries html)
              :key (lambda (entry) (or (plist-get entry :date) "")) :reverse t)))))
 
@@ -931,13 +788,7 @@ Each record links to the entry's own anchor on the Pose page of SITE."
                                    :body (plist-get entry :html)))))))
                  (site-pose-entries site pose-page pages)))))
 
-;;;; Data shared by every page of one build
-
-(defvar site--build-data nil
-  "Data every page of one build shares, as (PAGES . PLIST).
-It is computed for the first page of a build and reused while the
-page list is the same object, so a new build always recomputes it.")
-
+;;;; Data shared by several outputs
 
 (defun site--with-pose-entries (site pages taxonomy)
   "Return PAGES of SITE, plus the dated Pose entries when TAXONOMY is tags.
@@ -946,51 +797,26 @@ posts and Pose entries together."
   (if (equal taxonomy "tags")
       (append pages (site--pose-feed-pages site pages))
     pages))
+
 (defun site--read-file (file)
   "Return the text of FILE, relative to the site's root folder."
   (with-temp-buffer
     (insert-file-contents (expand-file-name file site-root-directory))
     (buffer-string)))
 
-(defun site--palette-data-script (site pages)
-  "Return the command palette's data script for SITE and PAGES, a raw-html node."
-  (let ((posts (append
-                (mapcar (lambda (page)
-                          (list :title (denden-page-title page)
-                                :url (concat "/" (denden-page-url page))
-                                :date (and (denden-page-date page)
-                                           (format-time-string "%F" (denden-page-date page)))
-                                :tags (vconcat (site--tags page))))
-                        pages)
-                ;; Pose entries too, so palette search and Random can land on a daily note.
-                (mapcar (lambda (entry)
-                          (list :title (denden-page-title entry)
-                                :url (concat "/" (denden-page-url entry))
-                                :date (format-time-string "%F" (denden-page-date entry))
-                                :tags (vconcat (site--tags entry))))
-                        (site--pose-feed-pages site pages))))
-        (tags (mapcar (lambda (entry)
-                        (list :name (car entry) :count (cdr entry)
-                              :url (format "/tags/%s/" (downcase (car entry)))))
-                      (denden-term-counts (site--with-pose-entries site pages "tags") "tags"))))
-    (list 'raw-html nil
-          (format "<script>window.__posts=%s;window.__tags=%s;window.__nav=%s;window.__paletteIcons=%s;</script>"
-                  (json-serialize (vconcat posts)) (json-serialize (vconcat tags))
-                  (json-serialize (vconcat site-menu-main)) (json-serialize site-palette-icons)))))
-
-(defun site--build-data (site pages)
-  "Return the data every page of this build of SITE shares, given its PAGES.
-The plist has :palette-script, :custom-css and :light-schemes."
-  (unless (eq (car site--build-data) pages)
-    (let ((custom-css (site--read-file site-css-source-file)))
-      (setq site--build-data
-            (cons pages
-                  (list :palette-script (site--palette-data-script site pages)
-                        :custom-css custom-css
-                        :light-schemes (site-light-scheme-names
-                                        site-color-schemes
-                                        (site-parse-custom-css-schemes custom-css)))))))
-  (cdr site--build-data))
+(defun site--palette-data-json (site pages)
+  "Return the command palette's pages and tags of SITE as JSON, given PAGES.
+Pose entries count as pages, so search and Random can land on one."
+  (json-serialize
+   (list :posts (vconcat (mapcar (lambda (page)
+                                   (list :title (denden-page-title page)
+                                         :url (concat "/" (denden-page-url page))))
+                                 (append pages (site--pose-feed-pages site pages))))
+         :tags (vconcat (mapcar (lambda (entry)
+                                  (list :name (car entry)
+                                        :url (format "/tags/%s/" (downcase (car entry)))))
+                                (denden-term-counts (site--with-pose-entries site pages "tags")
+                                                    "tags"))))))
 
 ;;;; Page shell
 
@@ -1026,32 +852,30 @@ and the site's icon."
           ((equal (denden-page-layout page) "section-listing") (concat "/" url "index.xml"))
           ((equal (denden-page-layout page) "term") (concat "/" url "rss.xml")))))
 
-(defun site--favicon-mime-type ()
-  "Return the MIME type of the favicon, from its file extension."
-  (or (cdr (assoc (downcase (or (file-name-extension site-favicon-relative-path) ""))
-                  site--og-media-types))
-      "application/octet-stream"))
+(defun site--mime-type (file)
+  "Return the MIME type of FILE from its extension, or signal an error."
+  (or (mailcap-file-name-to-mime-type file)
+      (error "No MIME type known for %s" file)))
 
-(defun site-page-shell (site page main pages)
-  "Return the whole page of PAGE of SITE around MAIN, given all PAGES."
-  (let ((data (site--build-data site pages))
-        (title (denden-page-title page)))
+(defun site-page-shell (site page main _pages)
+  "Return the whole page of PAGE of SITE around MAIN.
+_PAGES, all pages, is not used."
+  (let ((title (denden-page-title page)))
     (theme-baseof
      :language (denden-page-language site page) :body main
      :page-title (if (site--home-page-p page)
                      site-title
                    (format denden-page-title-format title site-title))
      :head-nodes (denden-seo-head-nodes site page (site--og-image-url site page))
-     :palette-data-script (plist-get data :palette-script)
      :stylesheet-href "/css/bundle.css" :script-href "/js/index.js"
      :schemes-url "/js/schemes-data.json"
      :menu-items site-menu-header :footer-links site-menu-main
      :site-title site-title :title-quotes site-title-quotes
      :feed-url (site--feed-url page) :feed-title (format "%s RSS feed" title)
-     :light-schemes (plist-get data :light-schemes)
+     :light-schemes (site-light-scheme-names site-color-schemes)
      :footer-content site-footer-content
      :favicon-href (concat "/" site-favicon-relative-path)
-     :favicon-type (site--favicon-mime-type)
+     :favicon-type (site--mime-type site-favicon-relative-path)
      :touch-icon-href "/images/apple-touch-icon.png"
      :preload-fonts site-preload-fonts
      :noindex (site--meta page :noindex)
@@ -1104,39 +928,6 @@ newest first, skipping BACKLINKS and pages the body already links."
                    (denden-sort-pages-by-date pages))
        (- budget used)))))
 
-(defun site--toc-list (headings)
-  "Return a nested ul for HEADINGS, a list of (LEVEL ID TEXT), and the rest.
-The result is (NODE . REST): NODE lists the headings at the level of
-the first one and those below it, and REST the headings after them."
-  (let ((level (car (car headings)))
-        (items nil))
-    (while (and headings (>= (car (car headings)) level))
-      (pcase-let ((`(,_level ,id ,text) (pop headings)))
-        (let ((children nil))
-          (when (and headings (> (car (car headings)) level))
-            (pcase-let ((`(,node . ,rest) (site--toc-list headings)))
-              (setq children (list node) headings rest)))
-          (push `(li nil (a (:href ,(concat "#" id)) ,text) ,@children) items))))
-    (cons `(ul nil ,@(nreverse items)) headings)))
-
-(defun site--toc-node (page)
-  "Return the table of contents of PAGE, or nil unless it sets #+toc: t.
-It lists the headings of the exported body, so no second export is
-needed."
-  (when (site--true-p (site--meta page :toc))
-    (let* ((dom (denden--parse-html (or (denden-page-body page) "")))
-           (headings (mapcan (lambda (node)
-                               (and (memq (dom-tag node) '(h2 h3 h4 h5 h6)) (dom-attr node 'id)
-                                    (progn
-                                      (dolist (anchor (dom-by-class node (rx bos "heading-anchor" eos)))
-                                        (dom-remove-node node anchor))
-                                      (list (list (string-to-number (substring (symbol-name (dom-tag node)) 1))
-                                                  (dom-attr node 'id)
-                                                  (denden--dom-text node))))))
-                             (dom-search dom (lambda (node) (memq (dom-tag node) '(h2 h3 h4 h5 h6)))))))
-      (and headings
-           `(details (:class "toc") (summary nil "Contents") ,(car (site--toc-list headings)))))))
-
 (defun site-render-single-page (_site page pages)
   "Return the main part of PAGE, an ordinary page, given all PAGES.
 _SITE is not used."
@@ -1153,7 +944,6 @@ _SITE is not used."
                                      :word-count word-count
                                      :reading-time (site--reading-time word-count)
                                      :tags (site--tags page))
-     :toc (site--toc-node page)
      :body-html body
      :references (theme-references
                   :references (mapcar (lambda (link) (list :href (plist-get link :href)
@@ -1197,22 +987,16 @@ A home page with no body lists the Log from PAGES instead."
 
 (defun site-render-topic-list-page (site page pages)
   "Return the main part of the topic-list PAGE of SITE, given all PAGES.
-With #+sort: newest, each group shows its last item in the file first."
-  (let ((groups (site-topic-groups site page pages)))
-    (theme-topic-list-page
-     :title (denden-page-title page)
-     :date (denden-page-date page)
-     :intro-html (site--intro-html page)
-     :show-console (site--true-p (site--meta page :show-console))
-     :items-node (theme-topic-list-items
-                  :groups (if (equal (site--meta page :sort) "newest")
-                              (mapcar (lambda (group)
-                                        (list :label (plist-get group :label)
-                                              :items (reverse (plist-get group :items))))
-                                      groups)
-                            groups)
-                  :tag-icons site-tag-icons
-                  :chip-color (site--meta page :chip-color)))))
+The groups come in the order of `site-topic-groups'."
+  (theme-topic-list-page
+   :title (denden-page-title page)
+   :date (denden-page-date page)
+   :intro-html (site--intro-html page)
+   :show-console (site--true-p (site--meta page :show-console))
+   :items-node (theme-topic-list-items
+                :groups (site-topic-groups site page pages)
+                :tag-icons site-tag-icons
+                :chip-color (site--meta page :chip-color))))
 
 (defun site--page-as-topic-item (page)
   "Return PAGE as a topic-list item, with its tags as chips."
@@ -1248,45 +1032,10 @@ Each group is a plist with :label and :items."
 
 (defun site--link-domain-icon (url)
   "Return the glyph of URL from `site-tag-icons', by its host or a part of it."
-  (let ((host (string-remove-prefix "www." (or (url-host (url-generic-parse-url url)) ""))))
+  (let ((host (theme-url-domain url)))
     (or (cl-some (lambda (text) (theme-icon-for text site-tag-icons))
                  (cons host (split-string host (rx "."))))
         (cdr (assoc "_default" site-tag-icons)))))
-
-(defconst site-recent-link-count 15
-  "How many of the most recently cited links the links page shows first.")
-
-(defun site--link-dates-from-log (lines)
-  "Return a hash table from each URL added in LINES to the date it was first added.
-LINES is the output of git log -p with a \"commit:DATE\" line before
-each commit, newest commit first, so the last date seen for a URL is
-the oldest.  Trailing punctuation is not part of a URL, as in Org."
-  (let ((dates (make-hash-table :test #'equal))
-        (date nil))
-    (dolist (line lines)
-      (cond
-       ((string-prefix-p "commit:" line)
-        (setq date (substring line (length "commit:"))))
-       ((and date (string-prefix-p "+" line) (not (string-prefix-p "+++" line)))
-        (let ((start 0))
-          (while (string-match (rx "http" (opt "s") "://" (+ (not (in " \t\"'<>[]{}|\\^`"))))
-                               line start)
-            (setq start (match-end 0))
-            (puthash (string-trim-right (match-string 0 line) (rx (+ (in ".,;:!?)"))))
-                     date dates))))))
-    dates))
-
-(defun site--link-dates (site)
-  "Return when each link in the content of SITE was first added, from git.
-The result is a hash table from URL to a \"YYYY-MM-DD\" date, or nil
-when the site is not in git or `denden-lastmod-from-git' is nil."
-  (and denden-lastmod-from-git
-       (condition-case nil
-           (let ((default-directory (denden-site-root-directory site)))
-             (site--link-dates-from-log
-              (process-lines "git" "log" "--format=commit:%cs" "-p" "-U0" "--no-color"
-                             "--" (denden-site-content-directory site))))
-         (error nil))))
 
 (defun site--links-groups (site pages)
   "Return every link of PAGES to another site, grouped by domain, busiest first.
@@ -1302,48 +1051,29 @@ SITE itself are left out; the sitemap lists those."
                            (progn (push url urls) (list :text nil :pages nil)))))
             (unless (plist-get entry :text) (setq entry (plist-put entry :text text)))
             (puthash url (plist-put entry :pages (cons page (plist-get entry :pages))) by-url)))))
-    (let* ((domains (seq-group-by (lambda (url)
-                                    (string-remove-prefix "www." (or (url-host (url-generic-parse-url url)) "")))
-                                  (nreverse urls)))
+    (let* ((domains (seq-group-by #'theme-url-domain (nreverse urls)))
            (item (lambda (url)
                    (let* ((entry (gethash url by-url))
                           (label (denden-link-label site url))
-                          (cited (mapconcat (lambda (page)
-                                              (format "<a href=\"/%s\">%s</a>" (denden-page-url page)
-                                                      (org-html-encode-plain-text (denden-page-title page))))
-                                            (denden-sort-pages-by-date (delete-dups (plist-get entry :pages)))
-                                            ", ")))
+                          (cited (mapcan (lambda (page)
+                                           (list ", " `(a (:href ,(concat "/" (denden-page-url page)))
+                                                          ,(denden-page-title page))))
+                                         (denden-sort-pages-by-date (delete-dups (plist-get entry :pages))))))
                      (list :url url :name (or (plist-get entry :text) label) :parts nil
                            :icon (site--link-domain-icon url)
-                           :description (concat (if (plist-get entry :text)
-                                                    (concat (org-html-encode-plain-text label) " · ")
-                                                  "")
-                                                "in " cited)))))
+                           :description (mapconcat #'denden-serialize-node
+                                                   (append (and (plist-get entry :text) (list label " · "))
+                                                           (list "in ")
+                                                           (cdr cited))
+                                                   "")))))
            (items (lambda (urls) (sort (mapcar item urls) :key (lambda (item) (downcase (plist-get item :name))))))
            ;; A site cited once gets no heading of its own; those all share one last section.
            (shared (seq-filter (lambda (domain) (null (cddr domain))) domains))
            (own (seq-remove (lambda (domain) (null (cddr domain))) domains)))
       (append
-       (site--recent-links-group site (hash-table-keys by-url) item)
        (mapcar (lambda (domain) (list :label (car domain) :items (funcall items (cdr domain))))
                (sort own :key (lambda (domain) (list (- (length (cdr domain))) (car domain)))))
        (and shared (list (list :label "Other sites" :items (funcall items (mapcar #'cadr shared)))))))))
-
-(defun site--recent-links-group (site urls item)
-  "Return a list of one group of the newest of URLS, or nil.
-The newest are those first added to the content of SITE most
-recently, by git history; a link not in git yet counts as newest.
-ITEM makes the topic-list item of a URL."
-  (let ((dates (site--link-dates site)))
-    (and dates urls
-         (let ((today (format-time-string "%F")))
-           (list (list :label "Recently cited"
-                       :items (mapcar item
-                                      (seq-take (sort urls
-                                                      :key (lambda (url)
-                                                             (list (gethash url dates today) url))
-                                                      :reverse t)
-                                                site-recent-link-count))))))))
 
 (defun site-render-links-page (site page pages)
   "Return the main part of the links PAGE of SITE: every link to another site."
@@ -1669,18 +1399,18 @@ label names a console are consoles, the rest are pages."
             (cons "wander/console/wander-theme.css" (site--read-file "assets/css/wander-theme.css"))))))
 
 (defun site-asset-outputs (site pages)
-  "Return the style sheet bundle, the script and the scheme data of SITE.
+  "Return the style sheet bundle, the script and its data files of SITE.
 The bundle is the hand-edited style sheet, then the colour scheme
-variables, then the code colours.  PAGES identify the build."
-  (let ((custom-css (plist-get (site--build-data site pages) :custom-css)))
-    (list (cons "css/bundle.css"
-                (concat custom-css
-                        "\n/* ---- generated: base16 scheme variables (site-scheme-css) ---- */\n"
-                        (site-scheme-css site-color-schemes)
-                        "\n/* ---- generated: code-highlight colors (site-highlight-stylesheet) ---- */\n"
-                        (site-highlight-stylesheet)))
-          (cons "js/index.js" (site--read-file site-js-source-file))
-          (cons "js/schemes-data.json" (site-schemes-json custom-css)))))
+variables, then the code colours.  The palette data lists PAGES."
+  (list (cons "css/bundle.css"
+              (concat (site--read-file site-css-source-file)
+                      "\n/* ---- generated: base16 scheme variables (site-scheme-css) ---- */\n"
+                      (site-scheme-css site-color-schemes)
+                      "\n/* ---- generated: code-highlight colors (site-highlight-stylesheet) ---- */\n"
+                      (site-highlight-stylesheet)))
+        (cons "js/index.js" (site--read-file site-js-source-file))
+        (cons "js/schemes-data.json" (site-schemes-json))
+        (cons "js/palette-data.json" (site--palette-data-json site pages))))
 
 (defun site-og-card-outputs (site pages)
   "Return the OG card SVG of each Log post of SITE, from PAGES.

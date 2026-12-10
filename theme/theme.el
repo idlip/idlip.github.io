@@ -10,9 +10,9 @@
 ;; The markup is plain semantic HTML: body > header (site name, nav,
 ;; toolbar), main, body > footer.  Every list on the site is one
 ;; primitive, a <ul class="list"> of rows, grouped by <section>s with an
-;; <h2> each.  Rows carry data-filter-text, which the one shared list
-;; filter in index.js reads.  Controls that only work with JS render with
-;; the hidden attribute, and index.js reveals them.
+;; <h2> each.  The one shared list filter in index.js matches the text
+;; of each row.  Controls that only work with JS render with the hidden
+;; attribute, and index.js reveals them.
 
 ;;; Code:
 
@@ -21,11 +21,10 @@
 (require 'url-parse)
 (require 'denden)
 
-(defun theme--url-domain (url)
-  "Return the bare domain of URL, such as \"example.com\" from \"https://example.com/x\"."
-  (replace-regexp-in-string
-   (rx "/" (* nonl) eos) ""
-   (replace-regexp-in-string (rx bos "http" (opt "s") "://" (opt "www.")) "" url)))
+(defun theme-url-domain (url)
+  "Return the host of URL without www, such as \"example.com\".
+For \"https://www.example.com/x\" it returns \"example.com\"."
+  (string-remove-prefix "www." (or (url-host (url-generic-parse-url url)) "")))
 
 (defun theme-icon-for (text tag-icons)
   "Return the first non-empty glyph of TAG-ICONS whose key matches all of TEXT.
@@ -64,10 +63,6 @@ Each key of TAG-ICONS is a regexp."
   (cdr (mapcan (lambda (tag)
                  (list " " `(a (:href ,(format "/tags/%s/" (downcase tag))) ,(concat "#" tag))))
                tags)))
-
-(defun theme--filter-text (&rest parts)
-  "Join PARTS, strings or lists of strings, into one lowercase filter text."
-  (downcase (string-join (flatten-list parts) " ")))
 
 (defun theme--date (time format)
   "Return a time node showing TIME in FORMAT, a `format-time-string' format."
@@ -237,15 +232,15 @@ else idle();
                                         (eagerness . "moderate"))])))))
   "Speculation rules: prerender a link of this site the pointer rests on.")
 
-(cl-defun theme-baseof (&key language body page-title head-nodes palette-data-script
+(cl-defun theme-baseof (&key language body page-title head-nodes
                              stylesheet-href script-href menu-items site-title feed-url feed-title
                              schemes-url favicon-href favicon-type noindex fediverse-creator
                              analytics-script-url analytics-website-id footer-content
                              footer-links title-quotes light-schemes preload-fonts touch-icon-href)
   "Return the whole page for LANGUAGE around BODY, as one html node.
 HEAD-NODES are the search engine nodes, such as those of
-`denden-seo-head-nodes'.  PALETTE-DATA-SCRIPT must be a raw-html
-node.  The other keys are this site's head links and chrome."
+`denden-seo-head-nodes'.  The other keys are this site's head links
+and chrome."
   `(html (:lang ,language :data-theme "dark" :data-scheme "haki" :data-font "mixed")
          (head nil
                (meta (:charset "utf-8"))
@@ -280,8 +275,7 @@ node.  The other keys are this site's head links and chrome."
                ,(theme-header :site-title site-title :title-quotes title-quotes :menu-items menu-items)
                (main (:id "main") ,body)
                ,(theme-footer :links footer-links :footer-content footer-content)
-               ,theme-palette-dialog
-               ,palette-data-script)))
+               ,theme-palette-dialog)))
 
 ;;;; Single post and page
 
@@ -316,14 +310,13 @@ READING-TIME are numbers."
       `(li nil
            (a (:href ,href :target "_blank" :rel "noopener noreferrer") ,(or label href))
            ,@(and label (not (equal label href))
-                  (list " " `(small nil ,(theme--url-domain href))))))))
+                  (list " " `(small nil ,(theme-url-domain href))))))))
 
 (defun theme--page-row (page &optional tag-icons marker)
   "Return one row for PAGE: date, MARKER or an icon from TAG-ICONS, title, tags."
   (let ((date (denden-page-date page))
         (tags (theme--tags page)))
-    `(li (:data-filter-text ,(theme--filter-text (denden-page-title page)
-                                                 (mapcar (lambda (tag) (concat "#" tag)) tags)))
+    `(li nil
          ,(and date (theme--date date "%d %b"))
          ,@(cond (marker (list (theme--icon marker) '(span (:class "visually-hidden") "Links here: ")))
                  (tag-icons (list (theme--icon (theme--tag-icon tags tag-icons)))))
@@ -355,12 +348,11 @@ RELATED are pages, iconed by TAG-ICONS and BACKLINK-ICON."
           ,(and next `(a (:rel "next" :href ,(concat "/" (denden-page-url next)))
                          ,(concat (funcall short next) " →"))))))
 
-(cl-defun theme-single-page (&key post-header toc body-html references comment post-navigation)
-  "Return one article from POST-HEADER, TOC, BODY-HTML, REFERENCES, COMMENT
+(cl-defun theme-single-page (&key post-header body-html references comment post-navigation)
+  "Return one article from POST-HEADER, BODY-HTML, REFERENCES, COMMENT
 and POST-NAVIGATION; all but POST-HEADER and BODY-HTML may be nil."
   `(article nil
             ,post-header
-            ,toc
             (raw-html nil ,body-html)
             ,@references
             ,comment
@@ -383,15 +375,9 @@ page under /tags/, which lists Log posts and Pose entries together."
                                             " :: "))
                                  (list (plist-get entry :title)))))
          (tags (plist-get entry :tags))
-         (summary (list heading
-                        (and tags
-                             `(span (:class "tags")
-                                    ,@(mapcar (lambda (tag)
-                                                `(a (:href ,(format "/tags/%s/" (downcase tag)))
-                                                    ,(concat "#" tag)))
-                                              tags)))))
+         (summary (list heading (and tags `(span (:class "tags") ,@(theme--tag-links tags)))))
          (body (plist-get entry :html)))
-    `(article (:data-filter-text ,(plist-get entry :search-text) :data-day ,(plist-get entry :weekday))
+    `(article (:data-day ,(plist-get entry :weekday))
               ,@(if (string-empty-p (string-trim body))
                     summary
                   `((details (:open ,open) (summary nil ,@summary) (raw-html nil ,body)))))))
@@ -445,7 +431,7 @@ TERM-COUNTS is a list of (TERM . COUNT), shown in alphabetical order."
                         `(ul (:class "list" :id "terms-list")
                              ,@(mapcar (lambda (entry)
                                          (pcase-let ((`(,term . ,count) entry))
-                                           `(li (:data-filter-text ,(downcase term))
+                                           `(li nil
                                                 (a (:href ,(format "%s%s/" base-url (downcase term)))
                                                    ,(concat "#" term))
                                                 (small nil ,(format "%d %s" count (if (= count 1) "post" "posts"))))))
@@ -487,12 +473,7 @@ EXTERNAL non-nil opens the item's link in a new tab."
          (url (plist-get item :url))
          (name (plist-get item :name))
          (description (plist-get item :description)))
-    `(li (:data-filter-text
-          ,(theme--filter-text name
-                               (replace-regexp-in-string (rx "<" (+ (not (in ">"))) ">") "" description)
-                               (mapcar (lambda (part)
-                                         (format "%s: %s" (plist-get part :key) (plist-get part :value)))
-                                       (plist-get item :parts))))
+    `(li nil
          ,(and icon (not (string-empty-p icon)) (theme--icon icon))
          ,(if (and url (not (string-empty-p url)))
               `(a (:href ,url :target ,(and external "_blank") :rel ,(and external "noopener")) ,name)

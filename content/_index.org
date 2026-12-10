@@ -56,9 +56,9 @@ reading, quotes I keep, and whatever I freshly bake with site.
                                   '(br nil)))
                           recent-poses))
                       "none yet"))
-         ;; Last 3 items in wander.org's last group
+         ;; Newest 3 items of wander.org's last group (it sorts newest first)
          (wander-groups (funcall topic-groups "wander.org"))
-         (recent-wanders (reverse (last (plist-get (car (last wander-groups)) :items) 3)))
+         (recent-wanders (seq-take (plist-get (car (last wander-groups)) :items) 3))
          (wander-cell (if recent-wanders
                           (append
                            (list 'span nil)
@@ -75,28 +75,28 @@ reading, quotes I keep, and whatever I freshly bake with site.
          ;; quotes.org has several thematic groups
          (quote-rows (mapcar
                       (lambda (group)
-                        (let ((last-item (car (last (plist-get group :items)))))
+                        (let ((newest-item (car (plist-get group :items))))
                           (list 'tr nil
                                 (list 'th '(:scope "row") (list 'a '(:href "/quotes/")
                                                                 (concat (funcall group-icon (plist-get group :label))
                                                                         (plist-get group :label))))
-                                (list 'td nil (if last-item
-                                                  (concat (plist-get last-item :name) " :: "
-                                                          (denden-html-plain-text (plist-get last-item :description)))
+                                (list 'td nil (if newest-item
+                                                  (concat (plist-get newest-item :name) " :: "
+                                                          (denden-html-plain-text (plist-get newest-item :description)))
                                                 "none yet")))))
                       (funcall topic-groups "quotes.org")))
          ;; media.org has several thematic groups (Talks/Books/Movies/
          ;; Anime/YouTube)
          (media-rows (mapcar
                       (lambda (group)
-                        (let ((last-item (car (last (plist-get group :items)))))
+                        (let ((newest-item (car (plist-get group :items))))
                           (list 'tr nil
                                 (list 'th '(:scope "row") (list 'a '(:href "/media/")
                                                                 (concat (funcall group-icon (plist-get group :label))
                                                                         (plist-get group :label))))
-                                (list 'td nil (if last-item
-                                                  (list 'a (list :href (plist-get last-item :url))
-                                                        (plist-get last-item :name))
+                                (list 'td nil (if newest-item
+                                                  (list 'a (list :href (plist-get newest-item :url))
+                                                        (plist-get newest-item :name))
                                                 "none yet")))))
                       (funcall topic-groups "media.org")))
          ;; Freshest edited page, any section, via git lastmod (falls back to

@@ -61,84 +61,11 @@
     --body-font-family: "nerd-icons";
   }
 
-  /* Modus Vivendi and Operandi: the palette when no data-scheme is set. */
-  :root {
-    --base00: #000000;
-    --base01: #1e1e1e;
-    --base02: #323232;
-    --base03: #989898;
-    --base04: #c6c6c6;
-    --base05: #ffffff;
-    --base06: #ffffff;
-    --base07: #ffffff;
-    --base08: #ff5f59;
-    --base09: #feacd0;
-    --base0A: #d0bc00;
-    --base0B: #44bc44;
-    --base0C: #00d3d0;
-    --base0D: #2fafff;
-    --base0E: #b6a0ff;
-    --base0F: #ff9580;
-  }
-  [data-theme="light"] {
-    --base00: #ffffff;
-    --base01: #f2f2f2;
-    --base02: #d7d7d7;
-    --base03: #595959;
-    --base04: #193668;
-    --base05: #000000;
-    --base06: #000000;
-    --base07: #ffffff;
-    --base08: #a60000;
-    --base09: #884900;
-    --base0A: #6f5500;
-    --base0B: #006800;
-    --base0C: #005e8b;
-    --base0D: #0031a9;
-    --base0E: #531ab6;
-    --base0F: #a0132f;
-  }
-
-  /* site-parse-custom-css-schemes reads these @scheme comments for the picker; keep the format. */
-  /* @scheme: Haki | Dilip-Zororg (https://github.com/idlip/haki) | dark */
+  /* The scheme colours (--base00..0F) are generated from site-color-schemes; Haki keeps its own selection. */
   [data-scheme="haki"] {
-    --base00: #000000;
-    --base01: #0a0f0a;
-    --base02: #111c17;
-    --base03: #b4aeae;
-    --base04: #888888;
-    --base05: #ffffff;
-    --base06: #ffffff;
-    --base07: #ffffff;
-    --base08: #ffa9bf;
-    --base09: #fab387;
-    --base0A: #d0bc00;
-    --base0B: #6ae4b9;
-    --base0C: #5fd7af;
-    --base0D: #2fafff;
-    --base0E: #ab82ff;
-    --base0F: #248f6c;
     --selection: #248f6c;
   }
-
-  /* @scheme: Haki Light | Dilip-Zororg (https://github.com/idlip/haki) | light */
   [data-scheme="haki"][data-theme="light"] {
-    --base00: #ffffff;
-    --base01: #f2f2f2;
-    --base02: #d7d7d7;
-    --base03: #595959;
-    --base04: #193668;
-    --base05: #000000;
-    --base06: #000000;
-    --base07: #ffffff;
-    --base08: #a60000;
-    --base09: #884900;
-    --base0A: #6f5500;
-    --base0B: #006800;
-    --base0C: #005e8b;
-    --base0D: #0031a9;
-    --base0E: #531ab6;
-    --base0F: #a0132f;
     --selection: #c4e3ff;
   }
 }
@@ -651,16 +578,11 @@
     }
   }
 
-  details.toc {
+  #table-of-contents {
     margin-block: 0 2em;
     padding: 0.5em 1em;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    & summary {
-      font-weight: bold;
-      min-block-size: 44px;
-      align-content: center;
-    }
     & ul {
       margin-block: 0.5em;
     }
@@ -1133,7 +1055,7 @@
       body > footer,
       article > header,
       .list,
-      details.toc,
+      #table-of-contents,
       form.comment,
       th,
       #palette-dialog

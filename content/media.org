@@ -1,5 +1,6 @@
 #+title: Media
 #+layout: topic-list
+#+sort: newest
 #+chip_color: base0E
 #+aliases: books movies music watch
 

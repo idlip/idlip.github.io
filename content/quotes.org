@@ -1,5 +1,6 @@
 #+title: Quotes
 #+layout: topic-list
+#+sort: newest
 #+chip_color: base0A
 
 Words that stayed.

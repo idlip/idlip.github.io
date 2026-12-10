@@ -121,6 +121,11 @@ check: && test
     emacs --batch -Q -L denden -l tools/lint/xr.el -l tools/lint/relint.el \
         -f relint-batch denden/denden.el
 
+# Rewrite site/site-schemes-base16.el from the base16 YAML submodule. Run it after a submodule update.
+schemes:
+    emacs --batch -Q -L denden -L site -L theme --eval '(package-initialize)' \
+        -l site/site-schemes-generate.el -f site-generate-schemes-base16-file
+
 # Format CSS, JS, JSON and YAML with treefmt.
 format:
     treefmt

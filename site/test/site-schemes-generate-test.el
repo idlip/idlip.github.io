@@ -9,7 +9,7 @@
 ;;; Code:
 
 (require 'ert)
-(require 'site)
+(require 'site-schemes-generate)
 
 (ert-deftest site-test-yaml-scheme-parse-keeps-quoted-numeric-looking-name-a-string ()
   "Regression: `yaml-parse-string' resolves a quoted, numeric-looking
@@ -32,7 +32,7 @@ data/schemes/base16/0x96f.yaml scheme keeps its own name."
          (entry (site--yaml-scheme-file-to-entry file)))
     (should (equal (plist-get (cdr entry) :name) "Linux VT"))
     (should (equal (plist-get (cdr entry) :variant) "dark"))
-    (should (= (length (plist-get (cdr entry) :palette)) 16))))
+    (should (= (length (plist-get (cdr entry) :colors)) 16))))
 
 (provide 'site-schemes-generate-test)
 ;;; site-schemes-generate-test.el ends here
