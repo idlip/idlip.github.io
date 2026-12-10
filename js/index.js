@@ -223,27 +223,31 @@
     }
   }
 
-  // ── The one list filter: an input[data-filter] hides rows ([data-filter-text]) inside its target ──
+  // ── The one list filter: an input[data-filter] hides rows inside its target by their text ──
   // Every query word must appear, in any order. A <section> with no visible rows hides too.
+
+  var FILTER_ROWS = ".list > li, section > article";
 
   function initFilter(input) {
     var box = document.getElementById(input.dataset.filter);
     if (!box) return;
-    var rows = box.querySelectorAll("[data-filter-text]");
+    var rows = box.querySelectorAll(FILTER_ROWS);
+    var texts = Array.prototype.map.call(rows, function (row) {
+      return row.textContent.toLowerCase();
+    });
     var status = input.parentElement.querySelector("output");
 
     function run() {
       var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       var shown = 0;
-      rows.forEach(function (row) {
-        var text = row.dataset.filterText;
+      rows.forEach(function (row, index) {
         row.hidden = !words.every(function (word) {
-          return text.indexOf(word) !== -1;
+          return texts[index].indexOf(word) !== -1;
         });
         if (!row.hidden) shown++;
       });
       box.querySelectorAll("section").forEach(function (section) {
-        section.hidden = !section.querySelector("[data-filter-text]:not([hidden])");
+        section.hidden = !section.querySelector(":is(" + FILTER_ROWS + "):not([hidden])");
       });
       if (status) status.textContent = words.length ? shown + " of " + rows.length : "";
     }
@@ -325,13 +329,32 @@
     } catch (e) {}
   }
 
+  // ── Palette data: every page and tag, fetched once from /js/palette-data.json ──
+
+  var paletteData = null;
+
+  function withPaletteData(callback) {
+    if (paletteData) return callback(paletteData);
+    fetch("/js/palette-data.json")
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (data) {
+        paletteData = data;
+        callback(data);
+      })
+      .catch(function () {});
+  }
+
   // ── Random: jump to any page or post from the palette data ──
 
   function randomPage() {
-    var pages = (window.__posts || []).filter(function (page) {
-      return page.url !== location.pathname;
+    withPaletteData(function (data) {
+      var pages = data.posts.filter(function (page) {
+        return page.url !== location.pathname;
+      });
+      if (pages.length) location.href = pages[Math.floor(Math.random() * pages.length)].url;
     });
-    if (pages.length) location.href = pages[Math.floor(Math.random() * pages.length)].url;
   }
 
   // ── Dialog links: a[data-dialog] opens that dialog; its iframe loads on first open ──
@@ -389,6 +412,7 @@
     applyFont: applyFont,
     cycleWidth: cycleWidth,
     randomPage: randomPage,
+    withPaletteData: withPaletteData,
     toggleTheme: toggleTheme,
     toggleKeys: toggleKeys,
     FONT_MODES: FONT_MODES,
@@ -466,15 +490,15 @@
   var res = document.getElementById("palette-results");
   if (!dlg || !inp || !res) return;
 
-  var ICONS = window.__paletteIcons || {};
+  var ICONS = { nav: "󰘍 ", command: " ", post: " ", tag: " ", scheme: " " };
 
-  // Section navigation from the site menu (window.__nav), so it stays in sync.
-  var NAV = (window.__nav || []).map(function (n) {
+  // Section navigation from the footer's list of every page, so it stays in sync.
+  var NAV = Array.prototype.map.call(document.querySelectorAll("#all-pages a"), function (link) {
     return {
-      t: n.name,
+      t: link.textContent,
       type: "nav",
       a: function () {
-        goTo(n.url);
+        goTo(link.getAttribute("href"));
       },
     };
   });
@@ -535,7 +559,8 @@
   var idx = 0,
     items = [];
   var allSchemes = null,
-    snap = null;
+    snap = null,
+    paletteData = null;
   var searchTimer = null;
 
   // Picking the page you're already on can't navigate anywhere, so close the dialog instead.
@@ -693,7 +718,8 @@
         var h = match(c.t, q);
         if (h !== null) items.push({ html: h, action: c.a, type: c.type });
       });
-      (window.__posts || []).forEach(function (p) {
+      var data = paletteData || { posts: [], tags: [] };
+      data.posts.forEach(function (p) {
         var url = p.url,
           h = match(p.title, q);
         if (h !== null) {
@@ -710,7 +736,7 @@
       // Matching tags after posts (only when searching), so "emacs" lists posts
       // first, then "#Emacs" as a jump to the tag page.
       if (q)
-        (window.__tags || []).forEach(function (t) {
+        data.tags.forEach(function (t) {
           var h = match("#" + t.name, q);
           if (h !== null) {
             var url = t.url;
@@ -812,6 +838,11 @@
     render(inp.value);
     inp.focus();
     if (prefix) inp.setSelectionRange(prefix.length, prefix.length);
+    if (!paletteData)
+      site.withPaletteData(function (data) {
+        paletteData = data;
+        if (dlg.open) render(inp.value);
+      });
   }
 
   window.emacsBlog = window.emacsBlog || {};
