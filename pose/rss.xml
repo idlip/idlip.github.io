@@ -1,5 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log: Pose</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/pose/rss.xml" /><id>https://idlip.in/pose/rss.xml</id><updated>2026-12-14T16:30:00Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Mind Your Language</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-14" /><id>https://idlip.in/pose/#2026-12-14</id><published>2026-12-14T16:30:00Z</published><updated>2026-12-14T16:30:00Z</updated><category term="series" label="series" scheme="https://idlip.in/tags/"></category><category term="comedy" label="comedy" scheme="https://idlip.in/tags/"></category><summary>Mind Your Language is the best, and on point for what it needs to be: a perfect British comedy show. One teacher, and one evening class of students from all over the world, learning English, and English learning nothing from them.
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log: Pose</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/pose/rss.xml" /><id>https://idlip.in/pose/rss.xml</id><updated>2026-12-21T16:30:00Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Show me the Sources</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-21" /><id>https://idlip.in/pose/#2026-12-21</id><published>2026-12-21T16:30:00Z</published><updated>2026-12-21T16:30:00Z</updated><category term="indieweb" label="indieweb" scheme="https://idlip.in/tags/"></category><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><summary>Books are bad, papers are better. Citations and references should be the way we write and communicate information.
+
+I'm in love with blog posts that give more links. It is not &quot;trust me&quot;, it is more like &quot;here are the sources I based this on&quot;, and it lets the reader carry their curiosity ahead, connecting more dots on their own.</summary><content type="html">&lt;p&gt;
+Books are bad, papers are better. Citations and references should be the way we write and communicate information.
+&lt;/p&gt;
+
+&lt;p&gt;
+I'm in love with blog posts that give more links. It is not &quot;trust me&quot;, it is more like &quot;here are the sources I based this on&quot;, and it lets the reader carry their curiosity ahead, connecting more dots on their own.
+&lt;/p&gt;
+
+&lt;p&gt;
+Learning comes from curiosity, questions and confusions. A giant wall of text might not really help our brain these days, but knowledge connected by links and references helps a lot. Now that I think about it, Wikipedia is exactly how a knowledge wiki should be: not &quot;trust me pal&quot;, but &quot;here is where it all came from&quot;. That gives easy attribution, and it gives weight &amp;amp; value. This is why research papers carry citations and value, while a mere blog post often stays simple.
+&lt;/p&gt;
+
+&lt;p&gt;
+I want to read what was intended by the original author, not processed garble from a influenced/interpreted content.
+&lt;/p&gt;
+
+&lt;p&gt;
+So IMO, as a general point of view on what content is worth reading: every monotonous piece with no references is, to me, simply a made-up story with no context, fiction, or put simply, a bedtime story. With references the content gets enriched: more thought process, connected thoughts, inspiration and more. That is why people need the IndieWeb and blogs. One stop that leads to many adventures, many places.
+&lt;/p&gt;
+
+&lt;p&gt;
+Tab Log
+&lt;/p&gt;
+&lt;ul class=&quot;org-ul&quot;&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.w3.org/History/1989/proposal.html&quot;&gt;Information Management: A Proposal&lt;/a&gt; by Tim Berners-Lee, the web as linked knowledge&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Wikipedia:Verifiability&quot;&gt;Wikipedia: Verifiability&lt;/a&gt;, and its famous &lt;a href=&quot;https://en.wikipedia.org/wiki/Wikipedia:Citation_needed&quot;&gt;citation needed&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Primary_source&quot;&gt;Primary source&lt;/a&gt;, reading the original author, not the retelling&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Brandolini%27s_law&quot;&gt;Brandolini's law&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://notes.andymatuschak.org/Evergreen_notes_should_be_densely_linked&quot;&gt;Evergreen notes should be densely linked&lt;/a&gt; by Andy Matuschak&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://simonwillison.net/2024/Dec/22/link-blog/&quot;&gt;My approach to running a link blog&lt;/a&gt; by Simon Willison&lt;/li&gt;
+&lt;/ul&gt;</content></entry><entry><title>Mind Your Language</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-14" /><id>https://idlip.in/pose/#2026-12-14</id><published>2026-12-14T16:30:00Z</published><updated>2026-12-14T16:30:00Z</updated><category term="series" label="series" scheme="https://idlip.in/tags/"></category><category term="comedy" label="comedy" scheme="https://idlip.in/tags/"></category><summary>Mind Your Language is the best, and on point for what it needs to be: a perfect British comedy show. One teacher, and one evening class of students from all over the world, learning English, and English learning nothing from them.
 
 I'm surprised I missed this, while I love Mr Bean a lot. Why did nobody share this series the way they share Mr Bean? Sure, I had watched some episode 1 bits on YouTube since it was popular at the time, but now that I have watched the whole series, all 3 seasons, boy-o-boy, every episode is filled with fun and too funny wordplay. I love how weird English is to others, how much a word's meaning changes, and how the students turn each instance into a joke.</summary><content type="html">&lt;p&gt;
 &lt;a href=&quot;https://en.wikipedia.org/wiki/Mind_Your_Language&quot;&gt;Mind Your Language&lt;/a&gt; is the best, and on point for what it needs to be: a perfect British comedy show. One teacher, and one evening class of students from all over the world, learning English, and English learning nothing from them.
@@ -60,7 +92,7 @@ Saw a lovely comic on &lt;a href=&quot;https://fosstodon.org/@als@alico.nexus/11
 &lt;/p&gt;
 
 
-&lt;figure id=&quot;org29a6cc1&quot;&gt;
+&lt;figure id=&quot;orgc51eff5&quot;&gt;
 &lt;img src=&quot;https://cdn.fosstodon.org/cache/media_attachments/files/117/146/914/721/673/355/original/fcac4090485a0a3a.png&quot; alt=&quot;&amp;quot;A comic titled How to live in the age of A.I., twelve hand-drawn panels from read slowly to take your time&amp;quot;&quot; width=&quot;350px&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;How to live in the age of A.I. by Gautami Reddy&lt;/figcaption&gt;
@@ -82,7 +114,7 @@ Also another new comic by same author on: &lt;a href=&quot;https://www.thehindu.
 &lt;/p&gt;
 
 
-&lt;figure id=&quot;org3474ddd&quot;&gt;
+&lt;figure id=&quot;org0ed0d4f&quot;&gt;
 &lt;img src=&quot;https://th-i.thgim.com/public/life-and-style/b3ok8l/article71780601.ece/alternates/FREE_1200/How%20to%20fall%20in%20love%20with%20reading%20again%20x%20The%20Hindu.jpg.jpeg&quot; alt=&quot;&amp;quot;A comic titled How to fall in love with reading&amp;quot;&quot; width=&quot;350px&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;How to fall in love with reading by Gautami Reddy&lt;/figcaption&gt;

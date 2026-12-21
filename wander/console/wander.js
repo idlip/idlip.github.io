@@ -3,7 +3,12 @@ const wander = { consoles:
   "https://susam.net/wander/",
 ],
 pages:
-[  "https://haleshot.github.io/",
+[  "https://jamesg.blog/",
+  "https://web.cobb.land/",
+  "https://sightlessscribbles.com/",
+  "https://kwon.nyc/internet/",
+  "https://perell.com/essay/",
+  "https://haleshot.github.io/",
   "https://ishadeed.com/article/web-personality/",
   "https://www.noidea.dog/glue",
   "https://gracefulliberty.com/articles/towards-understandable-software/",
