@@ -376,3 +376,22 @@ What I really appreciate is how pure these shows were: no selling, no complicati
 It is also the only show where I loved every character. Everyone who appeared was funny and carried the same comedy; there is no bias, and every dialogue was written to be funny. Giovanni's "Santa Maria", Ali's "Jolly good" and "Oh, blimey!" - I thought it was "Oblige" LOL, Juan answering everything with "Por favor?". Only show, only comedy, only laughs, every line.
 
 From now on I'll probably research more on this show, watch similar shows only for a while, and check if any book was inspired by it. Like a heartwarming meal, just pure and fun, and I wish more existed like it. Perfa what...
+
+* [2026-12-21 Mon] Show me the Sources                  :indieweb:philosophy:
+Books are bad too, papers are better. Citations and references should be the way we write and communicate information.
+
+I'm in love with blog posts that give more links. It is not "trust me", it is more like "here are the sources I based this on", and it lets the reader carry their curiosity ahead, connecting more dots on their own.
+
+Learning comes from curiosity, questions and confusions. A giant wall of text might not really help our brain these days, but knowledge connected by links and references helps a lot. Now that I think about it, Wikipedia is exactly how a knowledge wiki should be: not "trust me pal", but "here is where it all came from". That gives easy attribution, and it gives weight & value. This is why research papers carry citations and value, while a mere blog post often stays simple.
+
+I want to read what was intended by the original author, not processed garble from a influenced/interpreted content.
+
+So, as a general point of view on what content is worth reading: every monotonous piece with no references is, to me, simply a made-up story with no context, fiction, or put simply, a bedtime story. With references the content gets enriched: more thought process, connected thoughts, inspiration and more. That is why people need the IndieWeb and blogs. One stop that leads to many adventures, many places.
+
+Tab Log
+- [[https://www.w3.org/History/1989/proposal.html][Information Management: A Proposal]] by Tim Berners-Lee, the web as linked knowledge
+- [[https://en.wikipedia.org/wiki/Wikipedia:Verifiability][Wikipedia: Verifiability]], and its famous [[https://en.wikipedia.org/wiki/Wikipedia:Citation_needed][citation needed]]
+- [[https://en.wikipedia.org/wiki/Primary_source][Primary source]], reading the original author, not the retelling
+- [[https://en.wikipedia.org/wiki/Brandolini%27s_law][Brandolini's law]]
+- [[https://notes.andymatuschak.org/Evergreen_notes_should_be_densely_linked][Evergreen notes should be densely linked]] by Andy Matuschak
+- [[https://simonwillison.net/2024/Dec/22/link-blog/][My approach to running a link blog]] by Simon Willison
