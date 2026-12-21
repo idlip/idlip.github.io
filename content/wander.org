@@ -126,6 +126,11 @@ Not All Those Who Wander Are Lost
 - [[https://www.noidea.dog/glue][Glue work]] :: Excellent article on glue work
 - [[https://ishadeed.com/article/web-personality/][Web is losing Personality]] :: How all website are same thesedays
 - [[https://haleshot.github.io/][Haleshot]] :: Posts on Write the Docs, SciPy and more
+- [[https://perell.com/essay/][Perell's Essay]] :: Wonderful essays and mindful thoughts on consumption
+- [[https://kwon.nyc/internet/][Internet used to be fun]] :: Blogroll to many pages
+- [[https://sightlessscribbles.com/][Sightless Scribbles]] :: Bare betal css blog page
+- [[https://web.cobb.land/][Good web]] :: Good indie web
+- [[https://jamesg.blog/][Jamesg]] :: Ideal blogger with more links
 
 
 ------

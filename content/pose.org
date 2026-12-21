@@ -378,7 +378,7 @@ It is also the only show where I loved every character. Everyone who appeared wa
 From now on I'll probably research more on this show, watch similar shows only for a while, and check if any book was inspired by it. Like a heartwarming meal, just pure and fun, and I wish more existed like it. Perfa what...
 
 * [2026-12-21 Mon] Show me the Sources                  :indieweb:philosophy:
-Books are bad too, papers are better. Citations and references should be the way we write and communicate information.
+Books are bad, papers are better. Citations and references should be the way we write and communicate information.
 
 I'm in love with blog posts that give more links. It is not "trust me", it is more like "here are the sources I based this on", and it lets the reader carry their curiosity ahead, connecting more dots on their own.
 
@@ -386,7 +386,7 @@ Learning comes from curiosity, questions and confusions. A giant wall of text mi
 
 I want to read what was intended by the original author, not processed garble from a influenced/interpreted content.
 
-So, as a general point of view on what content is worth reading: every monotonous piece with no references is, to me, simply a made-up story with no context, fiction, or put simply, a bedtime story. With references the content gets enriched: more thought process, connected thoughts, inspiration and more. That is why people need the IndieWeb and blogs. One stop that leads to many adventures, many places.
+So IMO, as a general point of view on what content is worth reading: every monotonous piece with no references is, to me, simply a made-up story with no context, fiction, or put simply, a bedtime story. With references the content gets enriched: more thought process, connected thoughts, inspiration and more. That is why people need the IndieWeb and blogs. One stop that leads to many adventures, many places.
 
 Tab Log
 - [[https://www.w3.org/History/1989/proposal.html][Information Management: A Proposal]] by Tim Berners-Lee, the web as linked knowledge
