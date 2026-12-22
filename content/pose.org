@@ -395,3 +395,20 @@ Tab Log
 - [[https://en.wikipedia.org/wiki/Brandolini%27s_law][Brandolini's law]]
 - [[https://notes.andymatuschak.org/Evergreen_notes_should_be_densely_linked][Evergreen notes should be densely linked]] by Andy Matuschak
 - [[https://simonwillison.net/2024/Dec/22/link-blog/][My approach to running a link blog]] by Simon Willison
+
+* [2026-12-22 Tue] Fawlty Towers :series:comedy:
+[[/pose/#2026-12-14][Mind Your Language]] sparked the nostalgia and the laughs I first got from Mr Bean, and I wanted more. I craved it. That led me to [[https://en.wikipedia.org/wiki/Fawlty_Towers][Fawlty Towers]], which turned out to be in the same boat, with the same amount of laughter and funny bits.
+
+It follows the same situational comedy: an ordinary moment made funny in the most foolish way, plus the language fun, terms getting mixed up and so on (Manuel, the waiter who barely speaks English, and Basil's dialogues). Another golden show that stays gold over time.
+
+I was surprised to learn that the writers were the main cast themselves: John Cleese as Mr Fawlty and Connie Booth as Polly, who were married in real life when they started. It shows how much care and effort went into it. Only 12 episodes in all, they stopped rather than stretch it, and the BFI still ranked it first in its list of the 100 greatest British television programmes.
+
+Day by day, after watching all this old media, I realise how rotten the modern content and shows have become. Old is always gold. Modern media has no fun and no purpose in being made, and honestly it is kind of degrading our brains, lol.
+
+So I'm changing my vision. From now on I will trust older books and shows more, appreciate them more, and look less for the latest content. The exception is papers, as I said in the [[/pose/#2026-12-21][previous pose]].
+
+Tab Log
+- [[https://en.wikipedia.org/wiki/Fawlty_Towers][Fawlty Towers]], BBC Two, 1975 and 1979, written by John Cleese and Connie Booth
+- [[https://en.wikipedia.org/wiki/Lindy_effect][Lindy effect]], the longer something has survived, the longer it is likely to last
+- [[https://en.wikipedia.org/wiki/Sturgeon%27s_law][Sturgeon's law]], ninety percent of everything is crud, in every age
+- [[https://en.wikipedia.org/wiki/Survivorship_bias][Survivorship bias]], the other side of the coin: we only remember the old things that survived
