@@ -1,5 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log: Pose</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/pose/rss.xml" /><id>https://idlip.in/pose/rss.xml</id><updated>2026-12-21T16:30:00Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Show me the Sources</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-21" /><id>https://idlip.in/pose/#2026-12-21</id><published>2026-12-21T16:30:00Z</published><updated>2026-12-21T16:30:00Z</updated><category term="indieweb" label="indieweb" scheme="https://idlip.in/tags/"></category><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><summary>Books are bad, papers are better. Citations and references should be the way we write and communicate information.
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Dilip's Log: Pose</title><subtitle>Dilip's Log</subtitle><link rel="alternate" type="text/html" href="https://idlip.in/" /><link rel="self" type="application/atom+xml" href="https://idlip.in/pose/rss.xml" /><id>https://idlip.in/pose/rss.xml</id><updated>2026-12-22T16:30:00Z</updated><author><name>Dilip | Zororg</name></author><generator>Denden</generator><rights>Copyright © 2023-2026, Dilip | Zororg; All rights reserved.</rights><entry><title>Fawlty Towers</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-22" /><id>https://idlip.in/pose/#2026-12-22</id><published>2026-12-22T16:30:00Z</published><updated>2026-12-22T16:30:00Z</updated><category term="series" label="series" scheme="https://idlip.in/tags/"></category><category term="comedy" label="comedy" scheme="https://idlip.in/tags/"></category><summary>Mind Your Language sparked the nostalgia and the laughs I first got from Mr Bean, and I wanted more. I craved it. That led me to Fawlty Towers, which turned out to be in the same boat, with the same amount of laughter and funny bits.
+
+It follows the same situational comedy: an ordinary moment made funny in the most foolish way, plus the language fun, terms getting mixed up and so on (Manuel, the waiter who barely speaks English, and Basil's dialogues). Another golden show that stays gold over time.</summary><content type="html">&lt;p&gt;
+&lt;a href=&quot;/pose/#2026-12-14&quot;&gt;Mind Your Language&lt;/a&gt; sparked the nostalgia and the laughs I first got from Mr Bean, and I wanted more. I craved it. That led me to &lt;a href=&quot;https://en.wikipedia.org/wiki/Fawlty_Towers&quot;&gt;Fawlty Towers&lt;/a&gt;, which turned out to be in the same boat, with the same amount of laughter and funny bits.
+&lt;/p&gt;
+
+&lt;p&gt;
+It follows the same situational comedy: an ordinary moment made funny in the most foolish way, plus the language fun, terms getting mixed up and so on (Manuel, the waiter who barely speaks English, and Basil's dialogues). Another golden show that stays gold over time.
+&lt;/p&gt;
+
+&lt;p&gt;
+I was surprised to learn that the writers were the main cast themselves: John Cleese as Mr Fawlty and Connie Booth as Polly, who were married in real life when they started. It shows how much care and effort went into it. Only 12 episodes in all, they stopped rather than stretch it, and the BFI still ranked it first in its list of the 100 greatest British television programmes.
+&lt;/p&gt;
+
+&lt;p&gt;
+Day by day, after watching all this old media, I realise how rotten the modern content and shows have become. Old is always gold. Modern media has no fun and no purpose in being made, and honestly it is kind of degrading our brains, lol.
+&lt;/p&gt;
+
+&lt;p&gt;
+So I'm changing my vision. From now on I will trust older books and shows more, appreciate them more, and look less for the latest content. The exception is papers, as I said in the &lt;a href=&quot;/pose/#2026-12-21&quot;&gt;previous pose&lt;/a&gt;.
+&lt;/p&gt;
+
+&lt;p&gt;
+Tab Log
+&lt;/p&gt;
+&lt;ul class=&quot;org-ul&quot;&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Fawlty_Towers&quot;&gt;Fawlty Towers&lt;/a&gt;, BBC Two, 1975 and 1979, written by John Cleese and Connie Booth&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Lindy_effect&quot;&gt;Lindy effect&lt;/a&gt;, the longer something has survived, the longer it is likely to last&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Sturgeon%27s_law&quot;&gt;Sturgeon's law&lt;/a&gt;, ninety percent of everything is crud, in every age&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://en.wikipedia.org/wiki/Survivorship_bias&quot;&gt;Survivorship bias&lt;/a&gt;, the other side of the coin: we only remember the old things that survived&lt;/li&gt;
+&lt;/ul&gt;</content></entry><entry><title>Show me the Sources</title><link rel="alternate" type="text/html" href="https://idlip.in/pose/#2026-12-21" /><id>https://idlip.in/pose/#2026-12-21</id><published>2026-12-21T16:30:00Z</published><updated>2026-12-21T16:30:00Z</updated><category term="indieweb" label="indieweb" scheme="https://idlip.in/tags/"></category><category term="philosophy" label="philosophy" scheme="https://idlip.in/tags/"></category><summary>Books are bad, papers are better. Citations and references should be the way we write and communicate information.
 
 I'm in love with blog posts that give more links. It is not &quot;trust me&quot;, it is more like &quot;here are the sources I based this on&quot;, and it lets the reader carry their curiosity ahead, connecting more dots on their own.</summary><content type="html">&lt;p&gt;
 Books are bad, papers are better. Citations and references should be the way we write and communicate information.
@@ -92,7 +122,7 @@ Saw a lovely comic on &lt;a href=&quot;https://fosstodon.org/@als@alico.nexus/11
 &lt;/p&gt;
 
 
-&lt;figure id=&quot;orgc51eff5&quot;&gt;
+&lt;figure id=&quot;org7e5a2c3&quot;&gt;
 &lt;img src=&quot;https://cdn.fosstodon.org/cache/media_attachments/files/117/146/914/721/673/355/original/fcac4090485a0a3a.png&quot; alt=&quot;&amp;quot;A comic titled How to live in the age of A.I., twelve hand-drawn panels from read slowly to take your time&amp;quot;&quot; width=&quot;350px&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;How to live in the age of A.I. by Gautami Reddy&lt;/figcaption&gt;
@@ -114,7 +144,7 @@ Also another new comic by same author on: &lt;a href=&quot;https://www.thehindu.
 &lt;/p&gt;
 
 
-&lt;figure id=&quot;org0ed0d4f&quot;&gt;
+&lt;figure id=&quot;org15ec993&quot;&gt;
 &lt;img src=&quot;https://th-i.thgim.com/public/life-and-style/b3ok8l/article71780601.ece/alternates/FREE_1200/How%20to%20fall%20in%20love%20with%20reading%20again%20x%20The%20Hindu.jpg.jpeg&quot; alt=&quot;&amp;quot;A comic titled How to fall in love with reading&amp;quot;&quot; width=&quot;350px&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
 
 &lt;figcaption&gt;How to fall in love with reading by Gautami Reddy&lt;/figcaption&gt;
